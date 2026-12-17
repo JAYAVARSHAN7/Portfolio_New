@@ -45,6 +45,16 @@ export default function SocialsPage() {
         </article>
         <article className="profile-row">
           <div className="profile-row__identity">
+            <span className="profile-row__platform">{content.socials.phoneRow.platform}</span>
+            <span className="profile-row__handle">{content.socials.phoneRow.handle}</span>
+          </div>
+          <p>{content.socials.phoneRow.reason}</p>
+          <div className="profile-row__actions">
+            <a href={content.socials.phoneRow.href}>{content.socials.phoneActionLabel} ↗</a>
+          </div>
+        </article>
+        <article className="profile-row">
+          <div className="profile-row__identity">
             <span className="profile-row__platform">{content.socials.resumeRow.platform}</span>
             <span className="profile-row__handle">{content.socials.resumeRow.handle}</span>
           </div>

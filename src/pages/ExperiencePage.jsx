@@ -46,6 +46,20 @@ export default function ExperiencePage() {
           ))}
         </div>
       </section>
+      <section className="experience-section" aria-labelledby="achievements-heading">
+        <h2 className="section-heading" id="achievements-heading">{content.experience.achievementsHeading}</h2>
+        <ul className="detail-list">
+          {content.experience.achievements.map((achievement) => <li key={achievement}>{achievement}</li>)}
+        </ul>
+      </section>
+      <section className="experience-section" aria-labelledby="community-heading">
+        <h2 className="section-heading" id="community-heading">{content.experience.communityHeading}</h2>
+        <ul className="detail-list">
+          {content.experience.community.map((item) => (
+            <li key={item.title}><strong>{item.title}:</strong> {item.description}</li>
+          ))}
+        </ul>
+      </section>
     </section>
   );
 }

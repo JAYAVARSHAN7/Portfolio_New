@@ -43,19 +43,26 @@ export default function ProjectsPage() {
                 </div>
               </div>
               <h2>{project.name}</h2>
-              <p className="project-card__summary">{project.summary}</p>
+              <p className="project-card__summary">
+                <span className="sr-only">{content.projects.problemLabel}: </span>{project.problem}
+              </p>
               <p className="project-card__outcome">
                 <span>{content.projects.outcomeLabel}</span>{project.outcome}
               </p>
               <p className="project-card__role">
                 <span>{content.projects.roleLabel}</span>{project.role}
               </p>
+              {project.recognition && (
+                <p className="project-card__role">
+                  <span>{content.projects.recognitionLabel}</span>{project.recognition}
+                </p>
+              )}
               <ul className="tech-list" aria-label={content.projects.techLabel}>
-                {project.tech.map((item) => <li key={item}>{item}</li>)}
+                {project.stack.map((item) => <li key={item}>{item}</li>)}
               </ul>
               <div className="project-card__links">
-                <ProjectLink href={project.liveUrl} label={content.projects.liveLabel} />
-                <ProjectLink href={project.repoUrl} label={content.projects.repoLabel} />
+                <ProjectLink href={project.links.live} label={content.projects.liveLabel} />
+                <ProjectLink href={project.links.repository} label={content.projects.repoLabel} />
               </div>
             </article>
           ))}

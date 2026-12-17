@@ -62,7 +62,7 @@ export default function MobileMenu({ isOpen, onClose, returnFocusRef }) {
       className="mobile-menu"
       role="dialog"
       aria-modal="true"
-      aria-label="Navigation menu"
+      aria-label={content.nav.mobileMenuLabel}
     >
       <div className="mobile-menu__top">
         <span className="mobile-menu__wordmark">{content.site.wordmark}</span>
@@ -73,11 +73,11 @@ export default function MobileMenu({ isOpen, onClose, returnFocusRef }) {
           onClick={onClose}
           aria-label={content.nav.menuCloseLabel}
         >
-          Close
+          {content.nav.menuCloseText}
         </button>
       </div>
 
-      <nav className="mobile-menu__nav" aria-label="Mobile primary">
+        <nav className="mobile-menu__nav" aria-label={content.nav.mobilePrimaryLabel}>
         <ul className="mobile-menu__list">
           {content.nav.links.map((item, idx) => (
             <li key={item.path} className="mobile-menu__item">

@@ -15,6 +15,11 @@ html {
   scroll-behavior: smooth;
 }
 
+::selection {
+  color: var(--bg);
+  background: var(--accent);
+}
+
 body {
   margin: 0;
   min-height: 100vh;

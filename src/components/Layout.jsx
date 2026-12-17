@@ -49,7 +49,7 @@ export default function Layout() {
             {content.site.wordmark}
           </NavLink>
 
-          <nav className="primary-nav" aria-label="Primary">
+          <nav className="primary-nav" aria-label={content.nav.primaryLabel}>
             <ul className="primary-nav__list">
               {content.nav.links.map((item) => (
                 <li key={item.path}>
@@ -76,12 +76,20 @@ export default function Layout() {
             aria-label={content.nav.menuOpenLabel}
             onClick={() => setMenuOpen(true)}
           >
-            <span className="menu-toggle__label">Menu</span>
+            <span className="menu-toggle__label">{content.nav.menuLabel}</span>
             <span className="menu-toggle__bars" aria-hidden="true">
               <span />
               <span />
             </span>
           </button>
+
+          <Link
+            to="/socials"
+            className="edge-contact"
+            aria-label={`${content.nav.contactEdgeLabel} — go to socials and contact page`}
+          >
+            {content.nav.contactEdgeLabel}<span aria-hidden="true"> ↗</span>
+          </Link>
         </div>
       </header>
 
@@ -90,16 +98,6 @@ export default function Layout() {
         onClose={closeMenu}
         returnFocusRef={menuTriggerRef}
       />
-
-      <Link
-        to="/socials"
-        className="edge-contact"
-        aria-label={`${content.nav.contactEdgeLabel} — go to socials and contact page`}
-      >
-        <span className="edge-contact__line" aria-hidden="true" />
-        <span>{content.nav.contactEdgeLabel}</span>
-        <span className="edge-contact__line" aria-hidden="true" />
-      </Link>
 
       <main
         id="main-content"
