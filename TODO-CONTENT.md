@@ -16,7 +16,7 @@ Replace every placeholder below before sharing your portfolio with recruiters.
 
 ## 2. Visual Assets (`public/` & `src/styles/tokens.css`)
 - [ ] `public/portrait.png`: Add a transparent PNG cut-out portrait photo (recommended ~900x1100px, compressed).
-- [ ] `public/og-image.png`: Replace the generated Open Graph preview image if you want a custom social share card (1200x630px).
+- [x] Open Graph preview: a generated `public/og-image.svg` is included; replace it with a personal share card if desired.
 - [ ] `src/styles/tokens.css`: Review `--accent` (`#d8a45e`) and adjust if you prefer a different single accent color (keep >= 4.5:1 contrast).
 
 ## 3. Home Hero (`content.home`)

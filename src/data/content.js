@@ -11,7 +11,7 @@ export const content = {
     pageTitleSuffix: '[Your Name]',
     metaDescription:
       'Portfolio of [Your Name], a [Target Role] building resilient web systems, clean interfaces, and measurable product outcomes.',
-    ogImage: '/og-image.png',
+    ogImage: '/og-image.svg',
     email: '[you@example.com]',
     resumeUrl: '/resume.pdf',
     resumeFilename: '[Your_Name_Resume.pdf]',
@@ -74,6 +74,7 @@ export const content = {
     roleLabel: 'Role',
     outcomeLabel: 'Outcome',
     emptyMessage: 'No projects found for this filter.',
+    techLabel: 'Technologies',
     items: [
       {
         id: 'telemetry-console',
@@ -277,8 +278,13 @@ export const content = {
       '[Review my commit history, problem-solving track record, or grab a copy of my resume.]',
     copyButtonLabel: 'Copy email',
     copiedFeedback: 'Copied to clipboard',
+    copyErrorFeedback: 'Could not copy. Select the email address to copy it.',
     openProfileLabel: 'Visit',
     downloadLabel: 'Download PDF',
+    emailActionLabel: 'Email',
+    emailMissingLabel: 'Add your email in content.js',
+    profileMissingLabel: 'Add your profile link in content.js',
+    resumeMissingLabel: 'Add your resume PDF at public/resume.pdf',
     emailRow: {
       platform: 'Email',
       handle: '[you@example.com]',

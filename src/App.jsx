@@ -1,10 +1,24 @@
-import { content } from './data/content.js';
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
+import Layout from './components/Layout.jsx';
+import HomePage from './pages/HomePage.jsx';
+import ProjectsPage from './pages/ProjectsPage.jsx';
+import ExperiencePage from './pages/ExperiencePage.jsx';
+import RolesPage from './pages/RolesPage.jsx';
+import SocialsPage from './pages/SocialsPage.jsx';
 
 export default function App() {
   return (
-    <main style={{ padding: 'var(--space-8) var(--gutter)' }}>
-      <h1 style={{ fontFamily: 'var(--font-display)', margin: 0 }}>{content.site.name}</h1>
-      <p style={{ color: 'var(--text-muted)' }}>{content.site.role}</p>
-    </main>
+    <HashRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/experience" element={<ExperiencePage />} />
+          <Route path="/roles" element={<RolesPage />} />
+          <Route path="/socials" element={<SocialsPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
+      </Routes>
+    </HashRouter>
   );
 }

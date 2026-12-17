@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#09090b"/>
+  <circle cx="945" cy="290" r="245" fill="#17171c"/>
+  <circle cx="945" cy="290" r="170" fill="none" stroke="#d8a45e" stroke-opacity=".35" stroke-width="2"/>
+  <path d="M0 520h1200" stroke="#f3f1ec" stroke-opacity=".14"/>
+  <text x="88" y="115" fill="#d8a45e" font-family="Arial,sans-serif" font-size="18" letter-spacing="5">PORTFOLIO / SELECTED WORK</text>
+  <text x="80" y="300" fill="#f3f1ec" font-family="Arial,sans-serif" font-size="92" font-weight="700">[YOUR NAME]</text>
+  <text x="88" y="375" fill="#a6a49e" font-family="Arial,sans-serif" font-size="30">[Target Role] · Projects · Experience</text>
+  <text x="88" y="570" fill="#d8a45e" font-family="Arial,sans-serif" font-size="16" letter-spacing="4">EDIT src/data/content.js TO PERSONALIZE</text>
+</svg>
