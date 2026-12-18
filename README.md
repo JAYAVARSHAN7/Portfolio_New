@@ -3,8 +3,8 @@
 > A personal portfolio showcasing my engineering journey, projects, technical expertise, professional experience, and continuous exploration of technology.
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-Live-000000?style=for-the-badge&logo=vercel&logoColor=white)](YOUR_LIVE_WEBSITE_URL)
-[![GitHub](https://img.shields.io/badge/GitHub-Jayavarshan-181717?style=for-the-badge&logo=github)](https://github.com/Jayavarshan)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](YOUR_LINKEDIN_URL)
+[![GitHub](https://img.shields.io/badge/GitHub-Jayavarshan-181717?style=for-the-badge&logo=github)](https://github.com/JAYAVARSHAN7)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/jayavarshan25/)
 
 ---
 
