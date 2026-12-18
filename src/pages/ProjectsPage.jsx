@@ -35,7 +35,7 @@ export default function ProjectsPage({ embedded = false }) {
       {projects.length ? (
         <div className="project-grid">
           {projects.map((project, index) => (
-            <article className="project-card" key={project.id}>
+            <article className="project-card" key={project.id} id={project.id} tabIndex={-1}>
               <div className="project-card__topline">
                 <span>{String(index + 1).padStart(2, '0')}{!project.year.includes('[EDIT:') && ` / ${project.year}`}</span>
                 <div className="tag-list">

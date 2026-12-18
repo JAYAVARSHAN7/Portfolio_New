@@ -17,7 +17,17 @@ export default function Layout() {
   // Close mobile menu and scroll to top on every route change
   useEffect(() => {
     setMenuOpen(false);
-    window.scrollTo(0, 0);
+    const focusId = new URLSearchParams(location.search).get('focus');
+    const target = focusId ? document.getElementById(focusId) : null;
+    if (target) {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    } else {
+      window.scrollTo(0, 0);
+    }
 
     const description = document.querySelector('meta[name="description"]');
     if (description) description.setAttribute('content', content.site.metaDescription);
@@ -33,8 +43,8 @@ export default function Layout() {
     );
     document.title = activeRoute && activeRoute.path !== '/'
       ? `${activeRoute.title} — ${content.site.pageTitleSuffix}`
-      : `${content.site.pageTitleSuffix} — ${content.site.role}`;
-  }, [location.pathname]);
+      : `${content.site.pageTitleSuffix} — Personal Portfolio`;
+  }, [location.pathname, location.search]);
 
   const isHome = location.pathname === '/';
 
@@ -115,7 +125,7 @@ export default function Layout() {
       <footer className="site-footer">
         <div className="site-footer__inner">
           <div className="site-footer__left">
-            <BrandLogo className="brand-logo--footer" />
+            <BrandLogo className="brand-logo--footer" loading="lazy" />
             <span className="site-footer__brand">{content.site.name}</span>
             <span className="site-footer__sep" aria-hidden="true">
               /

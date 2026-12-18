@@ -93,7 +93,7 @@ export default function MobileMenu({ isOpen, onClose, returnFocusRef }) {
                 <span className="mobile-menu__index">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
-                <span>{item.title}</span>
+                <span>{item.label}</span>
               </NavLink>
             </li>
           ))}

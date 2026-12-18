@@ -12,7 +12,7 @@ export default function OtherSidePage() {
         <section className="narrative-block">
           <h2>{content.otherSide.communityHeading}</h2>
           {content.experience.community.map((item) => (
-            <div key={item.title}><h3>{item.title}</h3><p>{item.description}</p></div>
+            <div key={item.title} id={item.id} tabIndex={item.id ? -1 : undefined}><h3>{item.title}</h3><p>{item.description}</p></div>
           ))}
         </section>
         <section className="narrative-block">

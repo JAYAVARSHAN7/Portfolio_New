@@ -13,7 +13,7 @@ export default function ExperiencePage() {
         <h2 className="section-heading" id="work-heading">{content.experience.workHeading}</h2>
         <ol className="timeline">
           {content.experience.entries.map((entry) => (
-            <li className="timeline__item" key={entry.id}>
+            <li className="timeline__item" key={entry.id} id={entry.id} tabIndex={-1}>
               <div className="timeline__marker" aria-hidden="true" />
               <div className="timeline__heading">
                 <div>
