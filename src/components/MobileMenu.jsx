@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { NavLink } from 'react-router-dom';
 import { content } from '../data/content.js';
+import BrandLogo from './BrandLogo.jsx';
 import './MobileMenu.css';
 
 const FOCUSABLE_SELECTOR =
@@ -65,7 +66,7 @@ export default function MobileMenu({ isOpen, onClose, returnFocusRef }) {
       aria-label={content.nav.mobileMenuLabel}
     >
       <div className="mobile-menu__top">
-        <span className="mobile-menu__wordmark">{content.site.wordmark}</span>
+        <span className="mobile-menu__wordmark" aria-label={content.site.wordmark}><BrandLogo /></span>
         <button
           ref={closeBtnRef}
           type="button"

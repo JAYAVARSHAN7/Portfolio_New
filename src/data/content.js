@@ -23,7 +23,7 @@ export const content = {
 
   nav: {
     skipLabel: 'Skip to main content',
-    contactEdgeLabel: 'Contact',
+    contactEdgeLabel: 'Contact and Profiles',
     menuOpenLabel: 'Open navigation menu',
     menuCloseLabel: 'Close navigation menu',
     menuLabel: 'Menu',
@@ -33,14 +33,23 @@ export const content = {
     mobilePrimaryLabel: 'Mobile primary',
     links: [
       { path: '/', label: 'Home', title: 'Home' },
-      { path: '/projects', label: 'Projects', title: 'Projects' },
-      { path: '/experience', label: 'Experience', title: 'Experience' },
-      { path: '/roles', label: 'Skills', title: 'Skills and experience areas' },
-      { path: '/socials', label: 'Contact', title: 'Contact and profiles' },
+      { path: '/about', label: 'About me', title: 'About me' },
+      { path: '/experiences', label: 'Experiences', title: 'Experiences' },
+      { path: '/skills-projects', label: 'Skills and Projects', title: 'Skills and Projects' },
+      { path: '/other-side', label: 'Other side', title: 'Other side' },
+      { path: '/contact', label: 'Contact and Profiles', title: 'Contact and Profiles' },
     ],
   },
 
   home: {
+    headline: ['Curious by nature.', 'An engineer by choice.'],
+    introduction: 'I’m Jayavarshan, an electronics and communication engineering student exploring software, AI-assisted automation, and embedded systems.',
+    edition: 'Personal portfolio',
+    posterLabel: 'Jayavarshan R D / Portfolio',
+    aboutLabel: 'Get to know me',
+    workHeading: 'Selected work',
+    workLink: 'Explore skills and projects',
+    aboutHeading: 'The person behind the work',
     eyebrow: 'ECE · CHENNAI INSTITUTE OF TECHNOLOGY · 2024–2028',
     heroLines: ['SOFTWARE', 'AI &', 'SYSTEMS'],
     portrait: {
@@ -61,6 +70,29 @@ export const content = {
     ],
     primaryCta: { label: 'View projects', to: '/projects' },
     secondaryCta: { label: 'Download CV', href: '/resume.pdf' },
+  },
+
+  about: {
+    kicker: '01 / About me',
+    title: 'A little about me.',
+    introduction: 'I’m Jayavarshan R D, an Electronics & Communication Engineering student at Chennai Institute of Technology.',
+    perspective: 'My work spans software, AI-assisted automation, and embedded systems. I’ve also worked on environmental monitoring and helped organize student and community events.',
+    educationHeading: 'Education',
+    communityHeading: 'Community involvement',
+  },
+  otherSide: {
+    kicker: 'Beyond the desk',
+    title: 'The other side.',
+    introduction: 'Community work, events, and the challenges I’ve taken on beyond coursework.',
+    communityHeading: 'Community & volunteering',
+    achievementsHeading: 'Competitions & recognition',
+    personalHeading: 'Interests beyond engineering',
+    personalNote: '[EDIT: add your hobbies, interests, or a personal story]',
+  },
+  skillsProjects: {
+    kicker: 'Practice & portfolio',
+    title: 'Skills and Projects',
+    introduction: 'Explore the tools, areas of practice, and projects behind my engineering work.',
   },
 
   projects: {

@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { content } from '../data/content.js';
 import MobileMenu from './MobileMenu.jsx';
+import BrandLogo from './BrandLogo.jsx';
 import './Layout.css';
 
 export default function Layout() {
@@ -39,19 +40,22 @@ export default function Layout() {
 
   return (
     <div className="site-shell">
-      <a href="#main-content" className="skip-link">
+      <a href="#main-content" className="skip-link" onClick={(event) => {
+        event.preventDefault();
+        document.getElementById('main-content')?.focus();
+      }}>
         {content.nav.skipLabel}
       </a>
 
       <header className="site-header">
         <div className="site-header__inner">
-          <NavLink to="/" end className="brand-wordmark">
-            {content.site.wordmark}
+          <NavLink to="/" end className="brand-wordmark" aria-label={`${content.site.name} home`}>
+            <BrandLogo />
           </NavLink>
 
           <nav className="primary-nav" aria-label={content.nav.primaryLabel}>
             <ul className="primary-nav__list">
-              {content.nav.links.map((item) => (
+              {content.nav.links.filter((item) => item.path !== '/contact').map((item) => (
                 <li key={item.path}>
                   <NavLink
                     to={item.path}
@@ -83,13 +87,12 @@ export default function Layout() {
             </span>
           </button>
 
-          <Link
-            to="/socials"
+          <NavLink
+            to="/contact"
             className="edge-contact"
-            aria-label={`${content.nav.contactEdgeLabel} — go to socials and contact page`}
           >
             {content.nav.contactEdgeLabel}<span aria-hidden="true"> ↗</span>
-          </Link>
+          </NavLink>
         </div>
       </header>
 
@@ -101,6 +104,7 @@ export default function Layout() {
 
       <main
         id="main-content"
+        tabIndex={-1}
         className={`site-main${isHome ? ' site-main--home' : ''}`}
       >
         <div key={location.pathname} className="route-transition">
@@ -111,6 +115,7 @@ export default function Layout() {
       <footer className="site-footer">
         <div className="site-footer__inner">
           <div className="site-footer__left">
+            <BrandLogo className="brand-logo--footer" />
             <span className="site-footer__brand">{content.site.name}</span>
             <span className="site-footer__sep" aria-hidden="true">
               /

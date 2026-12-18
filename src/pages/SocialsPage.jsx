@@ -69,13 +69,12 @@ export default function SocialsPage() {
           <article className="profile-row" key={profile.platform}>
             <div className="profile-row__identity">
               <span className="profile-row__platform">{profile.platform}</span>
-              <span className="profile-row__handle">{profile.handle}</span>
+              {!profile.handle.includes('[EDIT:') && <span className="profile-row__handle">{profile.handle}</span>}
             </div>
-            <p>{profile.reason}</p>
+            <p>{profile.reason.split(' [EDIT:')[0]}</p>
             <div className="profile-row__actions">
-              {!profile.href || profile.href.includes('[')
-                ? <span className="profile-row__unavailable">{content.socials.profileMissingLabel}</span>
-                : <a href={profile.href} target="_blank" rel="noopener noreferrer">{content.socials.openProfileLabel} ↗</a>}
+              {profile.href && !profile.href.includes('[') &&
+                <a href={profile.href} target="_blank" rel="noopener noreferrer">{content.socials.openProfileLabel} ↗</a>}
             </div>
           </article>
         ))}

@@ -1,14 +1,14 @@
 import { content } from '../data/content.js';
 import './Pages.css';
 
-export default function RolesPage() {
+export default function RolesPage({ embedded = false }) {
   return (
-    <section className="page-container">
-      <header className="page-header">
+    <section className={embedded ? 'embedded-section' : 'page-container'}>
+      {embedded ? <h2 className="section-heading">Areas of practice</h2> : <header className="page-header">
         <span className="page-kicker">{content.roles.kicker}</span>
         <h1 className="page-title">{content.roles.title}</h1>
         <p className="page-subtitle">{content.roles.subtitle}</p>
-      </header>
+      </header>}
       <div className="role-grid">
         {content.roles.capabilities.map((capability, index) => (
           <article className="role-card" key={capability.id}>

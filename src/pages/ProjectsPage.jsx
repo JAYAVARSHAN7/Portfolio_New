@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { content } from '../data/content.js';
 import './Pages.css';
 
-export default function ProjectsPage() {
+export default function ProjectsPage({ embedded = false }) {
   const [activeFilter, setActiveFilter] = useState(content.projects.allFilterLabel);
   const filters = useMemo(
     () => [content.projects.allFilterLabel, ...new Set(content.projects.items.flatMap((item) => item.tags))],
@@ -13,12 +13,12 @@ export default function ProjectsPage() {
   );
 
   return (
-    <section className="page-container">
-      <header className="page-header">
+    <section className={embedded ? 'embedded-section' : 'page-container'}>
+      {embedded ? <h2 className="section-heading">{content.projects.title}</h2> : <header className="page-header">
         <span className="page-kicker">{content.projects.kicker}</span>
         <h1 className="page-title">{content.projects.title}</h1>
         <p className="page-subtitle">{content.projects.subtitle}</p>
-      </header>
+      </header>}
       <div className="filter-list" role="group" aria-label="Filter projects">
         {filters.map((filter) => (
           <button
@@ -37,7 +37,7 @@ export default function ProjectsPage() {
           {projects.map((project, index) => (
             <article className="project-card" key={project.id}>
               <div className="project-card__topline">
-                <span>{String(index + 1).padStart(2, '0')} / {project.year}</span>
+                <span>{String(index + 1).padStart(2, '0')}{!project.year.includes('[EDIT:') && ` / ${project.year}`}</span>
                 <div className="tag-list">
                   {project.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}
                 </div>
@@ -49,16 +49,16 @@ export default function ProjectsPage() {
               <p className="project-card__outcome">
                 <span>{content.projects.outcomeLabel}</span>{project.outcome}
               </p>
-              <p className="project-card__role">
+              {!project.role.includes('[EDIT:') && <p className="project-card__role">
                 <span>{content.projects.roleLabel}</span>{project.role}
-              </p>
+              </p>}
               {project.recognition && (
                 <p className="project-card__role">
                   <span>{content.projects.recognitionLabel}</span>{project.recognition}
                 </p>
               )}
               <ul className="tech-list" aria-label={content.projects.techLabel}>
-                {project.stack.map((item) => <li key={item}>{item}</li>)}
+                {project.stack.filter((item) => !item.includes('[EDIT:')).map((item) => <li key={item}>{item}</li>)}
               </ul>
               <div className="project-card__links">
                 <ProjectLink href={project.links.live} label={content.projects.liveLabel} />
