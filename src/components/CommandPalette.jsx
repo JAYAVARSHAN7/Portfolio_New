@@ -15,7 +15,6 @@ export default function CommandPalette({ open, onOpen, onClose }) {
   useEffect(() => {
     function shortcut(event) {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-        if (document.querySelector('.intro-screen')) return;
         event.preventDefault();
         if (open) onClose();
         else onOpen();

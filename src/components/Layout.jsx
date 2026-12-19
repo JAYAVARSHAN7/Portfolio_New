@@ -5,7 +5,6 @@ import MobileMenu from './MobileMenu.jsx';
 import BrandLogo from './BrandLogo.jsx';
 import SiteFooter from './SiteFooter.jsx';
 import CommandPalette from './CommandPalette.jsx';
-import MotionChrome from './MotionChrome.jsx';
 import './Layout.css';
 
 export default function Layout() {
@@ -130,7 +129,6 @@ export default function Layout() {
 
       <SiteFooter />
       <CommandPalette open={paletteOpen} onOpen={openPalette} onClose={closePalette} />
-      <MotionChrome pathname={location.pathname} />
     </div>
   );
 }

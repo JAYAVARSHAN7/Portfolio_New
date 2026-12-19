@@ -5,7 +5,7 @@ import BrandLogo from './BrandLogo.jsx';
 export default function SiteFooter() {
   const [status, setStatus] = useState('');
   const profiles = content.socials.profiles.filter((profile) =>
-    ['LinkedIn', 'GitHub'].includes(profile.platform) && !profile.href.includes('[')
+    ['LinkedIn', 'GitHub', 'Instagram', 'Substack'].includes(profile.platform) && !profile.href.includes('[')
   );
 
   async function copyEmail() {

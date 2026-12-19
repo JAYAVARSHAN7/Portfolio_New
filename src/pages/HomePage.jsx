@@ -1,31 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { content } from '../data/content.js';
 import HeroDashboard from '../components/HeroDashboard.jsx';
 import HomeHighlights from '../components/HomeHighlights.jsx';
-import useReducedMotion from '../components/useReducedMotion.js';
 import './Pages.css';
-
-function TypedHeadlineLine() {
-  const reducedMotion = useReducedMotion();
-  const [length, setLength] = useState(0);
-  const text = content.home.headlineLine;
-  useEffect(() => {
-    if (reducedMotion) return undefined;
-    const timer = window.setInterval(() => setLength((value) => {
-      if (value >= text.length) window.clearInterval(timer);
-      return Math.min(value + 1, text.length);
-    }), 30);
-    return () => window.clearInterval(timer);
-  }, [reducedMotion, text]);
-  return (
-    <p className="typed-line">
-      <span className="sr-only">{text}</span>
-      <span className="typed-line__measure" aria-hidden="true">{text}</span>
-      <span className="typed-line__text" aria-hidden="true">{reducedMotion ? text : text.slice(0, length)}</span>
-    </p>
-  );
-}
 
 export default function HomePage() {
   const pageRef = useRef(null);
@@ -58,7 +36,7 @@ export default function HomePage() {
           <h1 id="home-title">
             {content.home.headline.map((line, index) => <span key={line}>{index > 0 && ' '}{line}</span>)}
           </h1>
-          <TypedHeadlineLine />
+          <p className="hero-subheading">{content.home.headlineLine}</p>
           <p className="intro-hero__description">{content.home.introduction}</p>
           <div className="intro-hero__actions">
             <Link className="pill-button pill-button--dark" to={content.home.primaryCta.to}>

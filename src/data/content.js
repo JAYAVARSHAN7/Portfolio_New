@@ -45,7 +45,7 @@ export const content = {
     availability: 'Open to internships & full-time roles',
     availabilityDate: 'Available: Jan 2027',
     building: 'AI for Professional Services in Zoho',
-    headlineLine: 'Electronics student building AI automation for software teams.',
+    headlineLine: 'Engineering ideas into real-world solutions.',
     highlights: ['Projects', 'Skills', 'Journey'],
     featuredProjectId: 'flow-ops-website-automation',
     featuredLabel: 'Featured build',
@@ -366,6 +366,18 @@ export const content = {
         handle: 'JayavarshanRD',
         reason: 'Professional profile.',
         href: 'https://www.linkedin.com/in/jayavarshan25/',
+      },
+      {
+        platform: 'Instagram',
+        handle: '__not__jayyy__',
+        reason: 'Personal updates and moments.',
+        href: 'https://www.instagram.com/__not__jayyy__/',
+      },
+      {
+        platform: 'Substack',
+        handle: 'jayyyd77',
+        reason: 'Personal writing and notes.',
+        href: 'https://substack.com/@jayyyd77',
       },
       {
         platform: 'LeetCode',

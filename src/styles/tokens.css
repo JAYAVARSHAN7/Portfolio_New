@@ -1,16 +1,18 @@
 :root {
   color-scheme: light;
-  --bg: #ffffff;
+  --bg: #f8f7f3;
   --bg-elevated: #ffffff;
-  --bg-surface: #f3f3f1;
+  --bg-surface: #eaeae6;
   --text: #111111;
   --text-muted: #505050;
   --text-subtle: #626262;
-  --border: #dededb;
-  --border-strong: #bdbdb9;
-  --accent: #111111;
-  --accent-hover: #333333;
-  --accent-soft: #eeeeeb;
+  --border: #d8d8d3;
+  --border-strong: #b9b9b4;
+  --blue: #5266ff;
+  --blue-ink: #3548d4;
+  --accent: var(--blue-ink);
+  --accent-hover: #293ab8;
+  --accent-soft: #e5e8ff;
   --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-body: var(--font-display);
   --text-xs: 0.75rem;
