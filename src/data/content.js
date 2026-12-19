@@ -42,6 +42,32 @@ export const content = {
   },
 
   home: {
+    availability: 'Open to internships & full-time roles',
+    availabilityDate: 'Available: Jan 2027',
+    building: 'AI for Professional Services in Zoho',
+    headlineLine: 'Electronics student building AI automation for software teams.',
+    highlights: ['Projects', 'Skills', 'Journey'],
+    featuredProjectId: 'flow-ops-website-automation',
+    featuredLabel: 'Featured build',
+    featuredResult: 'Automated brief extraction, pattern matching, and validation for website builds.',
+    featuredMediaAlt: 'Illustration of a brief moving through matching and validation into a web page.',
+    caseStudyLabel: 'View case study',
+    stackHeading: 'Tools I work with',
+    stack: [
+      { name: 'Python', mark: 'Py', color: '#3776ab' },
+      { name: 'TensorFlow', mark: 'TF', color: '#e8871a' },
+      { name: 'ESP32', mark: 'IC', color: '#c43b36' },
+      { name: 'Git', mark: '◆', color: '#e84d31' },
+      { name: 'JavaScript', mark: 'JS', color: '#b99b00' },
+      { name: 'Node.js', mark: 'JS', color: '#43853d' },
+      { name: 'STM32', mark: 'ST', color: '#2879b8' },
+    ],
+    nowHeading: 'Now',
+    now: [
+      { label: 'Building', text: 'AI for Professional Services at Zoho.' },
+      { label: 'Learning', text: 'Electronics and communication engineering at Chennai Institute of Technology.' },
+      { label: 'Exploring', text: 'AI-assisted automation and embedded monitoring.' },
+    ],
     headline: ['Curious by nature.', 'Driven to build.'],
     introduction: "I'm Jayavarshan, an electronics and communication engineering student exploring AI, automation and engineering to turn ideas into meaningful real-world solutions.",
     edition: 'Personal portfolio',
@@ -76,6 +102,14 @@ export const content = {
     ],
     primaryCta: { label: 'Explore My Work', to: '/skills-projects' },
     secondaryCta: { label: 'Discover My Journey', to: '/experiences' },
+  },
+
+  footer: {
+    heading: "Have a problem worth solving? Let's talk.",
+    copyEmail: 'Copy email',
+    copied: 'Email copied',
+    copyFailed: 'Could not copy. Use the email link instead.',
+    resume: 'Resume',
   },
 
   about: {
@@ -323,15 +357,15 @@ export const content = {
     profiles: [
       {
         platform: 'GitHub',
-        handle: 'Jayavarshan',
-        reason: 'Project source repositories. [EDIT: add the exact GitHub profile URL]',
-        href: '[EDIT: GitHub profile URL]',
+        handle: 'JAYAVARSHAN7',
+        reason: 'Project source repositories.',
+        href: 'https://github.com/JAYAVARSHAN7',
       },
       {
         platform: 'LinkedIn',
         handle: 'JayavarshanRD',
-        reason: 'Professional profile. [EDIT: add the exact LinkedIn profile URL]',
-        href: '[EDIT: LinkedIn profile URL]',
+        reason: 'Professional profile.',
+        href: 'https://www.linkedin.com/in/jayavarshan25/',
       },
       {
         platform: 'LeetCode',

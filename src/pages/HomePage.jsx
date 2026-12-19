@@ -1,26 +1,34 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { content } from '../data/content.js';
+import HeroDashboard from '../components/HeroDashboard.jsx';
+import HomeHighlights from '../components/HomeHighlights.jsx';
+import useReducedMotion from '../components/useReducedMotion.js';
 import './Pages.css';
 
-function OrbitArtwork() {
+function TypedHeadlineLine() {
+  const reducedMotion = useReducedMotion();
+  const [length, setLength] = useState(0);
+  const text = content.home.headlineLine;
+  useEffect(() => {
+    if (reducedMotion) return undefined;
+    const timer = window.setInterval(() => setLength((value) => {
+      if (value >= text.length) window.clearInterval(timer);
+      return Math.min(value + 1, text.length);
+    }), 30);
+    return () => window.clearInterval(timer);
+  }, [reducedMotion, text]);
   return (
-    <svg className="orbit-art" viewBox="0 0 400 400" aria-hidden="true">
-      <g fill="none" stroke="currentColor" strokeWidth="0.85" transform="translate(200 200) rotate(-28)">
-        {Array.from({ length: 17 }, (_, i) => (
-          <ellipse key={i} rx={25 + i * 9} ry={158 - i * 2.2} />
-        ))}
-        {Array.from({ length: 9 }, (_, i) => (
-          <ellipse key={i} rx="168" ry={22 + i * 15} />
-        ))}
-      </g>
-    </svg>
+    <p className="typed-line">
+      <span className="sr-only">{text}</span>
+      <span className="typed-line__measure" aria-hidden="true">{text}</span>
+      <span className="typed-line__text" aria-hidden="true">{reducedMotion ? text : text.slice(0, length)}</span>
+    </p>
   );
 }
 
 export default function HomePage() {
   const pageRef = useRef(null);
-  const posterRef = useRef(null);
 
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return undefined;
@@ -42,28 +50,15 @@ export default function HomePage() {
     };
   }, []);
 
-  function moveArtwork(event) {
-    if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 12;
-    const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 12;
-    posterRef.current.style.setProperty('--art-x', `${x}px`);
-    posterRef.current.style.setProperty('--art-y', `${y}px`);
-  }
-
-  function resetArtwork() {
-    posterRef.current?.style.removeProperty('--art-x');
-    posterRef.current?.style.removeProperty('--art-y');
-  }
-
   return (
     <div className="home-page" ref={pageRef}>
       <section className="intro-hero" aria-labelledby="home-title">
         <div className="intro-hero__copy">
-          <p className="editorial-kicker"><span />{content.home.edition}</p>
+          <p className="availability-pill"><span aria-hidden="true" />{content.home.availability}</p>
           <h1 id="home-title">
             {content.home.headline.map((line, index) => <span key={line}>{index > 0 && ' '}{line}</span>)}
           </h1>
+          <TypedHeadlineLine />
           <p className="intro-hero__description">{content.home.introduction}</p>
           <div className="intro-hero__actions">
             <Link className="pill-button pill-button--dark" to={content.home.primaryCta.to}>
@@ -74,14 +69,7 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
-        <div className="intro-poster" ref={posterRef} aria-hidden="true" onPointerMove={moveArtwork} onPointerLeave={resetArtwork}>
-          <div className="intro-poster__top"><span>{content.home.posterLabel}</span><span>01</span></div>
-          <OrbitArtwork />
-          <div className="intro-poster__bottom">
-            <span className="intro-poster__initials">{content.home.portrait.fallbackInitials}</span>
-            <span className="intro-poster__mark">✳</span>
-          </div>
-        </div>
+        <HeroDashboard />
       </section>
       <section className="credibility-strip" aria-labelledby="credibility-heading" data-reveal>
         <div className="credibility-strip__inner">
@@ -97,6 +85,7 @@ export default function HomePage() {
           </ul>
         </div>
       </section>
+      <HomeHighlights />
       <section className="home-work" aria-labelledby="selected-work" data-reveal>
         <div className="home-work__heading">
           <div>

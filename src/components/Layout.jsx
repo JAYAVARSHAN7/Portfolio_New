@@ -3,11 +3,17 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { content } from '../data/content.js';
 import MobileMenu from './MobileMenu.jsx';
 import BrandLogo from './BrandLogo.jsx';
+import SiteFooter from './SiteFooter.jsx';
+import CommandPalette from './CommandPalette.jsx';
+import MotionChrome from './MotionChrome.jsx';
 import './Layout.css';
 
 export default function Layout() {
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const openPalette = useCallback(() => setPaletteOpen(true), []);
+  const closePalette = useCallback(() => setPaletteOpen(false), []);
   const menuTriggerRef = useRef(null);
 
   const closeMenu = useCallback(() => {
@@ -97,12 +103,12 @@ export default function Layout() {
             </span>
           </button>
 
-          <NavLink
-            to="/contact"
-            className="edge-contact"
-          >
-            {content.nav.contactEdgeLabel}<span aria-hidden="true"> ↗</span>
-          </NavLink>
+          <div className="header-actions">
+            <button type="button" className="command-trigger" onClick={openPalette} aria-label="Open page search" title="Search pages (Ctrl+K)">Ctrl K</button>
+            <NavLink to="/contact" className="edge-contact">
+              {content.nav.contactEdgeLabel}<span aria-hidden="true"> ↗</span>
+            </NavLink>
+          </div>
         </div>
       </header>
 
@@ -122,27 +128,9 @@ export default function Layout() {
         </div>
       </main>
 
-      <footer className="site-footer">
-        <div className="site-footer__inner">
-          <div className="site-footer__left">
-            <BrandLogo className="brand-logo--footer" loading="lazy" />
-            <span className="site-footer__brand">{content.site.name}</span>
-            <span className="site-footer__sep" aria-hidden="true">
-              /
-            </span>
-            <span className="site-footer__role">{content.site.role}</span>
-          </div>
-
-          <div className="site-footer__right">
-            {content.site.email.includes('[')
-              ? <span>{content.site.email}</span>
-              : <a href={`mailto:${content.site.email}`} className="site-footer__link">{content.site.email}</a>}
-            <span className="site-footer__copy">
-              © {content.site.copyrightYear}
-            </span>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
+      <CommandPalette open={paletteOpen} onOpen={openPalette} onClose={closePalette} />
+      <MotionChrome pathname={location.pathname} />
     </div>
   );
 }
