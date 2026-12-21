@@ -115,6 +115,7 @@
 .journey-chapter__photo, .journey-gallery__item { margin: 1.6rem 0 0; }
 .journey-chapter__photo img, .journey-gallery__item img {
   width: 100%;
+  height: auto;
   max-height: min(65vh, 560px);
   object-fit: contain;
   background: var(--bg-surface);

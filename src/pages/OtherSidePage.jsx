@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { content } from '../data/content.js';
+import { journeyImageSizes } from '../data/journeyImageSizes.js';
 import './Journey.css';
 
 const story = content.otherSide;
@@ -74,6 +75,7 @@ function JourneyTimeline() {
             </div>
             <figure className="journey-chapter__photo">
               <img src={photoUrl(chapter.photo)} alt={photoById[chapter.photo].title}
+                width={journeyImageSizes[chapter.photo][0]} height={journeyImageSizes[chapter.photo][1]}
                 loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
               <figcaption>{photoById[chapter.photo].title}</figcaption>
             </figure>
@@ -125,7 +127,8 @@ function JourneyGallery() {
               triggerRef.current = event.currentTarget;
               setSelected(index);
             }}>
-              <img src={photoUrl(photo.id)} alt="" loading="lazy" decoding="async" />
+              <img src={photoUrl(photo.id)} alt="" width={journeyImageSizes[photo.id][0]}
+                height={journeyImageSizes[photo.id][1]} loading="lazy" decoding="async" />
             </button>
             <figcaption><span>{photo.category}</span>{photo.title}</figcaption>
           </figure>
