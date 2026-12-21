@@ -4,6 +4,8 @@
  * clients, numbers, or claims. Search for "[EDIT:" to find every placeholder.
  */
 
+const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
+
 export const content = {
   site: {
     name: 'Jayavarshan R D',
@@ -12,10 +14,10 @@ export const content = {
     tagline: 'Software, AI-assisted automation, and embedded-systems projects at Chennai Institute of Technology.',
     pageTitleSuffix: 'Jayavarshan R D',
     metaDescription: 'Explore Jayavarshan R D’s portfolio, featuring AI, automation, engineering projects, and experiences as an electronics and communication engineering student.',
-    ogImage: '/og-image.svg',
+    ogImage: asset('og-image.svg'),
     email: 'jayavarshand@gmail.com',
     phone: '+91 8248711015',
-    resumeUrl: '/resume.pdf',
+    resumeUrl: asset('resume.pdf'),
     resumeFilename: 'CIT_JAYAVARSHAN_RD_ECE.pdf',
     copyrightYear: '2026',
     footerNote: 'Electronics & Communication Engineering · Chennai Institute of Technology',
@@ -99,7 +101,7 @@ export const content = {
     eyebrow: 'ECE · CHENNAI INSTITUTE OF TECHNOLOGY · 2024–2028',
     heroLines: ['SOFTWARE', 'AI &', 'SYSTEMS'],
     portrait: {
-      src: '/portrait.png',
+      src: asset('portrait.png'),
       alt: 'Portrait of Jayavarshan R D',
       fallbackInitials: 'JRD',
       fallbackCaption: '[EDIT: add a cut-out portrait at public/portrait.png]',
@@ -366,7 +368,7 @@ export const content = {
       platform: 'CV',
       handle: 'CIT_JAYAVARSHAN_RD_ECE.pdf',
       reason: 'Education, internship experience, projects, achievements, and skills.',
-      href: '/resume.pdf',
+      href: asset('resume.pdf'),
     },
     profiles: [
       {
