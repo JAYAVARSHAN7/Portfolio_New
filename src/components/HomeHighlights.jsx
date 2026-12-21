@@ -10,15 +10,20 @@ export default function HomeHighlights() {
 
   return (
     <>
-      <section className="home-stats" aria-labelledby="milestones-heading">
-        <h2 id="milestones-heading">{content.home.milestoneHeading}</h2>
-        <dl className="home-stats__grid">
-          {content.home.milestones.map((stat) => (
-            <div key={stat.label}>
-              <dt>{stat.label}</dt><dd>{stat.value}</dd><dd className="home-stats__context">{stat.context}</dd>
-            </div>
+      <section className="home-affiliations" aria-labelledby="affiliations-heading">
+        <h2 id="affiliations-heading">{content.home.affiliationsHeading}</h2>
+        <div className="home-affiliations__grid">
+          {content.home.affiliations.map((item) => (
+            <Link className="affiliation" key={item.name} to={item.to}>
+              <span className="affiliation__mark">
+                <img src={`${import.meta.env.BASE_URL}affiliations/${item.logo}`} alt="" loading="lazy" decoding="async" />
+              </span>
+              <span className="affiliation__name">{item.name}</span>
+              <span className="affiliation__detail">{item.detail}</span>
+              <span className="affiliation__context">{item.context}</span>
+            </Link>
           ))}
-        </dl>
+        </div>
       </section>
       {project && (
         <section className="featured-build" aria-labelledby="featured-heading" data-reveal>

@@ -54,12 +54,13 @@ export const content = {
     featuredResult: 'Automated brief extraction, pattern matching, and validation for website builds.',
     featuredMediaAlt: 'Illustration of a brief moving through matching and validation into a web page.',
     caseStudyLabel: 'View case study',
-    milestoneHeading: 'Selected milestones',
-    milestones: [
-      { value: 'Winner', label: 'FOSSE Open Hardware Hackathon', context: 'IIT Bombay · EMIQ' },
-      { value: 'Silver', label: 'Handloom Hackathon', context: 'IIT Delhi · Loom OS' },
-      { value: '8.26 / 10', label: 'CGPA', context: 'Chennai Institute of Technology' },
-      { value: '< 10 ms', label: 'Response latency', context: 'EMIQ · reported in CV' },
+    affiliationsHeading: 'Selected Affiliations & Experiences',
+    // Logo sources are the organisations’ own websites and the TEDx logo generator.
+    affiliations: [
+      { name: 'Zoho', detail: 'AI Automation', context: 'Internship', logo: 'zoho.svg', to: '/experiences?focus=zoho-summer-intern' },
+      { name: 'IIT Delhi', detail: 'Innovation', context: 'Handloom Hackathon Silver Recognition', logo: 'iit-delhi.svg', to: '/skills-projects?focus=nesavu-loom-os' },
+      { name: 'TEDxChennai Institute of Technology', detail: 'Speaker Relations', context: 'Leadership', logo: 'tedx-source.png', to: '/other-side?focus=tedx-community' },
+      { name: 'IIT Bombay', detail: 'FOSSE Open Hardware Hackathon', context: 'Winner', logo: 'iit-bombay-emblem.png', to: '/skills-projects?focus=emiq-emission-monitoring' },
     ],
     flowPreview: {
       label: 'Flow OPS · Output study',
