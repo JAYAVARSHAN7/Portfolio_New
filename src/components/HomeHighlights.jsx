@@ -2,41 +2,32 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { content } from '../data/content.js';
 import ToolMark from './ToolMark.jsx';
+import ProjectPreview from './ProjectPreview.jsx';
 
 export default function HomeHighlights() {
-  const [animationPaused, setAnimationPaused] = useState(false);
   const [marqueePaused, setMarqueePaused] = useState(false);
   const project = content.projects.items.find((item) => item.id === content.home.featuredProjectId);
-  const tools = new Set(content.roles.skillGroups.flatMap((group) => group.items));
-  const stats = [
-    { value: content.projects.items.length, label: 'Selected projects' },
-    { value: content.experience.achievements.length, label: 'Competition recognitions' },
-    { value: tools.size, label: 'Tools and technologies listed' },
-  ];
 
   return (
     <>
-      <section className="home-stats" aria-label="Portfolio at a glance">
+      <section className="home-stats" aria-labelledby="milestones-heading">
+        <h2 id="milestones-heading">{content.home.milestoneHeading}</h2>
         <dl className="home-stats__grid">
-          {stats.map((stat) => <div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}
+          {content.home.milestones.map((stat) => (
+            <div key={stat.label}>
+              <dt>{stat.label}</dt><dd>{stat.value}</dd><dd className="home-stats__context">{stat.context}</dd>
+            </div>
+          ))}
         </dl>
       </section>
       {project && (
         <section className="featured-build" aria-labelledby="featured-heading" data-reveal>
-          <div className="featured-build__media">
-            <picture>
-              <source media="(prefers-reduced-motion: reduce)" srcSet="/flow-ops-workflow.png" />
-              <img src={animationPaused ? '/flow-ops-workflow.png' : '/flow-ops-workflow.gif'}
-                alt={content.home.featuredMediaAlt} width="640" height="320" loading="lazy" decoding="async" />
-            </picture>
-            <button className="animation-control" type="button" aria-pressed={animationPaused}
-              onClick={() => setAnimationPaused(!animationPaused)}>
-              {animationPaused ? 'Play illustration' : 'Pause illustration'}
-            </button>
-          </div>
+          <ProjectPreview />
           <div className="featured-build__copy">
             <p className="editorial-kicker"><span />{content.home.featuredLabel}</p>
-            <h2 id="featured-heading">{project.name}</h2>
+            <h2 id="featured-heading">
+              {project.name.split(' — ').map((part, index) => <span key={part}>{index > 0 && <span className="sr-only"> — </span>}{part}</span>)}
+            </h2>
             <p>{content.home.featuredResult}</p>
             <Link className="pill-button pill-button--dark" to={`/skills-projects?focus=${project.id}`}>
               {content.home.caseStudyLabel} <span aria-hidden="true">↗</span>

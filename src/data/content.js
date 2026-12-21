@@ -52,6 +52,20 @@ export const content = {
     featuredResult: 'Automated brief extraction, pattern matching, and validation for website builds.',
     featuredMediaAlt: 'Illustration of a brief moving through matching and validation into a web page.',
     caseStudyLabel: 'View case study',
+    milestoneHeading: 'Selected milestones',
+    milestones: [
+      { value: 'Winner', label: 'FOSSE Open Hardware Hackathon', context: 'IIT Bombay · EMIQ' },
+      { value: 'Silver', label: 'Handloom Hackathon', context: 'IIT Delhi · Loom OS' },
+      { value: '8.26 / 10', label: 'CGPA', context: 'Chennai Institute of Technology' },
+      { value: '< 10 ms', label: 'Response latency', context: 'EMIQ · reported in CV' },
+    ],
+    flowPreview: {
+      label: 'Flow OPS · Output study',
+      brief: 'Writer brief',
+      stages: ['Extract', 'Match', 'Validate', 'Render'],
+      page: 'Website automation',
+      caption: 'Illustrative output preview',
+    },
     stackHeading: 'Tools I work with',
     stack: [
       { name: 'Python', mark: 'Py', color: '#3776ab' },
