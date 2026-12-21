@@ -76,7 +76,7 @@
 .affiliation:first-child { padding-left: 0; border-left: 0; }
 .affiliation__mark { height: 5rem; width: 100%; display: flex; align-items: center; margin-bottom: 1.5rem; }
 .affiliation__mark img { display: block; width: auto; height: auto; max-width: min(100%, 9rem); max-height: 4.25rem; object-fit: contain; object-position: left center; transition: transform 220ms ease; }
-.affiliation:nth-child(3) .affiliation__mark img { max-width: min(100%, 7rem); }
+.affiliation:nth-child(3) .affiliation__mark img { max-width: min(100%, 10rem); }
 .affiliation:nth-child(4) .affiliation__mark img { max-height: 4.75rem; }
 .affiliation__name { font-size: clamp(1.05rem, 1.5vw, 1.4rem); font-weight: 750; line-height: 1.2; letter-spacing: -0.045em; transition: color 180ms ease; }
 .affiliation__detail { margin-top: 0.55rem; font-size: var(--text-sm); line-height: 1.4; }

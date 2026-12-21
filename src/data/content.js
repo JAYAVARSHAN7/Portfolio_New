@@ -59,7 +59,7 @@ export const content = {
     affiliations: [
       { name: 'Zoho', detail: 'AI Automation', context: 'Internship', logo: 'zoho.svg', to: '/experiences?focus=zoho-summer-intern' },
       { name: 'IIT Delhi', detail: 'Innovation', context: 'Handloom Hackathon Silver Recognition', logo: 'iit-delhi.svg', to: '/skills-projects?focus=nesavu-loom-os' },
-      { name: 'TEDxChennai Institute of Technology', detail: 'Speaker Relations', context: 'Leadership', logo: 'tedx-source.png', to: '/other-side?focus=tedx-community' },
+      { name: 'TEDxChennai Institute of Technology', detail: 'Speaker Relations', context: 'Leadership', logo: 'tedx-chennai.png', to: '/other-side?focus=tedx-community' },
       { name: 'IIT Bombay', detail: 'FOSSE Open Hardware Hackathon', context: 'Winner', logo: 'iit-bombay-emblem.png', to: '/skills-projects?focus=emiq-emission-monitoring' },
     ],
     flowPreview: {
