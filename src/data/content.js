@@ -131,8 +131,13 @@ export const content = {
 
   about: {
     kicker: '01 / About me',
-    title: 'A little about me.',
-    introduction: 'I’m Jayavarshan R D, an Electronics & Communication Engineering student at Chennai Institute of Technology.',
+    title: 'Curious by nature. Built through experience.',
+    introduction: 'I’m Jayavarshan R D, an Electronics & Communication Engineering student at Chennai Institute of Technology. This is the story of how building, leading and learning in public have shaped my journey.',
+    yearLabel: 'Jump to a year',
+    nowHeading: 'What I do now',
+    awardsHeading: 'Awards & recognition',
+    nowDescription: 'I’m studying Electronics & Communication Engineering while exploring AI-assisted automation, embedded systems and software. My internship at Zoho has given me experience with website automation and reusable frontend workflows.',
+    communityNote: 'Through IMPACT, I’ve also represented my college at the Hapag-Lloyd Student Connect programme, where I learned about shipping and logistics technology.',
     perspective: 'My work spans software, AI-assisted automation, and embedded systems. I’ve also worked on environmental monitoring and helped organize student and community events.',
     educationHeading: 'Education',
     communityHeading: 'Community involvement',
@@ -432,7 +437,7 @@ export const content = {
         platform: 'LinkedIn',
         handle: 'JayavarshanRD',
         reason: 'Professional profile.',
-        href: 'https://www.linkedin.com/in/jayavarshan25/',
+          href: 'https://www.linkedin.com/in/jayavarshan-rd/',
       },
       {
         platform: 'Instagram',
