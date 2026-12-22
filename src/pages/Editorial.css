@@ -1,5 +1,5 @@
 .site-header {
-  background: rgba(248, 247, 243, 0.96);
+  background: var(--bg);
   border-bottom-color: var(--border);
 }
 
@@ -153,8 +153,8 @@
   font-weight: 600;
   transition: background var(--duration-fast), color var(--duration-fast);
 }
-.pill-button--dark { color: white; background: var(--text); }
-.pill-button--dark:hover { background: #333; }
+.pill-button--dark { color: var(--bg); background: var(--text); }
+.pill-button--dark:hover { background: var(--text-muted); }
 .pill-button--light:hover { background: var(--bg-surface); }
 .intro-poster {
   position: relative;
@@ -163,7 +163,7 @@
   aspect-ratio: 1.08;
   border-radius: 1.25rem;
   color: #fff;
-  background-color: #111;
+  background-color: var(--inverse-bg);
   background-image: linear-gradient(#ffffff0a 1px, transparent 1px),
     linear-gradient(90deg, #ffffff0a 1px, transparent 1px);
   background-size: 28px 28px;
@@ -291,12 +291,12 @@
 
 .page-header { max-width: 900px; }
 .page-kicker { color: var(--text-muted); letter-spacing: 0.12em; }
-.page-title { font-weight: 800; letter-spacing: -0.065em; }
+.page-title { font-weight: 800; letter-spacing: var(--display-tracking); }
 .page-subtitle { line-height: 1.6; }
 .section-heading { font-weight: 700; letter-spacing: -0.055em; }
 .embedded-section + .embedded-section { margin-top: clamp(3rem, 6vw, 6rem); }
 .project-card, .role-card, .education-card {
-  border-radius: 1rem;
+  border-radius: var(--radius-card);
   background: var(--bg-elevated);
 }
 .filter-button, .tag, .tech-list li { border-radius: 999px; }
@@ -309,7 +309,7 @@
 .narrative-statement {
   padding: clamp(1.5rem, 3vw, 2.5rem);
   background: var(--text);
-  color: white;
+  color: var(--bg);
   border-radius: 1rem;
   font-size: clamp(1.4rem, 2.5vw, 2.3rem);
   line-height: 1.3;
@@ -323,10 +323,8 @@
 .narrative-block h2 { margin: 0 0 1rem; font-size: 1.45rem; letter-spacing: -0.045em; }
 .narrative-block h3 { margin: 1rem 0 0.25rem; font-size: 1rem; }
 .narrative-block p { margin: 0.25rem 0; color: var(--text-muted); }
-.site-footer { background: #111; color: white; border: 0; }
-.site-footer__brand { color: white; font-weight: 600; }
-.site-footer__inner, .site-footer__link { color: #c5c5c5; }
-.site-footer__link:hover { color: white; }
+.site-footer__brand { color: var(--text); font-weight: 600; }
+.site-footer__link:hover { color: var(--text); }
 
 @media (max-width: 800px) {
   .intro-hero { grid-template-columns: 1fr; gap: 1.5rem; }

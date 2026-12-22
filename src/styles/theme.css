@@ -1,20 +1,3 @@
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #141619;
-  --bg-elevated: #202329;
-  --bg-surface: #272a30;
-  --text: #f2f1ed;
-  --text-muted: #b9bbc3;
-  --text-subtle: #a5a8b1;
-  --border: #363940;
-  --border-strong: #535762;
-  --blue: #8493ff;
-  --blue-ink: #a4afff;
-  --accent: var(--blue-ink);
-  --accent-hover: #c2caff;
-  --accent-soft: #2b3154;
-}
-
 .theme-switch {
   display: grid;
   place-items: center;

@@ -22,14 +22,14 @@ function PipelineGraphic() {
       <svg viewBox="0 0 420 260" role="img" aria-label="Brief extraction, section matching, composition and review">
         <defs>
           <pattern id="xp-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#334155" strokeWidth=".7" />
+            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--inverse-border)" strokeWidth=".7" />
           </pattern>
           <marker id="xp-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-            <path d="M0 0 L6 3 L0 6" fill="#22d3ee" />
+            <path d="M0 0 L6 3 L0 6" fill="var(--inverse-accent)" />
           </marker>
         </defs>
         <rect width="420" height="260" fill="url(#xp-grid)" />
-        <g fill="none" stroke="#22d3ee" strokeWidth="1.5" markerEnd="url(#xp-arrow)">
+        <g fill="none" stroke="var(--inverse-accent)" strokeWidth="1.5" markerEnd="url(#xp-arrow)">
           <path d="M183 75 H233" />
           <path d="M317 103 V154" />
           <path d="M237 184 H187" />
@@ -39,9 +39,9 @@ function PipelineGraphic() {
           [237, 155, '03', 'Compose page'], [20, 155, '04', 'Review'],
         ].map(([x, y, number, label]) => (
           <g key={number} transform={`translate(${x} ${y})`}>
-            <rect width="163" height="58" rx="7" fill="#172536" stroke="#426077" />
-            <text x="12" y="20" fill="#67e8f9" fontSize="10" fontFamily="monospace">{number}</text>
-            <text x="12" y="42" fill="#f1f5f9" fontSize="15" fontWeight="600">{label}</text>
+            <rect width="163" height="58" rx="7" fill="var(--inverse-surface)" stroke="var(--inverse-border)" />
+            <text x="12" y="20" fill="var(--inverse-accent)" fontSize="10" fontFamily="monospace">{number}</text>
+            <text x="12" y="42" fill="var(--inverse-text)" fontSize="15" fontWeight="600">{label}</text>
           </g>
         ))}
       </svg>
