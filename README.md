@@ -2,7 +2,7 @@
 
 > A personal portfolio showcasing my engineering journey, projects, technical expertise, professional experience, and continuous exploration of technology.
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-Live-000000?style=for-the-badge&logo=vercel&logoColor=white)](YOUR_LIVE_WEBSITE_URL)
+[![Portfolio](https://img.shields.io/badge/Portfolio-Live-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://jayavarshan7.github.io/Portfolio_New/?v=5240918#/)
 [![GitHub](https://img.shields.io/badge/GitHub-Jayavarshan-181717?style=for-the-badge&logo=github)](https://github.com/JAYAVARSHAN7)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/jayavarshan25/)
 
