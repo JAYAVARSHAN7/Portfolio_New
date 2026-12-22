@@ -5,8 +5,20 @@ import { journeyImageSizes } from '../data/journeyImageSizes.js';
 import './AboutPage.css';
 
 const about = content.about;
-const milestones = about.milestones;
-const jumps = [...milestones.map(({ id, nav }) => ({ id, label: nav })), { id: 'now', label: 'Now' }];
+const chapters = about.milestones;
+
+function StoryPhoto({ id, caption, portrait = false }) {
+  const [width, height] = journeyImageSizes[id];
+  return (
+    <figure className={`story-photo${portrait ? ' story-photo--portrait' : ''}`}>
+      <div className="story-photo__frame">
+        <img src={`${import.meta.env.BASE_URL}journey/${id}.webp`} alt={caption}
+          width={width} height={height} loading={portrait ? 'eager' : 'lazy'} decoding="async" />
+      </div>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
 
 function jumpTo(id) {
   const target = document.getElementById(id);
@@ -20,47 +32,27 @@ function jumpTo(id) {
 
 export default function AboutPage() {
   const track = useRef(null);
-  const [active, setActive] = useState(jumps[0].id);
+  const [active, setActive] = useState(chapters[0].id);
 
   useEffect(() => {
     const container = track.current;
-    const sections = [...container.querySelectorAll('.life-milestone')];
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let frame = 0;
     const update = () => {
       frame = 0;
-      const anchor = Math.min(window.innerHeight * .35, 320);
-      let current = jumps[0].id;
-      jumps.forEach(({ id }) => {
+      const anchor = Math.min(window.innerHeight * .4, 320);
+      let current = chapters[0].id;
+      chapters.forEach(({ id }) => {
         if (document.getElementById(id)?.getBoundingClientRect().top <= anchor) current = id;
       });
       setActive(current);
       const bounds = container.getBoundingClientRect();
-      const progress = Math.max(0, Math.min(1, (anchor - bounds.top) / bounds.height));
-      container.style.setProperty('--life-progress', progress);
+      container.style.setProperty('--story-progress', Math.max(0, Math.min(1, (anchor - bounds.top) / bounds.height)));
     };
     const schedule = () => { if (!frame) frame = window.requestAnimationFrame(update); };
-    let observer;
-    if (!reduced && 'IntersectionObserver' in window) {
-      observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: .08 });
-      sections.forEach((section) => {
-        section.classList.add('will-reveal');
-        observer.observe(section);
-      });
-    }
     update();
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
     return () => {
-      observer?.disconnect();
-      sections.forEach((section) => section.classList.remove('will-reveal', 'is-visible'));
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
       window.cancelAnimationFrame(frame);
@@ -68,64 +60,68 @@ export default function AboutPage() {
   }, []);
 
   return (
-    <article className="about-story">
-      <header className="about-story__header">
-        <p className="about-story__eyebrow"><span />{about.kicker}</p>
-        <h1>{about.displayTitle[0]}<br />{about.displayTitle[1]}</h1>
-        <p className="about-story__intro"><em>{about.displaySubtitle}</em></p>
+    <article className="jay-story">
+      <header className="jay-story__hero">
+        <div className="jay-story__intro">
+          <p className="story-kicker"><span />About / {content.site.name}</p>
+          <h1>{about.displayTitle}</h1>
+          <p className="jay-story__lead">{about.displaySubtitle}</p>
+          <button type="button" className="story-start" onClick={() => jumpTo(chapters[0].id)}>
+            Follow my story <span aria-hidden="true">↓</span>
+          </button>
+        </div>
+        <StoryPhoto id={about.portrait} caption={about.portraitCaption} portrait />
       </header>
-      <nav className="life-jumps" aria-label="Timeline milestones">
-        {jumps.map(({ id, label }) => (
-          <button type="button" key={id} aria-current={active === id ? 'step' : undefined}
-            onClick={() => jumpTo(id)}>{label}</button>
-        ))}
-      </nav>
-      <div className="life-track" ref={track}>
-        {milestones.map((item) => {
-          const [width, height] = journeyImageSizes[item.photo];
-          return (
-            <article className="life-milestone" id={item.id} key={item.id} tabIndex={-1}>
-              <div className="life-milestone__left">
-                <span className="life-milestone__year">{item.year}</span>
-                <span className="life-milestone__badge">{item.badge}</span>
+
+      <section className="story-chapters" aria-labelledby="story-heading">
+        <div className="story-chapters__heading">
+          <div><p className="story-kicker"><span />The timeline</p><h2 id="story-heading">The story so far.</h2></div>
+          <nav className="story-index" aria-label="Story chapters">
+            {chapters.map((chapter, index) => (
+              <button type="button" key={chapter.id} aria-current={active === chapter.id ? 'step' : undefined}
+                onClick={() => jumpTo(chapter.id)}>
+                <span>{String(index + 1).padStart(2, '0')}</span> {chapter.nav}
+              </button>
+            ))}
+          </nav>
+        </div>
+        <div className="story-track" ref={track}>
+          {chapters.map((chapter, index) => (
+            <article className="story-chapter" id={chapter.id} key={chapter.id} tabIndex={-1}>
+              <div className="story-chapter__copy">
+                <p className="story-chapter__meta">
+                  <span>{String(index + 1).padStart(2, '0')} / {chapter.year}</span>
+                  <span>{chapter.badge}</span>
+                </p>
+                <h3>{chapter.title}</h3>
+                {chapter.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               </div>
-              <div className="life-milestone__right">
-                <h2>{item.title}</h2>
-                {item.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                <figure className="life-milestone__media">
-                  <div><img src={`${import.meta.env.BASE_URL}journey/${item.photo}.webp`}
-                    alt={item.caption} width={width} height={height} loading="lazy" decoding="async" /></div>
-                  <figcaption>{item.caption}</figcaption>
-                </figure>
-              </div>
+              <StoryPhoto id={chapter.photo} caption={chapter.caption} />
             </article>
-          );
-        })}
-      </div>
-      <p className="about-story__quote"><em>{about.closingQuote}</em></p>
-      <section className="about-summary" id="now" tabIndex={-1}>
-        <h2>{about.nowHeading}</h2>
-        <ul className="about-focus-list">
-          {about.currentFocus.map((item) => (
-            <li className="about-detail" key={item.title}>
-              <h3>{item.title}</h3><p>{item.description}</p>
-            </li>
           ))}
-        </ul>
+        </div>
       </section>
-      <section className="about-summary">
-        <h2>{about.educationHeading}</h2>
-        {content.experience.education.map((item) => (
-          <div className="about-detail" key={item.id}>
-            <h3>{item.degree}</h3><p>{item.institution} · {item.dates}</p>
-          </div>
-        ))}
+
+      <section className="story-present">
+        <div>
+          <p className="story-kicker"><span />Present day</p>
+          <h2>{about.nowHeading}</h2>
+          {about.currentFocus.map((item) => (
+            <div className="story-detail" key={item.title}><h3>{item.title}</h3><p>{item.description}</p></div>
+          ))}
+        </div>
+        <div>
+          <h2>{about.educationHeading}</h2>
+          {content.experience.education.map((item) => (
+            <div className="story-detail" key={item.id}><h3>{item.degree}</h3><p>{item.institution} · {item.dates}</p></div>
+          ))}
+        </div>
+        <div>
+          <h2>{about.awardsHeading}</h2>
+          {content.experience.achievements.map((award) => <p className="story-award" key={award}>{award}</p>)}
+        </div>
       </section>
-      <section className="about-summary">
-        <h2>{about.awardsHeading}</h2>
-        {content.experience.achievements.map((award) => <p className="about-detail" key={award}>{award}</p>)}
-      </section>
-      <section className="about-cta">
+      <section className="story-cta">
         <h2>{about.ctaHeading}</h2>
         <Link className="pill-button" to="/contact">{about.ctaLabel} ↗</Link>
       </section>

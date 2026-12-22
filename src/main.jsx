@@ -10,6 +10,10 @@ import './styles/global.css';
 import App from './App.jsx';
 import './pages/Editorial.css';
 import './pages/HomeExperience.css';
+import './styles/theme.css';
+import { applyTheme, readTheme } from './theme.js';
+
+applyTheme(readTheme());
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
