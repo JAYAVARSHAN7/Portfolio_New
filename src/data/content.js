@@ -518,6 +518,12 @@ export const content = {
   },
 
   socials: {
+    heroTitle: 'Let’s connect.',
+    heroIntro: 'Have a role, a project or an idea to discuss? Reach out through the channels below.',
+    identityLabel: 'Contact card',
+    contactHeading: 'Direct contact',
+    profilesHeading: 'Find me online',
+    profilesIntro: 'Professional work, code and a few personal corners of the internet.',
     kicker: 'Contact & Profiles',
     title: 'Contact & Profiles',
     subtitle: 'Email, CV, professional profiles, and competitive-programming details.',
