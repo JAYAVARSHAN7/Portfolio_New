@@ -1,65 +1,184 @@
-import { content } from '../data/content.js';
-import './Pages.css';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { content, experienceShowcase as story } from '../data/content.js';
+import './ExperiencePage.css';
+
+const linkedin = content.socials.profiles.find((profile) => profile.platform === 'LinkedIn').href;
+
+function goTo(id) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    block: 'start',
+  });
+}
+
+function PipelineGraphic() {
+  return (
+    <figure className="xp-system" aria-label="AI automation workflow from brief to review">
+      <figcaption><span>Workflow architecture</span><span>FIG 01</span></figcaption>
+      <svg viewBox="0 0 420 260" role="img" aria-label="Brief extraction, section matching, composition and review">
+        <defs>
+          <pattern id="xp-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#334155" strokeWidth=".7" />
+          </pattern>
+          <marker id="xp-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+            <path d="M0 0 L6 3 L0 6" fill="#22d3ee" />
+          </marker>
+        </defs>
+        <rect width="420" height="260" fill="url(#xp-grid)" />
+        <g fill="none" stroke="#22d3ee" strokeWidth="1.5" markerEnd="url(#xp-arrow)">
+          <path d="M183 75 H233" />
+          <path d="M317 103 V154" />
+          <path d="M237 184 H187" />
+        </g>
+        {[
+          [20, 45, '01', 'Extract brief'], [237, 45, '02', 'Match sections'],
+          [237, 155, '03', 'Compose page'], [20, 155, '04', 'Review'],
+        ].map(([x, y, number, label]) => (
+          <g key={number} transform={`translate(${x} ${y})`}>
+            <rect width="163" height="58" rx="7" fill="#172536" stroke="#426077" />
+            <text x="12" y="20" fill="#67e8f9" fontSize="10" fontFamily="monospace">{number}</text>
+            <text x="12" y="42" fill="#f1f5f9" fontSize="15" fontWeight="600">{label}</text>
+          </g>
+        ))}
+      </svg>
+      <p>Zoho Writer brief → review-ready page</p>
+    </figure>
+  );
+}
+
+function SkillTags({ skills, selected, onSelect }) {
+  if (!skills.length) return null;
+  return (
+    <div className="xp-tags">
+      {skills.map((skill) => (
+        <button type="button" key={skill} aria-pressed={selected === skill} onClick={() => onSelect(skill)}>
+          {skill}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export default function ExperiencePage() {
+  const [selectedSkill, setSelectedSkill] = useState('');
+  const related = selectedSkill
+    ? [...story.work.map((item) => ({ id: item.id, label: `${item.role} · ${item.company}`, skills: item.skills })),
+      ...story.leadership.map((item) => ({ id: item.id, label: item.company, skills: item.skills }))]
+      .filter((item) => item.skills.includes(selectedSkill))
+    : [];
+
+  function showSkill(skill) {
+    setSelectedSkill(skill);
+    goTo('xp-skills');
+  }
+
   return (
-    <section className="page-container">
-      <header className="page-header">
-        <span className="page-kicker">{content.experience.kicker}</span>
-        <h1 className="page-title">{content.experience.title}</h1>
-        <p className="page-subtitle">{content.experience.subtitle}</p>
-      </header>
-      <section className="experience-section" aria-labelledby="work-heading">
-        <h2 className="section-heading" id="work-heading">{content.experience.workHeading}</h2>
-        <ol className="timeline">
-          {content.experience.entries.map((entry) => (
-            <li className="timeline__item" key={entry.id} id={entry.id} tabIndex={-1}>
-              <div className="timeline__marker" aria-hidden="true" />
-              <div className="timeline__heading">
-                <div>
-                  <h3>{entry.role}</h3>
-                  <p className="timeline__company">{entry.company}</p>
-                </div>
-                <p className="timeline__date">{entry.dates}</p>
-              </div>
-              <p className="timeline__location">{entry.location}</p>
-              <ul className="detail-list">
-                {entry.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
-              </ul>
-            </li>
-          ))}
-        </ol>
-      </section>
-      <section className="education-section" aria-labelledby="education-heading">
-        <h2 className="section-heading" id="education-heading">{content.experience.educationHeading}</h2>
-        <div className="education-grid">
-          {content.experience.education.map((item) => (
-            <article className="education-card" key={item.id}>
-              <span className="education-card__date">{item.dates}</span>
-              <h3>{item.institution}</h3>
-              <p>{item.degree}</p>
-              <p className="timeline__location">{item.location}</p>
-              <ul className="detail-list">
-                {item.details.map((detail) => <li key={detail}>{detail}</li>)}
-              </ul>
-            </article>
-          ))}
+    <article className="xp-page">
+      <div className="xp-hero">
+        <div className="xp-hero__inner">
+          <div className="xp-hero__copy">
+            <p className="xp-kicker"><span />{story.eyebrow}</p>
+            <h1>{story.title}</h1>
+            <p className="xp-positioning">{story.positioning}</p>
+            <p className="xp-hero__intro">{story.intro}</p>
+            <p className="xp-status"><span />{story.status}</p>
+            <div className="xp-actions">
+              <Link to="/skills-projects" className="xp-button xp-button--primary">View work ↗</Link>
+              <a href={linkedin} target="_blank" rel="noopener noreferrer" className="xp-button">Connect on LinkedIn ↗</a>
+            </div>
+          </div>
+          <PipelineGraphic />
         </div>
-      </section>
-      <section className="experience-section" aria-labelledby="achievements-heading">
-        <h2 className="section-heading" id="achievements-heading">{content.experience.achievementsHeading}</h2>
-        <ul className="detail-list">
-          {content.experience.achievements.map((achievement) => <li key={achievement}>{achievement}</li>)}
-        </ul>
-      </section>
-      <section className="experience-section" aria-labelledby="community-heading">
-        <h2 className="section-heading" id="community-heading">{content.experience.communityHeading}</h2>
-        <ul className="detail-list">
-          {content.experience.community.map((item) => (
-            <li key={item.title}><strong>{item.title}:</strong> {item.description}</li>
+      </div>
+      <div className="xp-body">
+        <nav className="xp-nav" aria-label="Experience sections">
+          {[['xp-work', 'Engineering'], ['xp-leadership', 'Leadership'], ['xp-skills', 'Skills'], ['xp-contact', 'Contact']]
+            .map(([id, label]) => <button type="button" key={id} onClick={() => goTo(id)}>{label} ↓</button>)}
+        </nav>
+        <section className="xp-metrics" aria-label="Experience highlights">
+          {story.metrics.map((metric) => (
+            <div key={metric.label}>
+              <strong>{metric.value}</strong><span>{metric.label}</span><small>{metric.context}</small>
+            </div>
           ))}
-        </ul>
-      </section>
-    </section>
+        </section>
+
+        <section className="xp-section" id="xp-work" tabIndex={-1}>
+          <p className="xp-kicker"><span />01 / Technical work</p>
+          <h2>Engineering experience</h2>
+          <ol className="xp-timeline">
+            {story.work.map((item) => (
+              <li key={item.id} id={item.id} tabIndex={-1} className="xp-entry">
+                <div className="xp-entry__date"><span />{item.dates}</div>
+                <div className="xp-entry__body">
+                  <p className="xp-company">{item.company} · {item.location}</p>
+                  <h3>{item.role}</h3>
+                  <p className="xp-summary">{item.summary}</p>
+                  {item.highlights.length > 0 && <ul>{item.highlights.map((line) => <li key={line}>{line}</li>)}</ul>}
+                  {item.placeholder && <p className="xp-placeholder">{item.placeholder}</p>}
+                  <SkillTags skills={item.skills} selected={selectedSkill} onSelect={showSkill} />
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="xp-section" id="xp-leadership" tabIndex={-1}>
+          <p className="xp-kicker"><span />02 / Community</p>
+          <h2>Leadership &amp; community</h2>
+          <div className="xp-leadership-grid">
+            {story.leadership.map((item) => (
+              <article key={item.id} id={item.id} tabIndex={-1} className="xp-leadership-card">
+                <h3>{item.company}</h3>
+                <div className="xp-roles">{item.roles.map((role) => (
+                  <p key={role.role}><strong>{role.role}</strong><small>{role.dates}</small></p>
+                ))}</div>
+                <p className="xp-summary">{item.summary}</p>
+                {item.highlights.map((line) => <p key={line}>{line}</p>)}
+                <SkillTags skills={item.skills} selected={selectedSkill} onSelect={showSkill} />
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="xp-section" id="xp-skills" tabIndex={-1}>
+          <p className="xp-kicker"><span />03 / Toolkit</p>
+          <h2>Skills by practice</h2>
+          <div className="xp-skill-grid">
+            {story.skillGroups.map((group) => (
+              <div key={group.title}><h3>{group.title}</h3>
+                <SkillTags skills={group.skills} selected={selectedSkill}
+                  onSelect={(skill) => setSelectedSkill((current) => current === skill ? '' : skill)} />
+              </div>
+            ))}
+          </div>
+          {selectedSkill && <div className="xp-related" aria-live="polite">
+            <div><strong>{selectedSkill}</strong><button type="button" onClick={() => setSelectedSkill('')}>Clear ×</button></div>
+            {related.length ? related.map((item) => <button type="button" key={item.id} onClick={() => goTo(item.id)}>{item.label} ↗</button>)
+              : <p>Listed in the toolkit. No specific role is linked yet.</p>}
+          </div>}
+        </section>
+
+        <section className="xp-section xp-credentials">
+          <div><p className="xp-kicker"><span />04 / Background</p><h2>Education &amp; recognition</h2></div>
+          {content.experience.education.map((item) => (
+            <div key={item.id}><h3>{item.degree}</h3><p>{item.institution} · {item.dates}</p></div>
+          ))}
+          <ul>{content.experience.achievements.map((award) => <li key={award}>{award}</li>)}</ul>
+        </section>
+        <section className="xp-contact" id="xp-contact" tabIndex={-1}>
+          <h2>Open to software engineering &amp; product-building opportunities.</h2>
+          <div className="xp-actions">
+            <a className="xp-button xp-button--primary" href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a className="xp-button" href={`mailto:${content.site.email}`}>Email ↗</a>
+            <a className="xp-button" href={content.site.resumeUrl} download>Resume ↓</a>
+          </div>
+        </section>
+      </div>
+    </article>
   );
 }

@@ -6,6 +6,80 @@
 
 const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
 
+export const experienceShowcase = {
+  title: 'Jayavarshan R D',
+  eyebrow: 'Experience / Engineering & leadership',
+  positioning: 'Software Engineer & Product-Minded Builder',
+  intro: 'I build AI automation workflows, data-driven applications and connected systems, while leading teams and communities.',
+  status: 'Data Science Intern @ Zoho',
+  metrics: [
+    { value: '100+', label: 'Production pages automated', context: 'Zoho' },
+    { value: '630+', label: 'Templates indexed', context: '22 categories' },
+    { value: '15', label: 'Speaker Relations team', context: 'TEDx Chennai Institute of Technology' },
+    { value: '2+ yrs', label: 'Community leadership', context: 'IMPACT CIT' },
+  ],
+  work: [
+    {
+      id: 'zoho-data-science-intern', role: 'Data Science Intern', company: 'Zoho',
+      dates: 'Aug 2026 – Present', location: 'Chengalpattu, Tamil Nadu · On-site',
+      summary: 'Data science internship following my AI automation work at Zoho.',
+      highlights: [], placeholder: 'Data science deliverables will be added here.',
+      skills: [],
+    },
+    {
+      id: 'zoho-summer-intern', role: 'AI Automation Intern', company: 'Zoho',
+      dates: 'Jun 2026 – Aug 2026', location: 'Chennai, Tamil Nadu · On-site',
+      summary: 'Built a prompt-driven agent that turns Zoho Writer briefs into review-ready, multi-section web pages.',
+      highlights: [
+        'Designed a four-phase workflow for brief extraction, section matching, composition and browser-based review, with a six-step initialization sequence.',
+        'Integrated Zoho Writer REST APIs and OAuth 2.0 with validation gates for authentication failures and confidential content.',
+        'Used MCP browser automation to match relevant sections from team reference pages and 630+ live templates across 22 categories.',
+        'Generated page-specific HTML, CSS and JavaScript with BEM naming and seven responsive breakpoints. The workflow supported 100+ pages and was used by a five-member frontend team and marketing.',
+      ],
+      skills: ['JavaScript', 'HTML5', 'CSS3', 'REST APIs', 'OAuth 2.0', 'AI Agents', 'MCP Browser Automation', 'BEM Methodology', 'Responsive Design'],
+    },
+    {
+      id: 'iit-delhi-project-intern', role: 'Changemakers 2.0 Intern', company: 'IIT Delhi',
+      dates: 'Jun 2025', location: 'Delhi, India · Hybrid',
+      summary: 'Applied design thinking to environmental sustainability challenges.',
+      highlights: [
+        'Used empathy, ideation, prototyping and iterative testing to develop a response to a sustainability problem.',
+        'Designed and prototyped a smart exhaust emission monitoring system using IoT sensors and embedded systems for real-time tracking.',
+      ],
+      skills: ['IoT Sensors', 'Embedded Systems', 'Prototyping', 'Design Thinking'],
+    },
+  ],
+  leadership: [
+    {
+      id: 'tedx-community', company: 'TEDxChennai Institute of Technology',
+      roles: [
+        { role: 'Director of Speaker Relations', dates: 'Oct 2026 – Present' },
+        { role: 'Speaker Relations Manager', dates: 'Dec 2025 – Oct 2026' },
+      ],
+      summary: 'Coordinated a 15-member Speaker Relations team across selection, onboarding and mainstage delivery.',
+      highlights: ['Managed speaker requirements, logistics and communication with internal teams to support stage readiness.'],
+      skills: ['Speaker Relations', 'Event Management', 'Team Management', 'Logistics Management', 'Leadership'],
+    },
+    {
+      id: 'impact-community', company: 'IMPACT CIT',
+      roles: [
+        { role: 'Corporate Relations and Industrial Affairs Lead', dates: 'May 2026 – Present' },
+        { role: 'Podcaster', dates: 'Oct 2024 – May 2026' },
+      ],
+      summary: 'Led career-development initiatives and coordinated IMPACT’s participation in technology events and conferences.',
+      highlights: ['Researched, hosted and produced interviews with HR leaders, recruiters and industry professionals on hiring and career growth.'],
+      skills: ['Professional Networking', 'Podcasting', 'Team Management', 'Leadership'],
+    },
+  ],
+  skillGroups: [
+    { title: 'Languages & core', skills: ['Python', 'SQL', 'JavaScript', 'HTML5', 'CSS3'] },
+    { title: 'AI, data & APIs', skills: ['Machine Learning', 'AI Agents', 'REST APIs', 'OAuth 2.0', 'MCP Browser Automation', 'Dashboards'] },
+    { title: 'Hardware & systems', skills: ['IoT Sensors', 'Embedded Systems', 'Prototyping'] },
+    { title: 'Architecture & UI', skills: ['BEM Methodology', 'Responsive Design', 'Design Thinking'] },
+    { title: 'Leadership & community', skills: ['Leadership', 'Event Management', 'Team Management', 'Speaker Relations', 'Logistics Management', 'Professional Networking', 'Podcasting'] },
+  ],
+};
+
 export const content = {
   site: {
     name: 'Jayavarshan R D',
