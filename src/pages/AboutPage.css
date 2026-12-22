@@ -1,13 +1,76 @@
-.about-story {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 var(--gutter);
+.site-shell--about {
+  --bg: #0e0e0e;
+  --bg-elevated: #191919;
+  --bg-surface: #222;
+  --text: #f5f5f5;
+  --text-muted: #b0b0b0;
+  --text-subtle: #a0a0a0;
+  --border: #303030;
+  --border-strong: #484848;
+  --accent: #f5b82e;
+  --accent-hover: #ffd16a;
+  --accent-soft: #392b10;
+  --blue: #f5b82e;
+  --blue-ink: #f5b82e;
+  background: var(--bg);
+  color: var(--text);
+  color-scheme: dark;
 }
-
-.about-story__header {
-  padding: clamp(4rem, 9vw, 8rem) 0 clamp(3rem, 6vw, 5rem);
+.site-shell--about-light {
+  --bg: #f8f7f3;
+  --bg-elevated: #fff;
+  --bg-surface: #eaeae6;
+  --text: #111;
+  --text-muted: #505050;
+  --text-subtle: #626262;
+  --border: #d8d8d3;
+  --border-strong: #b9b9b4;
+  --accent: #825600;
+  --accent-hover: #694600;
+  --accent-soft: #f5e6c1;
+  --blue: #b77b0d;
+  --blue-ink: #825600;
+  color-scheme: light;
 }
+.site-shell--about .site-header { background: var(--bg); }
+.site-shell--about .site-header__inner { display: grid; grid-template-columns: 1fr auto 1fr; }
+.site-shell--about .brand-wordmark { text-transform: none; letter-spacing: 0; }
+.about-brand { display: block; line-height: 1.25; }
+.about-brand strong { display: flex; align-items: center; gap: .5rem; font-size: 1rem; }
+.about-brand i, .about-story__eyebrow span {
+  display: inline-block;
+  width: .5rem;
+  height: .5rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.about-brand small { display: block; margin: .2rem 0 0 1rem; color: var(--text-muted); font-size: .68rem; font-weight: 500; }
+.site-shell--about .primary-nav {
+  padding: .25rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+.site-shell--about .primary-nav__list { gap: clamp(.85rem, 2vw, 1.8rem); }
+.site-shell--about .primary-nav__link { text-transform: none; letter-spacing: 0; font-size: .9rem; }
+.site-shell--about .header-actions { justify-self: end; }
+.about-theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+.about-theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
 
+.about-story { max-width: 1280px; margin: 0 auto; padding: 0 var(--gutter); }
+.about-story__header { padding: clamp(4rem, 9vw, 8rem) 0 clamp(2rem, 4vw, 3.5rem); }
 .about-story__eyebrow {
   display: flex;
   align-items: center;
@@ -19,170 +82,138 @@
   letter-spacing: .12em;
   text-transform: uppercase;
 }
-
-.about-story__eyebrow span, .about-year__marker span {
-  width: .55rem;
-  height: .55rem;
-  border-radius: 50%;
-  background: var(--blue);
-}
-
-.about-story h1, .about-story h2 {
-  color: var(--text);
-  font-weight: 800;
-  letter-spacing: -.065em;
-}
-
-.about-story h1 {
-  max-width: 14ch;
-  margin: 0;
-  font-size: clamp(3rem, 7.5vw, 6.6rem);
-  line-height: 1.01;
-}
-
+.about-story h1, .about-story h2 { color: var(--text); font-weight: 800; letter-spacing: -.045em; }
+.about-story h1 { margin: 0; font-size: clamp(3rem, 7.6vw, 7rem); line-height: 1.02; }
 .about-story__intro {
-  max-width: 57ch;
-  margin: 1.5rem 0 2rem;
+  margin: 1.4rem 0 0;
+  max-width: 65ch;
   color: var(--text-muted);
-  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
-  line-height: 1.55;
+  font-size: clamp(1.05rem, 1.7vw, 1.4rem);
 }
-
-.about-years {
+.life-jumps {
+  position: sticky;
+  top: var(--nav-height);
+  z-index: 30;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: .5rem;
+  gap: .55rem;
+  padding: .85rem 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
 }
-
-.about-years > span {
-  margin-right: .35rem;
-  color: var(--text-muted);
-  font-size: var(--text-sm);
-}
-
-.about-years button {
-  padding: .55rem 1rem;
+.life-jumps button {
+  padding: .55rem 1.1rem;
   border: 1px solid var(--border-strong);
   border-radius: 999px;
   background: transparent;
   color: var(--text);
-  font: inherit;
   font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
-  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+  transition: background 180ms ease, color 180ms ease;
 }
-
-.about-years button:hover, .about-years button[aria-current] {
-  border-color: var(--text);
-  background: var(--text);
-  color: var(--bg);
-}
-
-.about-year {
-  position: relative;
-  padding: clamp(2rem, 5vw, 4rem) 0 clamp(3rem, 7vw, 6rem) clamp(1.25rem, 3vw, 2.5rem);
-  border-top: 1px solid var(--border);
-  border-left: 1px solid var(--border);
-  scroll-margin-top: calc(var(--nav-height) + 1rem);
-}
-
-.about-year__marker {
-  display: flex;
-  align-items: center;
-  gap: .8rem;
-  margin-bottom: 2rem;
-  font-size: clamp(2.4rem, 5vw, 4rem);
-  font-weight: 700;
-  letter-spacing: -.07em;
-  line-height: 1;
-}
-
-.about-year__marker span {
+.life-jumps button:hover { border-color: var(--accent); }
+.life-jumps button[aria-current] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.life-track { position: relative; --life-progress: 0; padding-left: clamp(1rem, 2.5vw, 2.25rem); }
+.life-track::before, .life-track::after {
+  content: '';
   position: absolute;
-  left: -.34rem;
-  top: clamp(2.7rem, 6vw, 4.9rem);
-  width: .65rem;
-  height: .65rem;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: var(--border);
+  pointer-events: none;
+}
+.life-track::after { background: var(--accent); transform: scaleY(var(--life-progress)); transform-origin: top; }
+.life-milestone {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding: clamp(3rem, 6vw, 6rem) 0;
+  border-bottom: 1px solid var(--border);
+  scroll-margin-top: calc(var(--nav-height) + 4.5rem);
+}
+.life-milestone::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * clamp(1rem, 2.5vw, 2.25rem) - 4px);
+  top: clamp(3.4rem, 6.4vw, 6.4rem);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
   box-shadow: 0 0 0 4px var(--bg);
 }
-
-.about-entry + .about-entry { margin-top: clamp(3rem, 6vw, 5rem); }
-.about-entry__period {
-  margin: 0 0 .7rem;
-  color: var(--blue-ink);
-  font-size: var(--text-xs);
+.life-milestone__left {
+  position: sticky;
+  top: calc(var(--nav-height) + 5.5rem);
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .9rem;
+}
+.life-milestone__year { font-size: clamp(2.2rem, 4.6vw, 4.5rem); font-weight: 800; letter-spacing: -.065em; line-height: 1; }
+.life-milestone__badge {
+  padding: .45rem .85rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: var(--text-sm);
   font-weight: 700;
-  letter-spacing: .1em;
-  text-transform: uppercase;
 }
-
-.about-story h2 {
+.life-milestone h2, .about-summary h2, .about-cta h2 {
   margin: 0 0 1rem;
-  font-size: clamp(2rem, 4.4vw, 3.7rem);
-  line-height: 1.08;
+  font-size: clamp(1.9rem, 3.6vw, 3.5rem);
+  line-height: 1.12;
 }
-
-.about-entry__copy, .about-summary > p:not(.about-story__eyebrow) {
-  max-width: 65ch;
+.life-milestone__right p, .about-summary > p, .about-detail p {
   color: var(--text-muted);
-  font-size: clamp(1rem, 1.5vw, 1.16rem);
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
   line-height: 1.7;
 }
-
-.about-entry__copy p { margin: 0 0 .85rem; }
-.about-photo {
-  width: fit-content;
-  max-width: 100%;
-  margin: 1.75rem 0 0;
+.life-milestone__media { margin: 1.6rem 0 0; }
+.life-milestone__media > div { aspect-ratio: 16 / 10; overflow: hidden; border-radius: 14px; background: var(--bg-surface); }
+.life-milestone__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms var(--ease-out); }
+.life-milestone__media:hover img { transform: scale(1.025); }
+.life-milestone__media figcaption { margin-top: .65rem; color: var(--text-subtle); font-size: var(--text-sm); }
+.life-milestone.will-reveal .life-milestone__right { opacity: 0; transform: translateY(14px); }
+.life-milestone.will-reveal.is-visible .life-milestone__right {
+  opacity: 1;
+  transform: none;
+  transition: opacity 500ms ease, transform 500ms var(--ease-out);
 }
-
-.about-photo img {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  max-height: 34rem;
-  height: auto;
-  border-radius: .5rem;
-  object-fit: contain;
-}
-
-.about-photo figcaption {
-  margin-top: .65rem;
-  color: var(--text-subtle);
-  font-size: var(--text-sm);
-}
-
-.about-summary {
-  padding: clamp(2.5rem, 6vw, 5rem) 0;
-  border-top: 1px solid var(--border);
-}
-
-.about-detail {
-  padding: 1rem 0;
-  margin: 0;
-  border-bottom: 1px solid var(--border);
+.about-story__quote {
+  margin: clamp(2.5rem, 5vw, 5rem) 0;
+  max-width: 65ch;
   color: var(--text-muted);
+  font-size: clamp(1.15rem, 2vw, 1.6rem);
 }
+.about-summary { padding: clamp(2.5rem, 5vw, 4.5rem) 0; border-top: 1px solid var(--border); }
+.about-summary, #now { scroll-margin-top: calc(var(--nav-height) + 4.5rem); }
+.about-detail { padding: .8rem 0; color: var(--text-muted); }
+.about-detail h3, .about-detail p { margin: 0; }
+.about-focus-list { margin: 0; padding: 0; list-style: none; }
+.site-shell--about .footer-contact { display: none; }
+.about-cta { text-align: center; padding: clamp(3rem, 7vw, 7rem) 0; border-top: 1px solid var(--border); }
+.about-cta .pill-button { background: var(--accent); color: var(--bg); border-color: var(--accent); }
 
-.about-detail h3 { margin: 0 0 .35rem; color: var(--text); }
-.about-detail p { margin: 0; }
-.about-story__end {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  padding: 2rem 0 5rem;
-  border-top: 1px solid var(--border);
+@media (max-width: 959px) {
+  .site-shell--about .site-header__inner { grid-template-columns: 1fr auto auto; gap: .75rem; }
+  .site-shell--about .primary-nav { display: none; }
+  .life-milestone { grid-template-columns: minmax(0, 26%) minmax(0, 1fr); }
 }
-
-@media (max-width: 600px) {
-  .about-story__header { padding-top: 3rem; }
-  .about-year { padding-left: 1.15rem; }
-  .about-photo img { max-height: 27rem; }
+@media (max-width: 640px) {
+  .life-milestone { grid-template-columns: 1fr; gap: 1.5rem; }
+  .life-milestone__left { position: static; }
+  .life-milestone__year { font-size: 2.5rem; }
+  .life-jumps { gap: .35rem; }
+  .life-jumps button { padding: .45rem .75rem; }
+  .about-brand small { font-size: .6rem; }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .about-years button { transition: none; }
+  .life-milestone.will-reveal .life-milestone__right { opacity: 1; transform: none; }
+  .life-milestone__media img, .life-jumps button { transition: none; }
 }

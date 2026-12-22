@@ -11,6 +11,7 @@ export default function Layout() {
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [aboutTheme, setAboutTheme] = useState('dark');
   const openPalette = useCallback(() => setPaletteOpen(true), []);
   const closePalette = useCallback(() => setPaletteOpen(false), []);
   const menuTriggerRef = useRef(null);
@@ -52,9 +53,17 @@ export default function Layout() {
   }, [location.pathname, location.search]);
 
   const isHome = location.pathname === '/';
+  const isAbout = location.pathname === '/about';
+  const aboutLinks = [
+    { path: '/', label: 'Home' },
+    { path: '/about', label: 'About' },
+    { path: '/skills-projects', label: 'Projects' },
+    { path: '/other-side', label: 'Gallery' },
+    { path: '/contact', label: 'Contact' },
+  ];
 
   return (
-    <div className="site-shell">
+    <div className={`site-shell${isAbout ? ` site-shell--about site-shell--about-${aboutTheme}` : ''}`}>
       <a href="#main-content" className="skip-link" onClick={(event) => {
         event.preventDefault();
         document.getElementById('main-content')?.focus();
@@ -65,12 +74,15 @@ export default function Layout() {
       <header className="site-header">
         <div className="site-header__inner">
           <NavLink to="/" end className="brand-wordmark" aria-label={`${content.site.name} home`}>
-            <BrandLogo />
+            {isAbout ? <span className="about-brand">
+              <strong><i aria-hidden="true" />{content.site.name}</strong>
+              <small>Electronics &amp; Communication</small>
+            </span> : <BrandLogo />}
           </NavLink>
 
           <nav className="primary-nav" aria-label={content.nav.primaryLabel}>
             <ul className="primary-nav__list">
-              {content.nav.links.filter((item) => item.path !== '/contact').map((item) => (
+              {(isAbout ? aboutLinks : content.nav.links.filter((item) => item.path !== '/contact')).map((item) => (
                 <li key={item.path}>
                   <NavLink
                     to={item.path}
@@ -103,10 +115,14 @@ export default function Layout() {
           </button>
 
           <div className="header-actions">
-            <button type="button" className="command-trigger" onClick={openPalette} aria-label="Open page search" title="Search pages (Ctrl+K)">Ctrl K</button>
-            <NavLink to="/contact" className="edge-contact">
+            {isAbout ? <button type="button" className="about-theme-toggle"
+              aria-label={aboutTheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              onClick={() => setAboutTheme((theme) => theme === 'dark' ? 'light' : 'dark')}>
+              {aboutTheme === 'dark' ? '☼' : '☾'}
+            </button> : <button type="button" className="command-trigger" onClick={openPalette} aria-label="Open page search" title="Search pages (Ctrl+K)">Ctrl K</button>}
+            {!isAbout && <NavLink to="/contact" className="edge-contact">
               {content.nav.contactEdgeLabel}<span aria-hidden="true"> ↗</span>
-            </NavLink>
+            </NavLink>}
           </div>
         </div>
       </header>

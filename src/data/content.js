@@ -130,6 +130,44 @@ export const content = {
   },
 
   about: {
+    displayTitle: ['Building across hardware,', 'code, and AI'],
+    displaySubtitle: 'I wire, I code, I ship, and I learn in public. Here is the map of how I got here.',
+    milestones: [
+      {
+        id: 'early-days', year: 'Foundations', nav: 'Early Days', badge: 'ECE undergraduate · 2024',
+        title: 'It started with curiosity',
+        paragraphs: [
+          'I began Electronics and Communication Engineering at Chennai Institute of Technology in 2024. At orientation, I said my dream was to become an analog engineer at Texas Instruments.',
+          'I joined the Coffee Houses Reading Club and IMPACT, where I began as a podcaster and later took on corporate relations and industrial affairs responsibilities.',
+        ],
+        photo: 'orientation', caption: 'Speaking at college orientation',
+      },
+      {
+        id: '2025', year: '2025', nav: '2025', badge: 'Building & community',
+        title: 'Taking ideas beyond the classroom',
+        paragraphs: [
+          'In May, I participated in the IIT Delhi Changemaker Programme. I built my first project in June and later pitched a startup idea before the Ministry of Education.',
+          'Working with other builders gave me a new appreciation for turning an idea into a prototype and communicating it clearly.',
+        ],
+        photo: 'engineering-lab', caption: 'A moment in the lab',
+      },
+      {
+        id: '2026', year: '2026', nav: '2026', badge: 'AI automation · leadership',
+        title: 'Turning prototypes into systems',
+        paragraphs: [
+          'My Zoho internship brought me into AI-assisted website automation and reusable frontend workflows. I joined in June and continued into a second phase in November.',
+          'I also worked on EMIQ, an environmental monitoring platform connecting embedded hardware and software, and supported speaker relations for TEDx Chennai Institute of Technology.',
+        ],
+        photo: 'zoho-desk', caption: 'My Zoho internship desk',
+      },
+    ],
+    closingQuote: 'From electronics to software and AI-assisted workflows, I’m still learning how to build things that matter.',
+    currentFocus: [
+      { title: 'Aspiring Software Development Engineer', description: 'Focused on data structures, algorithms and reliable full-stack systems.' },
+      { title: 'IoT & AI builder', description: 'Exploring how ESP32 hardware, FastAPI backends and React interfaces work together.' },
+    ],
+    ctaHeading: 'You know my story. Now tell me yours.',
+    ctaLabel: 'Send me a message',
     kicker: '01 / About me',
     title: 'Curious by nature. Built through experience.',
     introduction: 'I’m Jayavarshan R D, an Electronics & Communication Engineering student at Chennai Institute of Technology. This is the story of how building, leading and learning in public have shaped my journey.',
