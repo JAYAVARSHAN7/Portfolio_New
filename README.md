@@ -1,236 +1,165 @@
-# Jayavarshan R D | Personal Portfolio
+# Portfolio Website: Agent Build Instructions
 
-> A personal portfolio showcasing my engineering journey, projects, technical expertise, professional experience, and continuous exploration of technology.
+You are building a personal portfolio website that a recruiter will open from a resume link. Read this whole file first, then work through the steps **in order**. Do not skip ahead. After each step, run the check, make a git commit with the given message, and print a one-line status before moving on.
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-Live-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://jayavarshan7.github.io/Portfolio_New/?v=5240918#/)
-[![GitHub](https://img.shields.io/badge/GitHub-Jayavarshan-181717?style=for-the-badge&logo=github)](https://github.com/JAYAVARSHAN7)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/jayavarshan25/)
+## Goal
+
+A fast, elegant, dark and cinematic portfolio with five pages:
+
+1. **Home**
+2. **Projects**
+3. **Socials and Profiles**
+4. **Experience**
+5. **Roles and Responsibilities**
+
+A recruiter should understand who I am, what I have built and what I can own within 60 seconds.
+
+## Stack (do not change without asking)
+
+- Vite + React, plain CSS (CSS variables, no UI kit)
+- React Router with `HashRouter` (works on GitHub Pages without 404 fixes)
+- Fonts via `@fontsource` packages, not a CDN: **Unbounded** (headings), **Inter** (body)
+- Deploy to GitHub Pages with GitHub Actions
+
+## Design direction
+
+Take the mood of a premium dark editorial landing page:
+
+- Near-black background, off-white text, **one** restrained accent color. Pick it once and keep it in `--accent`.
+- Huge, wide, heavy display headlines. The first line of the hero headline is **outlined** (`-webkit-text-stroke`, transparent fill), the following lines are solid.
+- Tiny, widely spaced, uppercase navigation. Small letter-spaced labels only where they carry meaning.
+- A cut-out portrait that **overlaps** the headline, with the text sitting behind the subject.
+- A vertical "Contact" link on the right edge, a short wordmark (my name) bottom-right, and two short value statements bottom-left.
+- Generous empty space. Spend the boldness on the hero. Keep every other page quiet and readable.
+- Motion: one page-load reveal on Home and subtle hover and route transitions. Respect `prefers-reduced-motion`.
+
+Structure inspiration (study the layout ideas, do not copy any site):
+
+- Brittany Chiang's portfolio: a calm sidebar and a clear reading order.
+- Bruno Simon's portfolio: one memorable interactive idea.
+- Lynn Fisher's site: personality in the small details.
+
+## Rules
+
+- All text content lives in **one file**: `src/data/content.js`. Components only read from it. I should be able to edit that single file to personalize the site.
+- Never invent facts about me. Use obvious placeholders such as `[Your Name]` and list every one in `TODO-CONTENT.md`.
+- No lorem ipsum. Write realistic, specific placeholder copy that shows the intended length and tone.
+- Accessibility: semantic HTML, visible focus states, alt text, contrast of at least 4.5:1, full keyboard navigation.
+- Responsive from 360px to 1920px. Test mobile first.
+- Commit after every step. Keep commits small. Do not push broken builds.
 
 ---
 
-## 01. Project Overview
+## Step 0: Intake (ask once, then continue)
 
-This repository contains the source code for my personal portfolio website, designed to present my technical capabilities, engineering projects, professional experiences, and achievements in a structured and interactive environment.
+Ask me for the following in a single message. If I do not answer, continue with placeholders.
 
-As an Electronics and Communication Engineering student exploring the intersection of Software Development, Artificial Intelligence, Embedded Systems, and Automation, this portfolio serves as a central platform to document my work and demonstrate my technical growth.
+- Full name, target role and a one-line pitch
+- Portrait photo (a transparent PNG cut-out is best) placed at `public/portrait.png`
+- 3 to 5 projects: name, what it does, my role, tech, live link, repo link, one result or metric
+- Work and internship history, and education
+- Links: email, GitHub, LinkedIn, resume PDF, plus any other profiles (LeetCode, Behance and similar)
+- Preferred accent color, or choose one yourself
 
-The website focuses on simplicity, usability, responsive design, and a distinctive visual identity.
+**Check:** you have written down what is known and what is a placeholder.
 
-## 02. About Me
+## Step 1: Scaffold
 
-**Jayavarshan R D**  
-Electronics and Communication Engineering  
-Chennai Institute of Technology (2024–2028)
+- Create the Vite React app, install `react-router-dom` and the `@fontsource` packages.
+- Set up folders: `src/components`, `src/pages`, `src/data`, `src/styles`.
+- Create `src/styles/tokens.css` with color, spacing, type scale and font variables.
+- Create `src/data/content.js` with the full content shape for all five pages.
+- Create `TODO-CONTENT.md`.
 
-I am an engineering student interested in building practical technology solutions across software development, AI/ML, automation, and embedded systems.
+**Check:** `npm run dev` runs with no errors.
+**Commit:** `chore: scaffold vite react app and content model`
 
-Currently exploring AI-assisted development and automation workflows at Zoho Corporation.
+## Step 2: Layout shell
 
-My interests include:
+- Build `Layout` with the top nav (logo wordmark on the left, five links), the vertical Contact link on the right edge and a footer.
+- Wire up `HashRouter` with five routes and a simple fade transition between them.
+- Build a mobile menu (full-screen overlay, focus trapped, closes on route change).
 
-- Artificial Intelligence and Machine Learning
-- Software Development and Automation
-- Embedded Systems and IoT
-- Data Analytics and Problem Solving
-- Sustainable Technology and Environmental Monitoring
+**Check:** every route renders, the nav highlights the active page and the mobile menu works.
+**Commit:** `feat: layout shell, routing and navigation`
 
-## 03. Featured Projects
+## Step 3: Home page
 
-### 1. EMIQ – Emission Monitoring Intelligence
+- Hero with the outlined first line, solid lines below, and the portrait overlapping the text (text behind the subject using `z-index`).
+- Two short value statements bottom-left, wordmark bottom-right, primary button "View projects" and a secondary link "Download resume".
+- If `portrait.png` is missing, show a tasteful placeholder so nothing looks broken.
+- A single load-in animation sequence.
 
-An industrial air-quality and emission monitoring system developed through the IIT Delhi innovation ecosystem.
+**Check:** the hero fits one screen on desktop and mobile, with no text overlapping the face.
+**Commit:** `feat: home page hero`
 
-- Real-time multi-sensor data acquisition.
-- Embedded firmware development using STM32.
-- ADC, I2C, SPI, and UART communication.
-- Low-latency environmental monitoring.
+## Step 4: Projects page
 
-### 2. Nesavu (Loom OS)
+- A list or grid of projects, each showing: name, one-line outcome, my role, tech chips, and Live and Repo links.
+- Tag filter (for example Web, Data, Mobile) built from the data.
+- Optional project image slot. If there is no image, use a clean typographic card, not an empty box.
 
-An AI-powered demand intelligence platform designed to address unpredictable market demand and income instability in the handloom sector.
+**Check:** filters work, all links open in a new tab with `rel="noopener noreferrer"`.
+**Commit:** `feat: projects page with filtering`
 
-- Demand trend analysis and festival-based forecasting.
-- Buyer reliability and trust-scoring framework.
-- Data-driven production planning.
+## Step 5: Experience page  
 
-**Recognition:** Silver Medalist – Handloom Hackathon, IIT Delhi.
+- A vertical timeline: company, role, dates, location, 2 to 4 bullet points per entry that start with a verb and include a number where possible.
+- An Education block below it.
+- A real timeline structure is fine here because the content is chronological.
 
-### 3. Flow OPS – Website Automation
+**Check:** the order is newest first and the layout is readable on mobile.
+**Commit:** `feat: experience and education timeline`
 
-An AI-assisted website automation system developed during my Zoho experience.
+## Step 6: Roles and Responsibilities page
 
-- Converts Writer briefs into production-ready landing pages.
-- Uses a structure-first composition approach.
-- Automates brief extraction, pattern matching, and validation.
-- Built around HTML, CSS, JavaScript, and Node.js.
+This page is different from Experience. Experience says **where and when**. This page says **what I own and how I work**.
 
-## 04. Technical Skills
+- One block per role I can fill (for example Frontend Developer, Full-stack Developer, Team Lead).
+- Each block has: what I own, my day-to-day responsibilities, tools I use and the impact I have had.
+- A compact skills overview grouped by area (Languages, Frontend, Backend, Tools).
 
-| Domain | Technologies |
-|---|---|
-| Programming | Python, C, C++, Java, JavaScript, TypeScript |
-| Frontend | HTML, CSS, JavaScript |
-| AI / ML | Scikit-learn, TensorFlow, OpenCV, Pandas, NumPy |
-| Backend | Node.js, Express.js, Flask |
-| Databases | MySQL, MongoDB, SQLite, Firebase |
-| Embedded Systems | STM32, ESP32, ARM Cortex-M4 |
-| Tools | Git, GitHub, Docker, AWS, Postman |
+**Check:** no content is duplicated from the Experience page.
+**Commit:** `feat: roles and responsibilities page`
 
-*This portfolio's actual implementation stack is documented separately below.*
+## Step 7: Socials and Profiles page
 
-## 05. Professional Experience
+- Large, clear link rows: GitHub, LinkedIn, email, LeetCode or similar, and resume download.
+- Each row shows the platform, my handle and a one-line reason to visit (for example "Open-source work and commit history").
+- A copy-email button with a small confirmation message.
 
-**Zoho Corporation – Summer Intern**  
-June 2026 – Present
+**Check:** all links are correct and the resume download works.
+**Commit:** `feat: socials and profiles page`
 
-- Developed AI-assisted automation workflows for website template creation and frontend development.
-- Worked with reusable HTML, CSS, and JavaScript components.
-- Explored AI-assisted development practices and workflow automation.
+## Step 8: Polish and quality pass
 
-**IIT Delhi – Project Intern**  
-May 2025 – June 2025
+- Add page titles, meta description, Open Graph image and a favicon.
+- Verify responsive behavior at 360, 768, 1280 and 1920 px.
+- Run Lighthouse. Target 90 or higher in Performance, Accessibility, Best Practices and SEO. Fix what is below that.
+- Compress images and remove unused code and dependencies.
+- Confirm reduced-motion works.
 
-- Worked on engineering solutions involving embedded systems and sustainability.
-- Processed and interpreted environmental pollution datasets.
-- Explored data-driven environmental monitoring workflows.
+**Commit:** `chore: polish, accessibility and performance`
 
-## 06. Achievements
+## Step 9: GitHub and deployment
 
-- Winner – FOSSE Open Hardware Hackathon, IIT Bombay.
-- Silver Medalist – Handloom Hackathon, IIT Delhi.
-- Second Runner-up – Ecotronics, SRM Ramapuram.
-- Top 10 – Technova, Techniche, IIT Guwahati.
-- LeetCode – 300+ problems solved.
-- CodeChef – 2-Star Coder.
+- Set `base` in `vite.config.js` to `/<repo-name>/` (use `/` if the repo is named `<username>.github.io`).
+- Add `.github/workflows/deploy.yml` that builds with Vite and deploys `dist` to GitHub Pages.
+- Initialize git if needed, connect the remote I give you, push `main`, and enable Pages with the GitHub Actions source.
+- Write a short project `README` replacement section at the top of this file: what the site is, how to run it, how to edit `content.js`, and the live URL.
 
-## 07. Technology Stack – Portfolio Website
+**Check:** the live URL loads, every route works after a hard refresh, and assets load without 404 errors.
+**Commit:** `ci: deploy to github pages`
 
-The following section describes the technologies used to build and maintain this website.
-
-Update this list to match the actual implementation.
-
-| Category | Technology |
-|---|---|
-| Structure | HTML5 |
-| Styling | CSS3 |
-| Programming | JavaScript |
-| Version Control | Git |
-| Repository Hosting | GitHub |
-| Deployment | To be configured |
-
-## 08. Key Features
-
-- Responsive and user-friendly interface.
-- Personal introduction and professional profile.
-- Dedicated project showcase.
-- Technical skills and experience sections.
-- Achievement and certification showcase.
-- Professional contact and social links.
-- Consistent visual identity and navigation.
-
-## 09. Project Structure
-
-The following is a suggested structure. Update it to reflect the actual repository.
-
-```text
-Portfolio/
-│
-├── index.html
-├── README.md
-│
-├── assets/
-│   ├── images/
-│   ├── icons/
-│   └── fonts/
-│
-├── css/
-│   └── style.css
-│
-├── js/
-│   └── script.js
-│
-└── docs/
-    └── screenshots/
-```
-
-## 10. Getting Started
-
-Follow these steps to run the project locally.
-
-### Prerequisites
-
-- Git
-- A modern web browser
-- Visual Studio Code (recommended)
-
-### Clone the Repository
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-### Navigate to the Project
-
-```bash
-cd YOUR_REPOSITORY_NAME
-```
-
-### Run Locally
-
-For a static HTML/CSS/JavaScript implementation, open `index.html` in your browser or use the VS Code Live Server extension.
-
-If the project uses a build tool or framework, follow the corresponding development commands.
-
-## 11. Testing and Quality Assurance
-
-The portfolio is intended to be evaluated across the following areas:
-
-- [ ] Responsive design across desktop, tablet, and mobile.
-- [ ] Navigation and internal link validation.
-- [ ] Functional contact and social links.
-- [ ] Image optimization and loading checks.
-- [ ] Browser compatibility.
-- [ ] Accessibility and semantic HTML checks.
-- [ ] Performance and loading speed.
-- [ ] Broken link and console error checks.
-- [ ] Deployment verification.
-
-## 12. Deployment
-
-The portfolio will be deployed through a web hosting platform and linked to this repository.
-
-Deployment checklist:
-
-- [ ] Production build verified.
-- [ ] Repository synchronized with the latest version.
-- [ ] Hosting configuration completed.
-- [ ] Live URL verified.
-- [ ] Mobile responsiveness checked.
-- [ ] Final deployment tested.
-
-## 13. Future Improvements
-
-- Advanced interactive project demonstrations.
-- Improved animations and micro-interactions.
-- Dedicated technical documentation for featured projects.
-- Performance optimization and accessibility improvements.
-- Blog or engineering notes section.
-- Continuous integration and automated deployment.
-
-## 14. Contact
-
-**Jayavarshan R D**
-
-- Email: jayavarshand@gmail.com
-- GitHub: [Jayavarshan](https://github.com/Jayavarshan)
-- LinkedIn: [Jayavarshan RD](YOUR_LINKEDIN_URL)
-
----
-
-<p align="center">
-  Designed and developed with curiosity, experimentation, and a passion for building technology.
-</p>
-
-<p align="center">
-  © 2026 Jayavarshan R D. All Rights Reserved.
-</p>
+## Definition of done
+
+- All five pages are complete and consistent in style
+- `content.js` is the only place I need to edit to personalize the site
+- `TODO-CONTENT.md` lists every placeholder still left
+- The site is live on GitHub Pages and scores 90+ on Lighthouse
+- The git history has one clear commit per step
+
+When finished, give me a short summary: the live link, what is still placeholder, and the three things I should personalize first.
+#   P o r t f o l i o _ N e w 
+ 
+ 
