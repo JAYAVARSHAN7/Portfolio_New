@@ -69,10 +69,10 @@ export default function HeroDashboard() {
         </div>
       </div>
       <OrbitArtwork />
+      <span className="dashboard__brand-stage" aria-label={`${content.site.name} logo`}>
+        <BrandLogo className="dashboard__brand-logo" />
+      </span>
       <div className="intro-poster__bottom">
-        <span className="dashboard__brand-stage" aria-label={`${content.site.name} logo`}>
-          <BrandLogo className="dashboard__brand-logo" />
-        </span>
         <div className="dashboard__details">
           <span>Currently building</span>
           <strong>{content.home.building}</strong>
