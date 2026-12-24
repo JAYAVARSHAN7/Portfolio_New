@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { content } from '../data/content.js';
 import useReducedMotion from './useReducedMotion.js';
+import BrandLogo from './BrandLogo.jsx';
 
 export function OrbitArtwork({ className = 'orbit-art' }) {
   return (
@@ -69,7 +70,9 @@ export default function HeroDashboard() {
       </div>
       <OrbitArtwork />
       <div className="intro-poster__bottom">
-        <span className="intro-poster__initials" aria-label={content.site.name}>{content.home.portrait.fallbackInitials}</span>
+        <span className="dashboard__brand-stage" aria-label={`${content.site.name} logo`}>
+          <BrandLogo className="dashboard__brand-logo" />
+        </span>
         <div className="dashboard__details">
           <span>Currently building</span>
           <strong>{content.home.building}</strong>

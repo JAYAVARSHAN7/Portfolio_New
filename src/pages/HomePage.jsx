@@ -7,6 +7,8 @@ import './Pages.css';
 
 export default function HomePage() {
   const pageRef = useRef(null);
+  const featuredProject = content.projects.items.find((project) => project.id === content.home.featuredProjectId);
+  const supportingProjects = content.projects.items.filter((project) => project.id !== content.home.featuredProjectId);
 
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return undefined;
@@ -72,19 +74,23 @@ export default function HomePage() {
           </div>
           <Link className="inline-link" to="/skills-projects">{content.home.workLink} <span aria-hidden="true">↗</span></Link>
         </div>
-        <div className="work-preview-grid">
-          {content.projects.items.map((project, index) => (
-            <Link className="work-preview" to="/skills-projects" key={project.id}>
-              <div className={`work-preview__art work-preview__art--${index + 1}`} aria-hidden="true">
-                <span className="work-preview__number">{String(index + 1).padStart(2, '0')}</span>
-                <span className="work-preview__shape" />
-              </div>
-              <div className="work-preview__info">
-                <div><p>{project.tags[0]}</p><h3>{project.name}</h3></div>
-                <span aria-hidden="true">↗</span>
-              </div>
-            </Link>
-          ))}
+        {featuredProject && <Link className="home-featured-work" to={`/skills-projects?focus=${featuredProject.id}`}>
+          <div className="home-featured-work__visual">
+            <img src={`${import.meta.env.BASE_URL}flow-ops-workflow.gif`} alt="Flow OPS workflow visual." loading="lazy" decoding="async" />
+            <span>{featuredProject.tags[0]}</span>
+          </div>
+          <div className="home-featured-work__copy">
+            <span className="home-featured-work__index">01 / Featured project</span>
+            <h3>{featuredProject.name}</h3>
+            <p>{featuredProject.problem}</p>
+            <span className="home-featured-work__cta">{content.home.caseStudyLabel} <span aria-hidden="true">↗</span></span>
+          </div>
+        </Link>}
+        <div className="home-work-list" aria-label="More selected projects">
+          {supportingProjects.map((project, index) => <Link key={project.id} to={`/skills-projects?focus=${project.id}`}>
+            <span>{String(index + 2).padStart(2, '0')}</span><strong>{project.name}</strong>
+            <span>{project.tags[0]}</span><span aria-hidden="true">↗</span>
+          </Link>)}
         </div>
       </section>
     </div>
