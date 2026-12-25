@@ -122,6 +122,16 @@ export default function AboutPage() {
           {content.experience.achievements.map((award) => <p className="story-award" key={award}>{award}</p>)}
         </div>
       </section>
+      <section className="story-personal" aria-labelledby="story-personal-heading">
+        <div className="story-personal__copy">
+          <p className="story-kicker"><span />Beyond engineering</p>
+          <h2 id="story-personal-heading">{about.beyondHeading}</h2>
+          <p>{about.beyondIntro}</p>
+        </div>
+        <ul aria-label="Interests">
+          {about.beyondInterests.map((interest, index) => <li key={interest} style={{ '--interest-hue': `${(index * 67 + 22) % 360}deg` }}>{interest}</li>)}
+        </ul>
+      </section>
       <section className="story-cta">
         <h2>{about.ctaHeading}</h2>
         <Link className="pill-button" to="/contact">{about.ctaLabel} ↗</Link>

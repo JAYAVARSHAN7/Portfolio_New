@@ -5,6 +5,7 @@ import MobileMenu from './MobileMenu.jsx';
 import BrandLogo from './BrandLogo.jsx';
 import SiteFooter from './SiteFooter.jsx';
 import CommandPalette from './CommandPalette.jsx';
+import JayGuide from './JayGuide.jsx';
 import { applyTheme, readTheme } from '../theme.js';
 import './Layout.css';
 
@@ -140,6 +141,7 @@ export default function Layout() {
 
       <SiteFooter />
       <CommandPalette open={paletteOpen} onOpen={openPalette} onClose={closePalette} />
+      <JayGuide />
     </div>
   );
 }

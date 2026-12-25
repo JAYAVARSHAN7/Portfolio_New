@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { galleryCategories, galleryIntro, galleryItems } from '../data/gallery.js';
+import { content } from '../data/content.js';
 import './PhotoGallery.css';
 
 const photoUrl = (id) => `${import.meta.env.BASE_URL}journey/${id}.webp`;
@@ -27,6 +28,9 @@ export default function OtherSidePage() {
         <p className="photo-journal__eyebrow"><span />Beyond</p>
         <h1>{galleryIntro.title}</h1>
         <p>{galleryIntro.description}</p>
+        <ul className="photo-journal__interests" aria-label="Jay’s interests beyond engineering">
+          {content.about.beyondInterests.map((interest, index) => <li key={interest} style={{ '--interest-hue': `${(index * 67 + 22) % 360}deg` }}>{interest}</li>)}
+        </ul>
       </header>
       <div className="photo-journal__filters" aria-label="Filter photos">
         {galleryCategories.map((item) => (

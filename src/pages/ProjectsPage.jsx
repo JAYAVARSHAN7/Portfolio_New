@@ -43,6 +43,11 @@ export default function ProjectsPage({ embedded = false }) {
           <p className="selected-work__eyebrow"><span />{content.projects.kicker}</p>
           <h1>{content.projects.title}</h1>
           <p className="selected-work__intro">{content.projects.subtitle}</p>
+          <div className="selected-work__principle">
+            <span>How I start</span>
+            <strong>{content.about.buildingPrinciple}</strong>
+            <p>{content.about.buildingPrincipleDetail}</p>
+          </div>
         </header>
       )}
       {embedded && <h2 className="selected-work__subhead">{content.projects.title}</h2>}

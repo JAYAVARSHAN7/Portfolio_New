@@ -262,6 +262,11 @@ export const content = {
     communityNote: 'Through IMPACT, I’ve also represented my college at the Hapag-Lloyd Student Connect programme, where I learned about shipping and logistics technology.',
     perspective: 'My work spans software, AI-assisted automation, and embedded systems. I’ve also worked on environmental monitoring and helped organize student and community events.',
     educationHeading: 'Education',
+    buildingPrinciple: 'Start with the user problem.',
+    buildingPrincipleDetail: 'Before choosing a tool or a solution, get clear on what someone is trying to do and where they need help.',
+    beyondHeading: 'Away from the build.',
+    beyondIntro: 'Books, podcasts, new places, photography and films keep me curious beyond engineering.',
+    beyondInterests: ['Reading', 'Podcasts', 'Travel', 'Photography', 'Films'],
     communityHeading: 'Community involvement',
   },
   otherSide: {

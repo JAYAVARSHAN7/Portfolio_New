@@ -33,6 +33,8 @@
   color: var(--text-muted);
   font-size: clamp(1rem, 1.8vw, 1.3rem);
 }
+.photo-journal__interests { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.photo-journal__interests li { padding: .38rem .65rem; border: 1px solid color-mix(in srgb, hsl(var(--interest-hue) 70% 52%) 40%, var(--border)); border-radius: 999px; background: color-mix(in srgb, hsl(var(--interest-hue) 70% 52%) 10%, var(--bg)); font-size: .75rem; font-weight: 650; }
 .photo-journal__filters {
   display: flex;
   flex-wrap: wrap;
