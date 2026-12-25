@@ -132,10 +132,39 @@
 .story-cta { padding: clamp(3rem, 6vw, 6rem) 0; text-align: center; border-top: 1px solid var(--border); }
 .story-cta h2 { margin-bottom: 1.5rem; }
 
+/* A quiet color thread ties each chapter photo to its timeline marker. */
+.story-chapter { --chapter-accent: hsl(var(--story-hue, 230deg) 78% 57%); }
+.story-chapter::before { background: var(--chapter-accent); }
+.story-chapter__meta span:first-child { color: var(--chapter-accent); }
+.story-photo__frame {
+  position: relative;
+  isolation: isolate;
+  box-shadow: 12px 12px 0 color-mix(in srgb, var(--chapter-accent, var(--blue)) 17%, transparent);
+  transition: box-shadow 260ms var(--ease-out), transform 260ms var(--ease-out);
+}
+.story-photo__frame::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border: 1px solid color-mix(in srgb, var(--chapter-accent, var(--blue)) 30%, transparent);
+  border-radius: inherit;
+  content: '';
+  pointer-events: none;
+}
+.story-photo:hover .story-photo__frame { transform: translate(-3px, -3px); box-shadow: 16px 16px 0 color-mix(in srgb, var(--chapter-accent, var(--blue)) 25%, transparent); }
+.story-chapter .story-photo { --chapter-accent: hsl(var(--story-hue) 78% 57%); }
+.story-chapter .story-photo__frame { box-shadow: 12px 12px 0 color-mix(in srgb, var(--chapter-accent) 17%, transparent); }
+.story-present > div:first-child .story-detail { border-color: color-mix(in srgb, var(--blue) 36%, var(--border)); }
+.story-present > div:nth-child(2) .story-detail { border-color: color-mix(in srgb, #e6a23c 45%, var(--border)); }
+.story-present > div:nth-child(3) .story-award { border-color: color-mix(in srgb, #39a78c 45%, var(--border)); }
+
 @media (max-width: 760px) {
   .jay-story__hero { grid-template-columns: 1fr; gap: 2rem; padding: 2.5rem 0; }
   .story-photo--portrait { justify-self: start; max-width: 280px; }
   .story-chapter { grid-template-columns: 1fr; gap: 1.25rem; }
   .story-chapter:nth-child(even) .story-photo, .story-chapter:nth-child(even) .story-chapter__copy { grid-column: auto; grid-row: auto; }
   .story-present { grid-template-columns: 1fr; gap: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-photo__frame { transition: none; }
 }

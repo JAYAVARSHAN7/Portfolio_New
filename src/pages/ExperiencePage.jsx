@@ -39,8 +39,8 @@ function PipelineGraphic() {
           [237, 155, '03', 'Compose page'], [20, 155, '04', 'Review'],
         ].map(([x, y, number, label]) => (
           <g key={number} transform={`translate(${x} ${y})`}>
-            <rect width="163" height="58" rx="7" fill="var(--inverse-surface)" stroke="var(--inverse-border)" />
-            <text x="12" y="20" fill="var(--inverse-accent)" fontSize="10" fontFamily="monospace">{number}</text>
+            <rect className={`xp-node xp-node--${number}`} width="163" height="58" rx="7" fill="var(--inverse-surface)" stroke="var(--inverse-border)" />
+            <text className={`xp-node-number xp-node-number--${number}`} x="12" y="20" fill="var(--inverse-accent)" fontSize="10" fontFamily="monospace">{number}</text>
             <text x="12" y="42" fill="var(--inverse-text)" fontSize="15" fontWeight="600">{label}</text>
           </g>
         ))}

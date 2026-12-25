@@ -91,6 +91,17 @@
 }
 .xp-system figcaption { display: flex; justify-content: space-between; gap: .5rem; text-transform: uppercase; }
 .xp-system svg { width: 100%; height: auto; margin: .9rem 0; border: 1px solid var(--inverse-border); border-radius: .5rem; }
+.xp-system svg > g:not(:first-of-type) rect { transition: fill 220ms ease, stroke 220ms ease; }
+.xp-node--01 { fill: #263c78; stroke: #8096ff; }
+.xp-node--02 { fill: #553a1c; stroke: #e6a23c; }
+.xp-node--03 { fill: #173f3b; stroke: #58c6a7; }
+.xp-node--04 { fill: #542b46; stroke: #e982ad; }
+.xp-node-number--01 { fill: #aab7ff; }
+.xp-node-number--02 { fill: #ffc76f; }
+.xp-node-number--03 { fill: #79ddc3; }
+.xp-node-number--04 { fill: #ff9cc2; }
+.xp-system svg > g:first-of-type path { stroke-dasharray: 5 5; animation: xp-flow 12s linear infinite; }
+@keyframes xp-flow { to { stroke-dashoffset: -100; } }
 .xp-system p { margin: 0; }
 .xp-nav { display: flex; flex-wrap: wrap; gap: .5rem; padding: 1.5rem 0; }
 .xp-nav button, .xp-tags button {
@@ -205,5 +216,6 @@
   .xp-hero h1 { font-size: clamp(2.65rem, 12vw, 4rem); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .xp-button { transition: none; }
+  .xp-button, .xp-system svg > g:not(:first-of-type) rect { transition: none; }
+  .xp-system svg > g:first-of-type path { animation: none; }
 }

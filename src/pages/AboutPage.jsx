@@ -87,7 +87,8 @@ export default function AboutPage() {
         </div>
         <div className="story-track" ref={track}>
           {chapters.map((chapter, index) => (
-            <article className="story-chapter" id={chapter.id} key={chapter.id} tabIndex={-1}>
+            <article className="story-chapter" id={chapter.id} key={chapter.id} tabIndex={-1}
+              style={{ '--story-hue': `${(index * 83 + 213) % 360}deg` }}>
               <div className="story-chapter__copy">
                 <p className="story-chapter__meta">
                   <span>{String(index + 1).padStart(2, '0')} / {chapter.year}</span>
