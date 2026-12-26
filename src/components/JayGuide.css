@@ -10,7 +10,31 @@
   border-radius: 1rem;
   background: transparent;
   cursor: pointer;
+  --roam-distance: min(52vw, 32rem, max(0px, calc(100vw - 13rem)));
+  animation: fox-roam 18s 700ms ease-in-out infinite alternate;
 }
+.jay-guide[data-roaming-paused="true"] .jay-guide__trigger,
+.jay-guide__trigger:is(:hover, :focus-visible) { animation-play-state: paused; }
+@keyframes fox-roam {
+  0%, 10% { translate: 0; }
+  90%, 100% { translate: calc(-1 * var(--roam-distance)) 0; }
+}
+.jay-guide__motion {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  color: var(--text);
+  cursor: pointer;
+}
+.jay-guide:has(.jay-guide__motion) { padding-bottom: 46px; }
 .jay-guide__bubble {
   padding: .45rem .65rem;
   border: 1px solid var(--border-strong);
@@ -35,9 +59,28 @@
   transition: transform 220ms var(--ease-out);
 }
 .fox-mascot img { position: absolute; width: 149%; max-width: none; height: auto; top: -19%; left: -26%; }
+.fox-mascot--roaming {
+  width: clamp(3.75rem, 7vw, 5.5rem);
+  height: auto;
+  aspect-ratio: 736 / 1308;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  filter: drop-shadow(0 4px 4px #0005);
+}
+.fox-mascot--roaming img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* Keep the fox silhouette from the supplied portrait. */
+  clip-path: polygon(0 73%, 5% 68%, 13% 64%, 15% 61%, 13% 56%, 12% 50%, 15% 44%, 25% 41%, 25% 38%, 19% 35%, 18% 30%, 25% 25%, 27% 16%, 30% 11%, 35% 8%, 41% 9%, 51% 17%, 55% 18%, 65% 14%, 72% 11%, 76% 12%, 79% 16%, 76% 25%, 83% 26%, 82% 33%, 77% 36%, 75% 40%, 73% 44%, 75% 48%, 82% 51%, 86% 56%, 86% 62%, 82% 66%, 78% 68%, 78% 74%, 68% 75%, 65% 78%, 72% 77%, 77% 81%, 83% 84%, 87% 88%, 86% 91%, 79% 92%, 51% 92%, 49% 89%, 46% 92%, 26% 92%, 25% 90%, 26% 85%, 28% 82%, 29% 80%, 24% 83%, 11% 86%, 3% 86%, 0 82%);
+}
 .jay-guide__trigger:is(:hover, :focus-visible) .fox-mascot { transform: translateY(-4px) rotate(-5deg); }
 .jay-guide__trigger[aria-expanded="true"] .fox-mascot { transform: rotate(5deg); }
-.jay-guide[data-state="idle"] .jay-guide__trigger .fox-mascot { animation: fox-hop 650ms 1s var(--ease-out) both; }
+.jay-guide[data-state="idle"][data-roaming-paused="false"] .fox-mascot--roaming { animation: fox-hop 850ms ease-in-out infinite; }
+.jay-guide__trigger:is(:hover, :focus-visible) .fox-mascot--roaming { animation-play-state: paused; }
 .jay-guide[data-state="listening"] .jay-guide__trigger .fox-mascot { animation: fox-hop 480ms var(--ease-out); }
 .jay-guide[data-state="thinking"] .jay-guide__trigger .fox-mascot { animation: fox-hop 700ms ease-in-out 3; }
 @keyframes fox-hop {
@@ -50,9 +93,12 @@
 @media (prefers-reduced-motion: reduce) {
   .fox-mascot { transition: none; }
   .jay-guide .jay-guide__trigger .fox-mascot { transform: none; }
-  .jay-guide[data-state] .jay-guide__trigger .fox-mascot { animation: none; }
+  .jay-guide[data-state] .jay-guide__trigger .fox-mascot,
+  .jay-guide[data-state] .jay-guide__trigger { animation: none; }
+  .jay-guide .jay-guide__motion { display: none; }
+  .jay-guide:has(.jay-guide__motion) { padding-bottom: 0; }
 }
-.jay-guide__panel { display: flex; flex-direction: column; width: min(390px, calc(100vw - 2rem)); max-height: min(580px, calc(100dvh - 6.75rem - env(safe-area-inset-bottom, 0px))); overflow: hidden; border: 1px solid var(--border); border-radius: 1.1rem; background: var(--bg-elevated); color: var(--text); box-shadow: 0 18px 58px #0003; animation: jay-guide-enter 180ms var(--ease-out) both; }
+.jay-guide__panel { display: flex; flex-direction: column; width: min(390px, calc(100vw - 2rem)); max-height: min(580px, calc(100dvh - 12rem - env(safe-area-inset-bottom, 0px))); overflow: hidden; border: 1px solid var(--border); border-radius: 1.1rem; background: var(--bg-elevated); color: var(--text); box-shadow: 0 18px 58px #0003; animation: jay-guide-enter 180ms var(--ease-out) both; }
 @keyframes jay-guide-enter { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: none; } }
 .jay-guide__header { display: flex; align-items: center; gap: .75rem; padding: .9rem 1rem; border-bottom: 1px solid var(--border); }
 .jay-guide__mark { display: grid; width: 2.4rem; height: 2.4rem; place-items: center; border-radius: .75rem; background: var(--accent-soft); color: var(--accent); font-family: var(--font-display); font-weight: 800; }

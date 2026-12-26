@@ -62,6 +62,7 @@ function answerFor(question) {
 
 export default function JayGuide() {
   const [open, setOpen] = useState(false);
+  const [roamingPaused, setRoamingPaused] = useState(false);
   const [question, setQuestion] = useState('');
   const [messages, setMessages] = useState([]);
   const [pending, setPending] = useState('');
@@ -130,7 +131,8 @@ export default function JayGuide() {
   }
 
   return (
-    <aside className="jay-guide" data-state={pending ? 'thinking' : open ? 'listening' : 'idle'} aria-label="Jay’s portfolio guide">
+    <aside className="jay-guide" data-state={pending ? 'thinking' : open ? 'listening' : 'idle'}
+      data-roaming-paused={open || roamingPaused} aria-label="Jay’s portfolio guide">
       {open && <section id="jay-guide-panel" className="jay-guide__panel" role="dialog" aria-label="Ask about Jay">
         <header className="jay-guide__header">
           <GuideBot avatar />
@@ -163,8 +165,12 @@ export default function JayGuide() {
       <button ref={triggerRef} type="button" className="jay-guide__trigger" aria-expanded={open} aria-haspopup="dialog"
         aria-controls={open ? 'jay-guide-panel' : undefined} onClick={() => setOpen((value) => !value)}>
         <span className="jay-guide__bubble">{open ? 'Close guide' : 'Ask about Jay'}</span>
-        <GuideBot />
+        <GuideBot roaming />
       </button>
+      {!open && <button type="button" className="jay-guide__motion" aria-pressed={roamingPaused}
+        aria-label="Pause fox movement" onClick={() => setRoamingPaused((paused) => !paused)}>
+        <span aria-hidden="true">{roamingPaused ? '▶' : 'Ⅱ'}</span>
+      </button>}
     </aside>
   );
 }
