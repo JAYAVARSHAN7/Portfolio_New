@@ -163,12 +163,13 @@ export default function JayGuide() {
         </form>
       </section>}
       <button ref={triggerRef} type="button" className="jay-guide__trigger" aria-expanded={open} aria-haspopup="dialog"
-        aria-controls={open ? 'jay-guide-panel' : undefined} onClick={() => setOpen((value) => !value)}>
-        <span className="jay-guide__bubble">{open ? 'Close guide' : 'Ask about Jay'}</span>
+        aria-label={open ? 'Close guide' : 'Ask about Jay'} aria-controls={open ? 'jay-guide-panel' : undefined}
+        onClick={() => setOpen((value) => !value)}>
+        <span className="jay-guide__bubble" aria-hidden="true">{open ? 'Close guide' : 'Ask about Jay'}</span>
         <GuideBot roaming />
       </button>
       {!open && <button type="button" className="jay-guide__motion" aria-pressed={roamingPaused}
-        aria-label="Pause fox movement" onClick={() => setRoamingPaused((paused) => !paused)}>
+        aria-label="Pause robot movement" onClick={() => setRoamingPaused((paused) => !paused)}>
         <span aria-hidden="true">{roamingPaused ? '▶' : 'Ⅱ'}</span>
       </button>}
     </aside>
