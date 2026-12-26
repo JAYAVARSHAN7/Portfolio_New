@@ -128,7 +128,7 @@ export default function Layout() {
 
       <SiteFooter />
       <CommandPalette open={paletteOpen} onOpen={openPalette} onClose={closePalette} />
-      <JayGuide />
+      {!isHome && <JayGuide />}
     </div>
   );
 }

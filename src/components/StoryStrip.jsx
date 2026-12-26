@@ -22,7 +22,7 @@ export default function StoryStrip({ items }) {
           }}>{item.label}</button>)}
       </div>
       <div className="story-strip__panel" id="story-panel" role="tabpanel" aria-labelledby={`story-tab-${active.id}`}>
-        <p>{active.body}</p>
+        <p>{active.body.split(/\s*\[(?:ADD|EDIT):/)[0]}</p>
       </div>
     </section>
   );

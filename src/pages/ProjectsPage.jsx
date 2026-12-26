@@ -4,6 +4,8 @@ import { content } from '../data/content.js';
 import useReducedMotion from '../components/useReducedMotion.js';
 import './SelectedWork.css';
 
+const hasPublishedText = (value) => typeof value === 'string' && value.trim() && !/^\[(?:ADD|EDIT):/.test(value.trim());
+
 export default function ProjectsPage({ embedded = false }) {
   const [activeFilter, setActiveFilter] = useState(content.projects.allFilterLabel);
   const pageRef = useRef(null);
@@ -112,9 +114,9 @@ function ProjectFeature({ project, index }) {
               <StoryBlock title="What I learned" text={project.learned} />
             </div>
             <div><h3>{content.projects.outcomeLabel}</h3><p>{project.outcome}</p></div>
-            <div><h3>{content.projects.techLabel}</h3><ul>
-              {project.stack.map((item) => <li key={item}>{item}</li>)}
-            </ul></div>
+            {project.stack.some(hasPublishedText) && <div><h3>{content.projects.techLabel}</h3><ul>
+              {project.stack.filter(hasPublishedText).map((item) => <li key={item}>{item}</li>)}
+            </ul></div>}
             <div className="work-feature__links">
               <ProjectLink href={project.links.live} label={content.projects.liveLabel} />
               <ProjectLink href={project.links.repository} label={content.projects.repoLabel} />
@@ -127,6 +129,7 @@ function ProjectFeature({ project, index }) {
 }
 
 function StoryBlock({ title, text }) {
+  if (!hasPublishedText(text)) return null;
   return <section className="work-feature__story-block"><h3>{title}</h3><p>{text}</p></section>;
 }
 
@@ -135,15 +138,15 @@ function ProjectArtifact({ artifact, name }) {
   const [loaded, setLoaded] = useState(false);
   if (!artifact) return null;
   const target = artifact.url || artifact.src || (artifact.type === 'gallery' ? artifact.items?.[0]?.src : '') || '';
-  const placeholder = !target || target.startsWith('[ADD:');
+  if (!hasPublishedText(target)) return null;
   const mediaUrl = (path) => (/^(https?:|data:)/.test(path) ? path : `${import.meta.env.BASE_URL}${path}`);
-  const src = placeholder ? '' : mediaUrl(target);
+  const src = mediaUrl(target);
   const poster = artifact.poster && !artifact.poster.startsWith('[ADD:') ? mediaUrl(artifact.poster) : undefined;
   const style = { '--artifact-ratio': artifact.aspectRatio || '16 / 10' };
 
   return <section className="project-artifact" aria-label={`${name} proof of work`}>
     <h3>Proof of work</h3>
-    {placeholder ? <div className="project-artifact__empty" style={style}><span>{target || '[ADD: project artifact URL or public asset path]'}</span><small>{artifact.alt}</small></div> : artifact.type === 'demo' || artifact.type === 'repository' ? (
+    {artifact.type === 'demo' || artifact.type === 'repository' ? (
       <div className="project-artifact__link" style={style}><p>{artifact.description}</p><a href={src} target="_blank" rel="noopener noreferrer">{artifact.type === 'demo' ? 'Open live demo' : 'Open repository'} ↗</a></div>
     ) : (
       <div className={`project-artifact__frame${loaded ? ' is-loaded' : ''}`} style={style}>
