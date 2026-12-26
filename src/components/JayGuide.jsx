@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import './JayGuide.css';
+import GuideBot from './GuideBot.jsx';
 
 const suggestions = [
   'What has Jay built?',
@@ -125,18 +125,7 @@ export default function JayGuide() {
       <button ref={triggerRef} type="button" className="jay-guide__trigger" aria-expanded={open} aria-haspopup="dialog"
         aria-controls={open ? 'jay-guide-panel' : undefined} onClick={() => setOpen((value) => !value)}>
         <span className="jay-guide__bubble">{open ? 'Close guide' : 'Ask about Jay'}</span>
-        <span className="guide-bot" aria-hidden="true">
-          <span className="guide-bot__antenna" />
-          <span className="guide-bot__body" />
-          <span className="guide-bot__hand" />
-          <span className="guide-bot__head">
-            <span className="guide-bot__visor">
-              <span className="guide-bot__eye" />
-              <span className="guide-bot__smile" />
-              <span className="guide-bot__eye" />
-            </span>
-          </span>
-        </span>
+        <GuideBot />
       </button>
     </aside>
   );

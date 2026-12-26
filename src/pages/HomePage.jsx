@@ -69,7 +69,6 @@ export default function HomePage() {
       <section className="home-work" aria-labelledby="selected-work" data-reveal>
         <div className="home-work__heading">
           <div>
-            <p className="editorial-kicker"><span />{content.projects.kicker}</p>
             <h2 id="selected-work">{content.home.workHeading}</h2>
           </div>
           <Link className="inline-link" to="/skills-projects">{content.home.workLink} <span aria-hidden="true">↗</span></Link>
@@ -80,7 +79,6 @@ export default function HomePage() {
             <span>{featuredProject.tags[0]}</span>
           </div>
           <div className="home-featured-work__copy">
-            <span className="home-featured-work__index">01 / Featured project</span>
             <h3>{featuredProject.name}</h3>
             <p>{featuredProject.problem}</p>
             <span className="home-featured-work__cta">{content.home.caseStudyLabel} <span aria-hidden="true">↗</span></span>

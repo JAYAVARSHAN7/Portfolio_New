@@ -11,6 +11,7 @@ import App from './App.jsx';
 import './pages/Editorial.css';
 import './pages/HomeExperience.css';
 import './styles/theme.css';
+import './styles/studio.css';
 import { applyTheme, readTheme } from './theme.js';
 
 applyTheme(readTheme());
