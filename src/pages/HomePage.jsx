@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { content } from '../data/content.js';
+import { content, experienceShowcase } from '../data/content.js';
 import { journeyImageSizes } from '../data/journeyImageSizes.js';
 import HomeHighlights from '../components/HomeHighlights.jsx';
 import ProjectPreview from '../components/ProjectPreview.jsx';
@@ -15,7 +15,8 @@ export default function HomePage() {
     <div className="home-page">
       <section className="intro-hero" aria-labelledby="home-title">
         <div className="intro-hero__copy">
-          <h1 id="home-title">{site.name}</h1>
+          <p className="intro-name">{site.name}</p>
+          <h1 id="home-title">{home.mission}</h1>
           <p className="hero-subheading">{home.headlineLine}</p>
           <p className="intro-hero__description">{home.introduction}</p>
           <div className="intro-hero__actions">
@@ -24,12 +25,15 @@ export default function HomePage() {
               Download résumé <span aria-hidden="true">↓</span>
             </a>
           </div>
-          <p className="availability-pill"><span aria-hidden="true" />{home.availability}</p>
+          <div className="intro-meta">
+            <p className="availability-pill"><span aria-hidden="true" />{home.availability}</p>
+            <Link to="/overview">Recruiter overview →</Link>
+          </div>
         </div>
         <figure className="home-portrait">
           <img src={`${import.meta.env.BASE_URL}journey/${about.portrait}.webp`}
             alt={`Portrait of ${site.name}`} width={portraitWidth} height={portraitHeight} decoding="async" />
-          <figcaption>{home.mission}</figcaption>
+          <figcaption>{experienceShowcase.status}</figcaption>
         </figure>
       </section>
 

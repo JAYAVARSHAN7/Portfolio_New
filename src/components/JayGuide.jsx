@@ -15,6 +15,22 @@ const guideEndpoint = import.meta.env.VITE_ENABLE_PORTFOLIO_AI === 'true' ? '/ap
 
 function answerFor(question) {
   const q = question.toLowerCase();
+  if (/recruit|hiring|availability|at a glance/.test(q)) return {
+    text: 'See Jay’s education, work, projects and contact details together.',
+    label: 'View the printable overview', to: '/overview',
+  };
+  if (/flow ?ops|website automation|landing page/.test(q)) return {
+    text: 'Jay built a workflow for turning Zoho Writer briefs into page drafts. Try the sample brief in the case study.',
+    label: 'Explore Flow OPS', to: '/skills-projects?focus=flow-ops-website-automation',
+  };
+  if (/data science|current role/.test(q)) return {
+    text: 'Jay is a data science intern at Zoho following a summer internship in AI automation.',
+    label: 'View his role', to: '/experiences?focus=zoho-data-science-intern',
+  };
+  if (/notes|writing|article/.test(q)) return {
+    text: 'Jay writes about college, podcasting and speaker relations in Field Notes.',
+    label: 'Read Field Notes', to: '/other-side?focus=field-notes',
+  };
   if (/zoho|intern|automation/.test(q)) return {
     text: 'Jay’s Zoho experience includes AI-assisted website automation and reusable frontend workflows.',
     label: 'Open Zoho experience', to: '/experiences?focus=zoho-summer-intern',
@@ -37,7 +53,7 @@ function answerFor(question) {
   };
   if (/skill|technology|tech stack|tool/.test(q)) return {
     text: 'Jay’s skills span software, AI and data, hardware and embedded systems, plus team and community work.',
-    label: 'Explore skills & projects', to: '/skills-projects',
+    label: 'Explore technical skills', to: '/skills-projects?focus=skills-heading',
   };
   if (/about|journey|story|education|college|study/.test(q)) return {
     text: 'Follow Jay’s story from starting ECE at Chennai Institute of Technology to projects, community work and industry experience.',
@@ -63,7 +79,6 @@ function answerFor(question) {
 
 export default function JayGuide() {
   const [open, setOpen] = useState(false);
-  const [roamingPaused, setRoamingPaused] = useState(false);
   const [question, setQuestion] = useState('');
   const [messages, setMessages] = useState([]);
   const [pending, setPending] = useState('');
@@ -132,8 +147,8 @@ export default function JayGuide() {
   }
 
   return (
-    <aside className="jay-guide" data-state={pending ? 'thinking' : open ? 'listening' : 'idle'}
-      data-roaming-paused={open || roamingPaused} aria-label="Jay’s portfolio guide">
+    <aside onBlur={(event) => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false); }} className="jay-guide" data-state={pending ? 'thinking' : open ? 'listening' : 'idle'}
+      aria-label="Jay’s portfolio guide">
       {open && <section id="jay-guide-panel" className="jay-guide__panel" role="dialog" aria-label="Ask about Jay">
         <header className="jay-guide__header">
           <GuideBot avatar />
@@ -166,13 +181,10 @@ export default function JayGuide() {
       <button ref={triggerRef} type="button" className="jay-guide__trigger" aria-expanded={open} aria-haspopup="dialog"
         aria-label={open ? 'Close guide' : 'Ask about Jay'} aria-controls={open ? 'jay-guide-panel' : undefined}
         onClick={() => setOpen((value) => !value)}>
-        <span className="jay-guide__bubble" aria-hidden="true">{open ? 'Close guide' : 'Ask about Jay'}</span>
-        <GuideBot roaming />
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+          <path d="M6 18H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-5 4zM7 9h10M7 13h6" />
+        </svg>
       </button>
-      {!open && <button type="button" className="jay-guide__motion" aria-pressed={roamingPaused}
-        aria-label="Pause robot movement" onClick={() => setRoamingPaused((paused) => !paused)}>
-        <span aria-hidden="true">{roamingPaused ? '▶' : 'Ⅱ'}</span>
-      </button>}
     </aside>
   );
 }

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { content } from '../data/content.js';
 import SkillMark from '../components/SkillMark.jsx';
 import './Pages.css';
@@ -6,11 +7,12 @@ import './TechnicalSkills.css';
 export default function RolesPage({ embedded = false }) {
   return (
     <section className={embedded ? 'embedded-section' : 'page-container'}>
-      {embedded ? <h2 className="section-heading">Areas of practice</h2> : <header className="page-header">
+      {!embedded && <header className="page-header">
         <span className="page-kicker">{content.roles.kicker}</span>
         <h1 className="page-title">{content.roles.title}</h1>
         <p className="page-subtitle">{content.roles.subtitle}</p>
       </header>}
+      <details className="practice-details"><summary>How I use these tools</summary>
       <div className="role-grid">
         {content.roles.capabilities.map((capability, index) => (
           <article className="role-card" key={capability.id}>
@@ -40,8 +42,9 @@ export default function RolesPage({ embedded = false }) {
           </article>
         ))}
       </div>
+      </details>
       <section className="skills-section" aria-labelledby="skills-heading">
-        <h2 className="section-heading" id="skills-heading">{content.roles.skillsHeading}</h2>
+        <h2 className="section-heading" id="skills-heading" tabIndex={-1}>{content.roles.skillsHeading}</h2>
         <div className="technical-skills-grid">
           {content.roles.skillGroups.map((group) => (
             <div className="technical-skill-group" key={group.area}>
@@ -54,6 +57,13 @@ export default function RolesPage({ embedded = false }) {
                   </li>
                 ))}
               </ul>
+              {content.projects.items.map(project => {
+                const shared = group.items.filter(skill => project.stack.includes(skill));
+                if (!shared.length) return null;
+                return <div className="skill-evidence" key={project.id}>
+                  <Link to={'/skills-projects?focus=' + project.id}>{shared.join(', ')} in {project.name.split(' — ')[0]} →</Link>
+                </div>;
+              })}
             </div>
           ))}
         </div>

@@ -34,7 +34,7 @@ export default function SiteFooter() {
       <div className="footer-contact">
         <h2>{content.footer.heading}</h2>
         <div className="footer-contact__actions">
-          <button type="button" className="footer-action" onClick={copyEmail}>{content.footer.copyEmail} ↗</button>
+          <button type="button" className="footer-action" onClick={copyEmail}>{content.footer.copyEmail}</button>
           <a className="footer-email" href={`mailto:${content.site.email}`}>{content.site.email}</a>
         </div>
         <span className="footer-status" role="status">{status}</span>

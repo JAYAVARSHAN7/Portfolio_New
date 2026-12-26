@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import BrandLogo from '../components/BrandLogo.jsx';
 import ContactIcon from '../components/ContactIcon.jsx';
@@ -28,6 +29,7 @@ export default function SocialsPage() {
           <span className="contact-eyebrow">{socials.kicker}</span>
           <h1>{socials.heroTitle}</h1>
           <p>{socials.heroIntro}</p>
+          <Link className="inline-link" to="/overview">Recruiter overview →</Link>
           {emailAvailable && (
             <div className="contact-hero__actions">
               <a className="contact-primary" href={`mailto:${site.email}`}>

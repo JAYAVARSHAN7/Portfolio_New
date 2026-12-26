@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { galleryCategories, galleryIntro, galleryItems } from '../data/gallery.js';
+import { fieldNotes, galleryCategories, galleryIntro, galleryItems } from '../data/gallery.js';
 import { content } from '../data/content.js';
 import { journeyImageSizes } from '../data/journeyImageSizes.js';
 import './PhotoGallery.css';
@@ -41,23 +41,28 @@ export default function OtherSidePage() {
         ))}
       </div>
       <div className="photo-journal__grid">
-        {items.map((item, index) => (
-          <figure key={item.id || `empty-${index}`} className={`photo-tile photo-tile--${index % 7}`}>
-            {item.id ? (
+        {photos.map((item, index) => (
+          <figure key={item.id} className={`photo-tile photo-tile--${index % 7}`}>
+
               <button type="button" className="photo-tile__button" aria-label={`View photo: ${item.title}`}
                 onClick={(event) => {
                   trigger.current = event.currentTarget;
-                  setSelected(photos.findIndex((photo) => photo.id === item.id));
+                  setSelected(index);
                 }}>
                 <img src={photoUrl(item.id)} alt={item.title} width={journeyImageSizes[item.id]?.[0]} height={journeyImageSizes[item.id]?.[1]} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" />
                 <span>{item.title}</span>
               </button>
-            ) : (
-              <div className="photo-tile__empty" aria-label="Empty photo slot"><span>+</span></div>
-            )}
+
           </figure>
         ))}
       </div>
+      <section className="field-notes" id="field-notes" tabIndex={-1}>
+        <h2>Field notes</h2>
+        {fieldNotes.filter(note => !note.text.startsWith('[')).map(note => (
+          <article key={note.title}><h3>{note.title}</h3><p>{note.text}</p></article>
+        ))}
+        <a className="inline-link" href={content.socials.profiles.find(p => p.platform === 'Substack').href}>Find me on Substack ↗</a>
+      </section>
       <dialog className="photo-viewer" ref={dialog} aria-label="Photo viewer" onClose={() => {
         setSelected(null);
         trigger.current?.focus({ preventScroll: true });

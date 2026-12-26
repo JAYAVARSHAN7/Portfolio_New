@@ -1,3 +1,4 @@
+import OverviewPage from './pages/OverviewPage.jsx';
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import HomePage from './pages/HomePage.jsx';
@@ -15,6 +16,7 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<HomePage />} />
+          <Route path="/overview" element={<OverviewPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/experiences" element={<ExperiencePage />} />
           <Route path="/skills-projects" element={<SkillsProjectsPage />} />

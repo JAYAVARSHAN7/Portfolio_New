@@ -1,50 +1,19 @@
-.jay-guide { position: fixed; z-index: 45; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); display: grid; justify-items: end; gap: .7rem; }
-.jay-guide .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-.jay-guide button, .jay-guide input { font: inherit; }
+.jay-guide { display: flex; }
 .jay-guide__trigger {
-  display: flex;
-  align-items: center;
-  gap: .6rem;
-  padding: 0;
-  border: 0;
-  border-radius: 1rem;
-  background: transparent;
-  cursor: pointer;
-  --roam-distance: min(68vw, 44rem, max(0px, calc(100vw - 6rem)));
-  animation: robot-roam 32s 700ms linear infinite;
-}
-.jay-guide[data-roaming-paused="true"] .jay-guide__trigger,
-.jay-guide__trigger:is(:hover, :focus-visible) { animation-play-state: paused; }
-@keyframes robot-roam {
-  0%, 8%, 92%, 100% { translate: 0; }
-  46%, 54% { translate: calc(-1 * var(--roam-distance)) 0; }
-}
-.jay-guide__motion {
-  position: absolute;
-  right: 0;
-  bottom: 0;
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
-  padding: 0;
-  border: 1px solid var(--border-strong);
   border-radius: 50%;
-  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  background: transparent;
   color: var(--text);
   cursor: pointer;
 }
-.jay-guide:has(.jay-guide__motion) { padding-bottom: 46px; }
-.jay-guide__bubble {
-  padding: .45rem .65rem;
-  border: 1px solid var(--border-strong);
-  border-radius: .65rem .65rem .2rem .65rem;
-  background: var(--bg-elevated);
-  color: var(--text);
-  font-size: .75rem;
-  font-weight: 700;
-  box-shadow: 0 4px 12px #0002;
-}
+.jay-guide__trigger:is(:hover, [aria-expanded="true"]) { background: var(--accent-soft); color: var(--accent); }
+.jay-guide__panel { position: absolute; top: 100%; right: 1rem; }
+.jay-guide .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.jay-guide button, .jay-guide input { font: inherit; }
 .jay-guide__notice { margin: .5rem 0; color: var(--text-muted); font-size: .82rem; }
 .jay-guide__panel { display: flex; flex-direction: column; width: min(390px, calc(100vw - 2rem)); max-height: min(580px, calc(100dvh - 8rem - env(safe-area-inset-bottom, 0px))); overflow: hidden; border: 1px solid var(--border); border-radius: 1.1rem; background: var(--bg-elevated); color: var(--text); box-shadow: 0 18px 58px #0003; animation: jay-guide-enter 180ms var(--ease-out) both; }
 @keyframes jay-guide-enter { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: none; } }
@@ -69,9 +38,7 @@
 .jay-guide__form input:focus-visible, .jay-guide button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .jay-guide__form > button { width: 2.5rem; border: 0; border-radius: .65rem; background: var(--accent); color: var(--bg); font-size: 1.15rem !important; cursor: pointer; }
 .jay-guide__form > button:disabled { opacity: .45; cursor: default; }
-@media (max-width: 480px) {
-  .jay-guide { right: max(.75rem, env(safe-area-inset-right)); bottom: max(.75rem, env(safe-area-inset-bottom)); }
-}
+@media (max-width: 480px) { .jay-guide__form input { font-size: 1rem; } }
 @media (prefers-reduced-motion: reduce) {
   .jay-guide__panel, .jay-guide__suggestions button { animation: none; transition: none; }
 }

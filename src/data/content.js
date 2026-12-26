@@ -12,11 +12,11 @@ const asset = (path) => `${import.meta.env?.BASE_URL ?? '/'}${path}`;
 export const experienceShowcase = {
   title: 'Jayavarshan R D',
   eyebrow: 'Experience / Engineering & leadership',
-  positioning: 'Software Engineer & Product-Minded Builder',
-  intro: 'I build AI automation workflows, data-driven applications and connected systems, while leading teams and communities.',
+  positioning: 'Software engineering & AI automation',
+  intro: 'I’ve worked on website automation at Zoho, prototyped an emissions monitor and coordinated speaker relations at TEDx.',
   status: 'Data Science Intern @ Zoho',
   metrics: [
-    { value: '100+', label: 'Production pages automated', context: 'Zoho' },
+    { value: '100+', label: 'Page builds supported', context: 'Zoho' },
     { value: '630+', label: 'Templates indexed', context: '22 categories' },
     { value: '15', label: 'Speaker Relations team', context: 'TEDx Chennai Institute of Technology' },
     { value: '2+ yrs', label: 'Community leadership', context: 'IMPACT CIT' },
@@ -24,14 +24,14 @@ export const experienceShowcase = {
   work: [
     {
       id: 'zoho-data-science-intern', role: 'Data Science Intern', company: 'Zoho',
-      dates: 'Aug 2026 – Present', location: 'Chengalpattu, Tamil Nadu · On-site',
-      summary: 'Data science internship following my AI automation work at Zoho.',
-      highlights: [], placeholder: 'Data science deliverables will be added here.',
+      dates: '2026 – Present', location: 'Chengalpattu, Tamil Nadu · On-site',
+      summary: 'I moved into data science at Zoho after my summer internship in AI automation.',
+      highlights: [], // [EDIT: e.g. I evaluated a model against a baseline. Include only work you can share.]
       skills: [],
     },
     {
       id: 'zoho-summer-intern', role: 'AI Automation Intern', company: 'Zoho',
-      dates: 'Jun 2026 – Aug 2026', location: 'Chennai, Tamil Nadu · On-site',
+      dates: 'Summer 2026', location: 'Chennai, Tamil Nadu · On-site',
       summary: 'Built a prompt-driven agent that turns Zoho Writer briefs into review-ready, multi-section web pages.',
       highlights: [
         'Designed a four-phase workflow for brief extraction, section matching, composition and browser-based review, with a six-step initialization sequence.',
@@ -43,7 +43,7 @@ export const experienceShowcase = {
     },
     {
       id: 'iit-delhi-project-intern', role: 'Changemakers 2.0 Intern', company: 'IIT Delhi',
-      dates: 'Jun 2025', location: 'Delhi, India · Hybrid',
+      dates: '2025', location: 'Delhi, India · Hybrid',
       summary: 'Applied design thinking to environmental sustainability challenges.',
       highlights: [
         'Used empathy, ideation, prototyping and iterative testing to develop a response to a sustainability problem.',
@@ -90,7 +90,7 @@ export const content = {
     role: 'Electronics & Communication Engineering Student · Software & Embedded Systems',
     tagline: 'Software, AI-assisted automation, and embedded-systems projects at Chennai Institute of Technology.',
     pageTitleSuffix: 'Jayavarshan R D',
-    metaDescription: 'Explore Jayavarshan R D’s portfolio, featuring AI, automation, engineering projects, and experiences as an electronics and communication engineering student.',
+    metaDescription: 'Jayavarshan R D, ECE student at Chennai Institute of Technology and data science intern at Zoho. Explore website automation, embedded systems and leadership.',
     ogImage: asset('og-image.svg'),
     email: 'jayavarshand@gmail.com',
     phone: '+91 8248711015',
@@ -102,7 +102,7 @@ export const content = {
 
   nav: {
     skipLabel: 'Skip to main content',
-    contactEdgeLabel: 'Contact and Profiles',
+    contactEdgeLabel: 'Contact',
     menuOpenLabel: 'Open navigation menu',
     menuCloseLabel: 'Close navigation menu',
     menuLabel: 'Menu',
@@ -122,14 +122,14 @@ export const content = {
 
   home: {
     availability: 'Open to internships & full-time roles',
-    availabilityDate: 'Available: Jan 2027',
+    availabilityDate: '[EDIT: e.g. Available from January 2027]',
     building: 'AI for Professional Services in Zoho',
-    headlineLine: 'AI automation and embedded systems',
-    mission: 'I start with a problem people actually have, then build something they can test.',
+    headlineLine: 'Software engineering & AI automation',
+    mission: 'I build tools for the work people repeat.',
     highlights: ['Projects', 'Skills', 'Journey'],
     featuredProjectId: 'flow-ops-website-automation',
     featuredLabel: 'Featured build',
-    featuredResult: 'At Zoho, I built a workflow that turns Writer briefs into web pages ready for review.',
+    featuredResult: 'Flow OPS matches a brief to reusable sections and gives the frontend team a page to review. The workflow supported 100+ page builds.',
     featuredMediaAlt: 'Illustration of a brief moving through matching and validation into a web page.',
     caseStudyLabel: 'View case study',
     affiliationsHeading: 'Selected Affiliations & Experiences',
@@ -137,7 +137,7 @@ export const content = {
     affiliations: [
       { name: 'Zoho', detail: 'AI Automation', context: 'Internship', logo: 'zoho.svg', to: '/experiences?focus=zoho-summer-intern' },
       { name: 'IIT Delhi', detail: 'Innovation', context: 'Handloom Hackathon Silver Recognition', logo: 'iit-delhi.svg', to: '/skills-projects?focus=nesavu-loom-os' },
-      { name: 'TEDxChennai Institute of Technology', detail: 'Speaker Relations', context: 'Leadership', logo: 'tedx-chennai.png', to: '/other-side?focus=tedx-community' },
+      { name: 'TEDxChennai Institute of Technology', detail: 'Speaker Relations', context: 'Leadership', logo: 'tedx-chennai.png', to: '/experiences?focus=tedx-community' },
       { name: 'IIT Bombay', detail: 'FOSSE Open Hardware Hackathon', context: 'Winner', logo: 'iit-bombay-emblem.png', to: '/skills-projects?focus=emiq-emission-monitoring' },
     ],
     flowPreview: {
@@ -146,6 +146,12 @@ export const content = {
       stages: ['Extract', 'Match', 'Validate', 'Render'],
       page: 'Website automation',
       caption: 'Illustrative output preview',
+    },
+    conversations: {
+      title: 'On the other side of the mic',
+      intro: 'At IMPACT, I interviewed recruiters and industry leaders about hiring and career growth. At TEDx, I worked behind the scenes, helping speakers get ready for the stage.',
+      photo: 'conversation-one',
+      video: '[EDIT: public link to a published interview]',
     },
     stackHeading: 'Tools I work with',
     stack: [
@@ -159,12 +165,12 @@ export const content = {
     ],
     nowHeading: 'Now',
     now: [
-      { label: 'Building', text: 'AI for Professional Services at Zoho.' },
+      { label: 'Building', text: 'AI workflows for professional services at Zoho.' },
       { label: 'Learning', text: 'Electronics and communication engineering at Chennai Institute of Technology.' },
       { label: 'Exploring', text: 'AI-assisted automation and embedded monitoring.' },
     ],
     headline: ['Curious by nature.', 'Driven to build.'],
-    introduction: 'I study electronics and communication engineering at Chennai Institute of Technology. I’ve automated page builds at Zoho and prototyped an air quality monitor.',
+    introduction: 'I’m an electronics and communication engineering student at Chennai Institute of Technology. At Zoho, I built a tool that turns a written brief into a draft web page.',
     edition: 'Personal portfolio',
     posterLabel: 'Jayavarshan R D / Portfolio',
     credibilityHeading: 'A glimpse into my world',
@@ -172,7 +178,7 @@ export const content = {
       { name: 'Zoho', focus: 'AI Automation', to: '/experiences?focus=zoho-summer-intern' },
       { name: 'EMIQ', focus: 'Climate Technology', to: '/skills-projects?focus=emiq-emission-monitoring' },
       { name: 'IIT Delhi', focus: 'Innovation', to: '/experiences?focus=iit-delhi-project-intern' },
-      { name: 'TEDx', focus: 'Leadership', to: '/other-side?focus=tedx-community' },
+      { name: 'TEDx', focus: 'Leadership', to: '/experiences?focus=tedx-community' },
     ],
     workHeading: 'Selected work',
     workLink: 'See all projects',
@@ -192,7 +198,7 @@ export const content = {
       },
       {
         label: '02 / Embedded systems',
-        text: 'Built an STM32 multi-sensor air-quality monitoring system with response latency under 10 ms, as stated in the CV.',
+        text: 'Built an STM32 multi-sensor air-quality monitoring system with response latency under 10 ms.',
       },
     ],
     primaryCta: { label: 'View selected work', to: '/skills-projects' },
@@ -226,7 +232,7 @@ export const content = {
         id: '2025', year: '2025', nav: 'First builds', badge: 'Ideas & prototypes',
         title: 'Ideas leave the classroom',
         paragraphs: [
-          'In May, I participated in the IIT Delhi Changemaker Programme. I built my first project in June and later pitched a startup idea before the Ministry of Education.',
+          'I participated in the IIT Delhi Changemaker Programme. I built my first project in June and later pitched a startup idea before the Ministry of Education.',
           'Working with other builders gave me a new appreciation for turning an idea into a prototype and communicating it clearly.',
         ],
         photo: 'engineering-lab', caption: 'A moment in the lab',
@@ -243,7 +249,7 @@ export const content = {
         id: 'industry', year: '2026', nav: 'Industry', badge: 'AI & automation',
         title: 'From prototypes to industry',
         paragraphs: [
-          'My Zoho internship brought me into AI-assisted website automation and reusable frontend workflows. I joined in June and continued into a second phase in November.',
+          'My Zoho internship brought me into AI-assisted website automation and reusable frontend workflows. I later moved into a data science internship at Zoho.',
           'Alongside that work, I worked on EMIQ, an environmental monitoring platform connecting embedded hardware and software.',
         ],
         photo: 'zoho-desk', caption: 'My Zoho internship desk',
@@ -317,8 +323,8 @@ export const content = {
         paragraphs: ['In January, my team reached the top seven at the Central India Hackathon. In February, I took on Speaker Relations Manager responsibilities for TEDxChennai Institute of Technology.', 'The work involved coordinating speaker logistics and supporting the team’s event flow.'],
       },
       {
-        id: 'zoho', period: 'June–November 2026', title: 'Learning in industry', photo: 'zoho-desk',
-        paragraphs: ['My Zoho internship began with phase one in June and continued into phase two in November. My work has included AI-assisted website automation and reusable frontend workflows.'],
+        id: 'zoho', period: '2026', title: 'Learning in industry', photo: 'zoho-desk',
+        paragraphs: ['At Zoho, I moved from AI automation into data science. My work has included AI-assisted website automation and reusable frontend workflows.'],
       },
       {
         id: 'beyond', period: 'Beyond the desk', title: 'The quieter moments', photo: 'campus',
@@ -349,7 +355,7 @@ export const content = {
   skillsProjects: {
     kicker: 'Practice & portfolio',
     title: 'Skills and Projects',
-    introduction: 'Explore the tools, areas of practice, and projects behind my engineering work.',
+    introduction: 'Website automation, emissions monitoring and handloom production planning.',
   },
 
   projects: {
@@ -374,30 +380,7 @@ export const content = {
     subtitle: 'Internship work, engineering projects, and study at Chennai Institute of Technology.',
     workHeading: 'Internships',
     educationHeading: 'Education',
-    entries: [
-      {
-        id: 'zoho-summer-intern',
-        company: 'Zoho Corporation · Estancia IT Park',
-        role: 'Summer Intern',
-        dates: 'June 2026–Present',
-        location: 'Chennai, Tamil Nadu',
-        highlights: [
-          'Developed AI-assisted automation workflows to streamline website template creation and frontend development processes.',
-          'Collaborated with cross-functional teams to translate design requirements into reusable HTML, CSS, and JavaScript components using AI-assisted development practices.',
-        ],
-      },
-      {
-        id: 'iit-delhi-project-intern',
-        company: 'IIT Delhi',
-        role: 'Project Intern',
-        dates: 'May–June 2025',
-        location: 'New Delhi, India',
-        highlights: [
-          'Worked with mentors in IIT Delhi’s innovation and research ecosystem on practical engineering solutions at the intersection of embedded systems and sustainability.',
-          'Processed and interpreted pollution datasets for environmental assessment and sustainable monitoring workflows.',
-        ],
-      },
-    ],
+    entries: experienceShowcase.work,
     education: [
       {
         id: 'chennai-institute-of-technology',
@@ -435,26 +418,26 @@ export const content = {
   roles: {
     kicker: 'Technical Profile',
     title: 'Skills & Experience Areas',
-    subtitle: 'Experience described in the CV across AI-assisted automation, embedded systems, and sustainability monitoring.',
+    subtitle: 'Website automation, embedded systems and environmental data.',
     labels: {
       owns: 'Work context',
       responsibilities: 'Work described',
       tools: 'Tools & technologies',
-      impact: 'CV-reported outcome',
+      impact: 'Result',
     },
     capabilities: [
       {
         id: 'ai-assisted-web-automation',
         role: 'AI-Assisted Web Automation',
-        summary: 'Website template and landing-page automation in the Zoho Corporation context.',
+        summary: 'Turning Zoho Writer briefs into draft landing pages.',
         owns: 'AI-assisted workflows for template creation and frontend development.',
         responsibilities: [
           'Translated design requirements into reusable HTML, CSS, and JavaScript components.',
-          'Built a structure-first workflow that converts Writer briefs into production-ready landing pages.',
+          'Built a structure-first workflow that converts Writer briefs into review-ready landing pages.',
           'Automated brief extraction, pattern matching, and validation with Node.js.',
         ],
         tools: ['HTML', 'CSS', 'JavaScript', 'Node.js'],
-        impact: 'The CV reports reduced repetitive page-build work and improved cross-page consistency.',
+        impact: 'The team could reuse sections across pages and spend less time rebuilding layouts.',
       },
       {
         id: 'embedded-monitoring',
@@ -467,7 +450,7 @@ export const content = {
           'Worked on sustained, low-latency monitoring operation.',
         ],
         tools: ['STM32', 'ADC', 'I2C', 'SPI', 'UART'],
-        impact: 'The CV reports response latency under 10 ms.',
+        impact: 'Reported response time was under 10 ms.',
       },
       {
         id: 'sustainability-data',
@@ -479,7 +462,7 @@ export const content = {
           'Worked on engineering solutions at the intersection of embedded systems and sustainability.',
         ],
         tools: ['Python', 'Pandas', 'NumPy', 'Plotly'],
-        impact: 'The CV describes support for data-driven environmental assessment; no numeric outcome was provided.',
+        impact: 'I used pollution data to support environmental assessment.',
       },
     ],
     skillsHeading: 'Technical Skills',
@@ -559,13 +542,13 @@ export const content = {
       {
         platform: 'LeetCode',
         handle: '[EDIT: LeetCode profile URL]',
-        reason: 'CV-reported: 100 Days Badge, 300+ problems solved, top 35% globally, maximum rating 1460.',
+        reason: '100 Days Badge, 300+ problems solved, top 35% globally, maximum rating 1460.',
         href: '[EDIT: LeetCode profile URL]',
       },
       {
         platform: 'CodeChef',
         handle: '[EDIT: CodeChef profile URL]',
-        reason: 'CV-reported: 2-Star Coder, 200 problems solved, maximum rating 1537, best contest rank 257 in Division 4.',
+        reason: '2-Star Coder, 200 problems solved, maximum rating 1537, best contest rank 257 in Division 4.',
         href: '[EDIT: CodeChef profile URL]',
       },
     ],

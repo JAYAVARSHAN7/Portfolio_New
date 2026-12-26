@@ -3,6 +3,7 @@ import { content } from '../data/content.js';
 import ToolMark from './ToolMark.jsx';
 
 export default function HomeHighlights() {
+  const { conversations } = content.home;
   return (
     <>
       <section className="home-affiliations" aria-labelledby="affiliations-heading">
@@ -20,6 +21,16 @@ export default function HomeHighlights() {
               </span>
             </Link>
           ))}
+        </div>
+      </section>
+      <section className="home-conversations" aria-labelledby="conversations-heading">
+        <img src={import.meta.env.BASE_URL + 'journey/' + conversations.photo + '.webp'}
+          width="1536" height="852" loading="lazy" decoding="async" alt="Interview at the IMPACT podcast microphones" />
+        <div>
+          <h2 id="conversations-heading">{conversations.title}</h2>
+          <p>{conversations.intro}</p>
+          <Link className="inline-link" to="/experiences?focus=impact-community">Leadership experience →</Link>
+          {conversations.video.startsWith('https://') && <a className="inline-link" href={conversations.video}>Watch interview ↗</a>}
         </div>
       </section>
       <section className="stack-section" aria-labelledby="stack-heading">

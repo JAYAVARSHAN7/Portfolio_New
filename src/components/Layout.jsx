@@ -30,16 +30,19 @@ export default function Layout() {
     const focusId = new URLSearchParams(location.search).get('focus');
     const target = focusId ? document.getElementById(focusId) : null;
     if (target) {
+      const details = target.querySelector('details');
+      if (details) details.open = true;
       target.focus({ preventScroll: true });
       target.scrollIntoView({
         behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
         block: 'start',
       });
     } else {
-      window.scrollTo(0, 0);
+      document.getElementById('main-content')?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-  }, [location.pathname, location.search]);
+  }, [location.key, location.pathname, location.search]);
 
   const isHome = location.pathname === '/';
 
@@ -93,6 +96,7 @@ export default function Layout() {
           </button>
 
           <div className="header-actions">
+            {!isHome && <JayGuide key={location.pathname} />}
             <button type="button" className="command-trigger" onClick={openPalette} aria-label="Open page search" title="Search pages (Ctrl+K)">Ctrl K</button>
             <NavLink to="/contact" className="edge-contact">
               {content.nav.contactEdgeLabel}<span aria-hidden="true"> ↗</span>
@@ -128,7 +132,7 @@ export default function Layout() {
 
       <SiteFooter />
       <CommandPalette open={paletteOpen} onOpen={openPalette} onClose={closePalette} />
-      {!isHome && <JayGuide />}
+
     </div>
   );
 }

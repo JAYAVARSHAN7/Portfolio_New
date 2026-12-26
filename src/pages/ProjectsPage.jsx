@@ -1,22 +1,17 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { content } from '../data/content.js';
 import useReducedMotion from '../components/useReducedMotion.js';
 import './SelectedWork.css';
+import ProjectPreview from '../components/ProjectPreview.jsx';
+const ProjectDemo = lazy(() => import('../components/ProjectDemo.jsx'));
 
 const hasPublishedText = (value) => typeof value === 'string' && value.trim() && !/^\[(?:ADD|EDIT):/.test(value.trim());
 
 export default function ProjectsPage({ embedded = false }) {
-  const [activeFilter, setActiveFilter] = useState(content.projects.allFilterLabel);
   const pageRef = useRef(null);
   const reducedMotion = useReducedMotion();
-  const filters = useMemo(
-    () => [content.projects.allFilterLabel, ...new Set(content.projects.items.flatMap((item) => item.tags))],
-    []
-  );
-  const projects = content.projects.items.filter(
-    (project) => activeFilter === content.projects.allFilterLabel || project.tags.includes(activeFilter)
-  );
+  const projects = content.projects.items;
 
   useEffect(() => {
     if (reducedMotion || !('IntersectionObserver' in window)) return undefined;
@@ -36,7 +31,7 @@ export default function ProjectsPage({ embedded = false }) {
       observer.disconnect();
       page.classList.remove('reveal-ready');
     };
-  }, [activeFilter, reducedMotion]);
+  }, [reducedMotion]);
 
   return (
     <section ref={pageRef} className={embedded ? 'selected-work selected-work--embedded' : 'selected-work'}>
@@ -52,17 +47,6 @@ export default function ProjectsPage({ embedded = false }) {
           </div>
         </header>
       )}
-      {embedded && <h2 className="selected-work__subhead">{content.projects.title}</h2>}
-
-      <div className="selected-work__filters" role="group" aria-label="Filter selected work">
-        {filters.map((filter) => (
-          <button type="button" key={filter}
-            aria-pressed={activeFilter === filter}
-            className={activeFilter === filter ? 'is-active' : ''}
-            onClick={() => setActiveFilter(filter)}>{filter}</button>
-        ))}
-      </div>
-
       <div className="selected-work__list">
         {projects.map((project, index) => <ProjectFeature key={project.id} project={project} index={index} />)}
       </div>
@@ -77,10 +61,12 @@ export default function ProjectsPage({ embedded = false }) {
 }
 
 function ProjectFeature({ project, index }) {
+  const [expanded, setExpanded] = useState(false);
   const [shareStatus, setShareStatus] = useState('');
 
   async function copyProjectLink() {
-    const url = `${window.location.origin}${import.meta.env.BASE_URL}#/skills-projects?focus=${encodeURIComponent(project.id)}`;
+    const path = import.meta.env.PROD ? `work/${project.slug}/` : `#/skills-projects?focus=${project.id}`;
+    const url = new URL(import.meta.env.BASE_URL + path, window.location.origin).href;
     try {
       await navigator.clipboard.writeText(url);
       setShareStatus('Project link copied');
@@ -92,23 +78,27 @@ function ProjectFeature({ project, index }) {
 
   return (
     <article className={`work-feature work-feature--${index % 3 + 1}`} id={project.id} tabIndex={-1}>
-      <ProjectArtwork project={project} index={index} />
+      <ProjectArtwork project={project} />
       <div className="work-feature__copy">
         <div className="work-feature__meta">
           <span>{String(index + 1).padStart(2, '0')}</span>
-          {project.tags.slice(0, 2).map((tag) => <span className="work-feature__tag" key={tag}>{tag}</span>)}
-          <button className="work-feature__share" type="button" onClick={copyProjectLink} aria-label={`Copy link to ${project.name}`} title="Copy project link">↗</button>
+          {project.tags.slice(0, 1).map((tag) => <span className="work-feature__tag" key={tag}>{tag}</span>)}
+          <button className="work-feature__share" type="button" onClick={copyProjectLink} aria-label={`Copy link to ${project.name}`} title="Copy project link">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+              <rect x="8" y="8" width="12" height="13" rx="2" /><path d="M15 5V3H3v13h2" />
+            </svg></button>
           <span className="work-feature__share-status" role="status">{shareStatus}</span>
         </div>
         <h2>{project.name}</h2>
         <p className="work-feature__summary">{project.problem}</p>
         {project.recognition && <p className="work-feature__recognition">{project.recognition}</p>}
-        <details className="work-feature__details">
-          <summary><span>Explore the project</span><span className="work-feature__plus" aria-hidden="true">+</span></summary>
+        <details className="work-feature__details" onToggle={event => setExpanded(event.currentTarget.open)}>
+          <summary><span>Case study & interactive demo</span><span className="work-feature__plus" aria-hidden="true">+</span></summary>
           <div className="work-feature__more">
-            <ProjectArtifact artifact={project.artifact} name={project.name} />
+            {expanded && <Suspense fallback={<p>Loading example…</p>}><ProjectDemo slug={project.slug} /></Suspense>}
+            {project.slug !== 'flow-ops' && <ProjectArtifact artifact={project.artifact} name={project.name} />}
             <div className="work-feature__story-grid">
-              <StoryBlock title="The problem" text={project.problem} />
+
               <StoryBlock title="My role" text={project.role} />
               <StoryBlock title="Key decision" text={project.keyDecision} />
               <StoryBlock title="What I learned" text={project.learned} />
@@ -158,12 +148,9 @@ function ProjectArtifact({ artifact, name }) {
   </section>;
 }
 
-function ProjectArtwork({ project, index }) {
+function ProjectArtwork({ project }) {
   if (project.id === 'flow-ops-website-automation') {
-    return <figure className="work-art work-art--flow">
-      <img src={`${import.meta.env.BASE_URL}flow-ops-workflow.gif`} alt="Workflow visual showing a website brief moving through automation stages." loading="lazy" decoding="async" />
-      <figcaption>Brief → match → validate → page</figcaption>
-    </figure>;
+    return <div className="work-art work-art--flow"><ProjectPreview /></div>;
   }
 
   if (project.id === 'nesavu-loom-os') {

@@ -1,6 +1,8 @@
 import { content, experienceShowcase } from '../src/data/content.js';
 
 const destinations = Object.fromEntries(content.nav.links.map(({ path, label }) => [path, label]));
+destinations['/overview'] = 'Recruiter overview';
+destinations['/skills-projects?focus=skills-heading'] = 'Technical skills';
 for (const project of content.projects.items) {
   destinations[`/skills-projects?focus=${project.id}`] = project.name;
 }
@@ -13,6 +15,8 @@ const portfolio = JSON.stringify({
   journey: content.about.milestones,
   interests: content.about.beyondInterests,
   approach: content.about.buildingPrinciple,
+  skills: content.roles.skillGroups,
+  availability: content.home.availability,
   education: content.experience.education,
   projects: content.projects.items.map(({ artifact, links, ...story }) => story),
   experience: experienceShowcase,

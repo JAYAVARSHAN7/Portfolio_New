@@ -1,14 +1,12 @@
-import { content } from '../data/content.js';
 import ProjectsPage from './ProjectsPage.jsx';
 import RolesPage from './RolesPage.jsx';
 
 export default function SkillsProjectsPage() {
   return (
-    <div className="page-container">
+    <div className="page-container work-page">
       <header className="page-header">
-        <span className="page-kicker">{content.skillsProjects.kicker}</span>
-        <h1 className="page-title">{content.skillsProjects.title}</h1>
-        <p className="page-subtitle">{content.skillsProjects.introduction}</p>
+        <h1 className="page-title">Selected work</h1>
+        <a className="inline-link" href="#/skills-projects?focus=skills-heading">Technical skills ↓</a>
       </header>
       <ProjectsPage embedded />
       <RolesPage embedded />

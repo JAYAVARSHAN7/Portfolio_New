@@ -119,7 +119,6 @@ export default function ExperiencePage() {
                   <h3>{item.role}</h3>
                   <p className="xp-summary">{item.summary}</p>
                   {item.highlights.length > 0 && <ul>{item.highlights.map((line) => <li key={line}>{line}</li>)}</ul>}
-                  {item.placeholder && <p className="xp-placeholder">{item.placeholder}</p>}
                   <SkillTags skills={item.skills} selected={selectedSkill} onSelect={showSkill} />
                 </div>
               </li>

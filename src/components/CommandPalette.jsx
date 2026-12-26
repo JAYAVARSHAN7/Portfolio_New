@@ -9,7 +9,12 @@ export default function CommandPalette({ open, onOpen, onClose }) {
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
-  const commands = useMemo(() => content.nav.links.map(({ path, label }) => ({ path, label })), []);
+  const commands = useMemo(() => [
+    ...content.nav.links,
+    { path: '/overview', label: 'At a glance · Recruiter overview' },
+    { path: '/skills-projects?focus=skills-heading', label: 'Technical skills' },
+    ...content.projects.items.map(({ id, name }) => ({ path: '/skills-projects?focus=' + id, label: name })),
+  ], []);
   const results = commands.filter((command) => command.label.toLowerCase().includes(query.trim().toLowerCase()));
 
   useEffect(() => {
@@ -37,6 +42,10 @@ export default function CommandPalette({ open, onOpen, onClose }) {
       previousFocus.current?.focus();
     }
   }, [open]);
+
+  useEffect(() => {
+    if (open) document.getElementById('command-option-' + active)?.scrollIntoView({ block: 'nearest' });
+  }, [open, active]);
 
   function select(command) {
     if (!command) return;
