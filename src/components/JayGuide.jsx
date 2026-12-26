@@ -10,6 +10,8 @@ const suggestions = [
   'How can I contact him?',
 ];
 
+const guideEndpoint = import.meta.env.VITE_ENABLE_PORTFOLIO_AI === 'true' ? '/api/portfolio-guide' : '';
+
 function answerFor(question) {
   const q = question.toLowerCase();
   if (/zoho|intern|automation/.test(q)) return {
@@ -62,13 +64,21 @@ export default function JayGuide() {
   const [open, setOpen] = useState(false);
   const [question, setQuestion] = useState('');
   const [messages, setMessages] = useState([]);
+  const [pending, setPending] = useState('');
+  const [notice, setNotice] = useState('');
   const inputRef = useRef(null);
   const triggerRef = useRef(null);
+  const conversationRef = useRef(null);
   const navigate = useNavigate();
 
   useEffect(() => {
     if (open) inputRef.current?.focus();
   }, [open]);
+
+  useEffect(() => {
+    const conversation = conversationRef.current;
+    if (conversation) conversation.scrollTop = conversation.scrollHeight;
+  }, [messages, pending, open]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -82,11 +92,36 @@ export default function JayGuide() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [open]);
 
-  function ask(text) {
+  async function ask(text) {
     const clean = text.trim();
-    if (!clean) return;
-    setMessages((current) => [...current.slice(-5), { question: clean, ...answerFor(clean) }]);
+    if (!clean || pending) return;
     setQuestion('');
+    setNotice('');
+    if (!guideEndpoint) {
+      setMessages((current) => [...current.slice(-5), { question: clean, ...answerFor(clean) }]);
+      return;
+    }
+
+    setPending(clean);
+    try {
+      const history = messages.filter((message) => message.fromModel).slice(-4)
+        .map(({ question, text }) => ({ question, text }));
+      const response = await fetch(guideEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(18_000),
+        body: JSON.stringify({ question: clean, history }),
+      });
+      if (!response.ok) throw new Error('Guide unavailable');
+      const answer = await response.json();
+      if (typeof answer.text !== 'string') throw new Error('Invalid guide answer');
+      setMessages((current) => [...current.slice(-5), { question: clean, ...answer, fromModel: true }]);
+    } catch {
+      setNotice('AI is unavailable right now. Here’s a shortcut through the portfolio.');
+      setMessages((current) => [...current.slice(-5), { question: clean, ...answerFor(clean) }]);
+    } finally {
+      setPending('');
+    }
   }
 
   function go(to) {
@@ -98,28 +133,31 @@ export default function JayGuide() {
     <aside className="jay-guide" aria-label="Jay’s portfolio guide">
       {open && <section id="jay-guide-panel" className="jay-guide__panel" role="dialog" aria-label="Ask about Jay">
         <header className="jay-guide__header">
-          <span className="jay-guide__mark" aria-hidden="true">J.</span>
-          <div><strong>Ask about Jay</strong><small>Portfolio guide</small></div>
+          <GuideBot avatar />
+          <div><strong>Ask about Jay</strong><small>{guideEndpoint ? 'AI portfolio guide' : 'Quick navigation'}</small></div>
           <button type="button" className="jay-guide__close" aria-label="Close guide" onClick={() => {
             setOpen(false);
             triggerRef.current?.focus();
           }}>×</button>
         </header>
-        <div className="jay-guide__conversation" aria-live="polite">
+        <div ref={conversationRef} className="jay-guide__conversation" aria-live="polite">
           <p className="jay-guide__welcome">What would you like to know about Jay?</p>
+          {guideEndpoint && !messages.length && <p className="jay-guide__notice">Questions are sent to OpenAI to generate replies. Leave out private information.</p>}
           {messages.map((message, index) => <article className="jay-guide__exchange" key={`${message.question}-${index}`}>
             <p className="jay-guide__question">{message.question}</p>
             <p>{message.text}</p>
-            <button type="button" className="jay-guide__destination" onClick={() => go(message.to)}>{message.label} <span aria-hidden="true">↗</span></button>
+            {message.to && <button type="button" className="jay-guide__destination" onClick={() => go(message.to)}>{message.label} <span aria-hidden="true">↗</span></button>}
           </article>)}
-          {!messages.length && <div className="jay-guide__suggestions">
+          {pending && <p className="jay-guide__notice">Looking through Jay’s portfolio…</p>}
+          {notice && <p className="jay-guide__notice">{notice}</p>}
+          {!messages.length && !pending && <div className="jay-guide__suggestions">
             {suggestions.map((item) => <button type="button" key={item} onClick={() => ask(item)}>{item}</button>)}
           </div>}
         </div>
         <form className="jay-guide__form" onSubmit={(event) => { event.preventDefault(); ask(question); }}>
           <label className="visually-hidden" htmlFor="jay-guide-question">Ask a question about Jay</label>
-          <input id="jay-guide-question" ref={inputRef} value={question} onChange={(event) => setQuestion(event.target.value)} placeholder="Ask about projects, experience…" />
-          <button type="submit" disabled={!question.trim()} aria-label="Send question">↗</button>
+          <input id="jay-guide-question" ref={inputRef} value={question} maxLength={600} onChange={(event) => setQuestion(event.target.value)} placeholder="Ask about projects, experience…" />
+          <button type="submit" disabled={!question.trim() || Boolean(pending)} aria-label="Send question">↗</button>
         </form>
       </section>}
       <button ref={triggerRef} type="button" className="jay-guide__trigger" aria-expanded={open} aria-haspopup="dialog"

@@ -7,7 +7,7 @@ import { projects } from './projects.js';
  * clients, numbers, or claims. Search for "[EDIT:" to find every placeholder.
  */
 
-const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
+const asset = (path) => `${import.meta.env?.BASE_URL ?? '/'}${path}`;
 
 export const experienceShowcase = {
   title: 'Jayavarshan R D',

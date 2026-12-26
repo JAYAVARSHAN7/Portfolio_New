@@ -1,18 +1,9 @@
 import './JayGuide.css';
 
-export default function GuideBot() {
+export default function GuideBot({ portrait = false, avatar = false }) {
   return (
-    <span className="guide-bot" aria-hidden="true">
-      <span className="guide-bot__antenna" />
-      <span className="guide-bot__body" />
-      <span className="guide-bot__hand" />
-      <span className="guide-bot__head">
-        <span className="guide-bot__visor">
-          <span className="guide-bot__eye" />
-          <span className="guide-bot__smile" />
-          <span className="guide-bot__eye" />
-        </span>
-      </span>
+    <span className={`fox-mascot${portrait ? ' fox-mascot--portrait' : ''}${avatar ? ' fox-mascot--avatar' : ''}`} aria-hidden="true">
+      <img src={`${import.meta.env.BASE_URL}fox-mascot.png`} alt="" width="736" height="1308" decoding="async" />
     </span>
   );
 }

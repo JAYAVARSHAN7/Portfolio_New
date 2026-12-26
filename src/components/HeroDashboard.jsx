@@ -30,7 +30,7 @@ export default function HeroDashboard() {
       <div className="studio-stage__art" aria-hidden="true">
         <i className="studio-stage__spark studio-stage__spark--first">✦</i>
         <i className="studio-stage__spark studio-stage__spark--second">✧</i>
-        <div className="studio-stage__character" key={scene.id}><GuideBot /></div>
+        <div className="studio-stage__character" key={scene.id}><GuideBot portrait /></div>
       </div>
       <div className="studio-stage__choices" role="group" aria-label="Choose a topic">
         {scenes.map(({ id, label }) => (
