@@ -18,9 +18,11 @@ export default function HomeHighlights() {
               <span className="affiliation__mark">
                 <img src={`${import.meta.env.BASE_URL}affiliations/${item.logo}`} alt="" loading="lazy" decoding="async" />
               </span>
-              <span className="affiliation__name">{item.name}</span>
-              <span className="affiliation__detail">{item.detail}</span>
-              <span className="affiliation__context">{item.context}</span>
+              <span className="affiliation__copy">
+                <span className="affiliation__name">{item.name}</span>
+                <span className="affiliation__detail">{item.detail}</span>
+                <span className="affiliation__context">{item.context}</span>
+              </span>
             </Link>
           ))}
         </div>

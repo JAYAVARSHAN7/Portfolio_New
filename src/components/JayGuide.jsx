@@ -130,7 +130,7 @@ export default function JayGuide() {
   }
 
   return (
-    <aside className="jay-guide" aria-label="Jay’s portfolio guide">
+    <aside className="jay-guide" data-state={pending ? 'thinking' : open ? 'listening' : 'idle'} aria-label="Jay’s portfolio guide">
       {open && <section id="jay-guide-panel" className="jay-guide__panel" role="dialog" aria-label="Ask about Jay">
         <header className="jay-guide__header">
           <GuideBot avatar />
