@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import GuideBot from './GuideBot.jsx';
+import './JayGuide.css';
 
 const suggestions = [
   'What has Jay built?',
