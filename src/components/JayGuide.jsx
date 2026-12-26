@@ -96,7 +96,7 @@ export default function JayGuide() {
 
   return (
     <aside className="jay-guide" aria-label="Jay’s portfolio guide">
-      {open && <section className="jay-guide__panel" role="dialog" aria-label="Ask about Jay">
+      {open && <section id="jay-guide-panel" className="jay-guide__panel" role="dialog" aria-label="Ask about Jay">
         <header className="jay-guide__header">
           <span className="jay-guide__mark" aria-hidden="true">J.</span>
           <div><strong>Ask about Jay</strong><small>Portfolio guide</small></div>
@@ -122,8 +122,21 @@ export default function JayGuide() {
           <button type="submit" disabled={!question.trim()} aria-label="Send question">↗</button>
         </form>
       </section>}
-      <button ref={triggerRef} type="button" className="jay-guide__trigger" aria-expanded={open} aria-haspopup="dialog" onClick={() => setOpen((value) => !value)}>
-        <span className="jay-guide__trigger-icon" aria-hidden="true">✳</span><span>{open ? 'Close guide' : 'Ask about Jay'}</span>
+      <button ref={triggerRef} type="button" className="jay-guide__trigger" aria-expanded={open} aria-haspopup="dialog"
+        aria-controls={open ? 'jay-guide-panel' : undefined} onClick={() => setOpen((value) => !value)}>
+        <span className="jay-guide__bubble">{open ? 'Close guide' : 'Ask about Jay'}</span>
+        <span className="guide-bot" aria-hidden="true">
+          <span className="guide-bot__antenna" />
+          <span className="guide-bot__body" />
+          <span className="guide-bot__hand" />
+          <span className="guide-bot__head">
+            <span className="guide-bot__visor">
+              <span className="guide-bot__eye" />
+              <span className="guide-bot__smile" />
+              <span className="guide-bot__eye" />
+            </span>
+          </span>
+        </span>
       </button>
     </aside>
   );
