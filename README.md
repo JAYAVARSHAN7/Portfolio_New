@@ -19,4 +19,21 @@ the generated project URLs. GitHub Actions builds with the /Portfolio_New/ base 
 
 Test the header at narrow widths, use Tab to open project disclosures and the guide, and verify the light and dark palettes. Check print preview on the overview. Never publish employer data or private API keys.
 
+
+
+## Development workflow
+
+```mermaid
+flowchart TD
+    A[Idea / Bug] --> B[GitHub Issue]
+    B --> C[Feature Branch]
+    C --> D[Development]
+    D --> E[Automated Testing]
+    E --> F[Pull Request]
+    F --> G[Review]
+    G --> H[Merge into main]
+    H --> I[Automatic Deployment]
+    I --> J[Live Verification]
+```
+
 [Original project notes](https://docs.google.com/document/d/1K0U-f45PwsulRPX7LKCTiT94drBAg0rtrLclx43eB-M/edit?tab=t.0)
