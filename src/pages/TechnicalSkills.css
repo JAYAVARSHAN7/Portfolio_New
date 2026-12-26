@@ -1,0 +1,72 @@
+.technical-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.85rem, 2vw, 1.5rem);
+}
+
+.technical-skill-group {
+  --group-color: var(--accent);
+  min-width: 0;
+  padding: clamp(1rem, 2.4vw, 1.65rem);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--group-color);
+  border-radius: var(--radius-card);
+  background: var(--bg-elevated);
+}
+.technical-skill-group:nth-child(3n + 2) { --group-color: #208879; }
+.technical-skill-group:nth-child(3n) { --group-color: #b17232; }
+.technical-skill-group:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.technical-skill-group h3 {
+  margin: 0 0 1rem;
+  font-size: clamp(.95rem, 1.4vw, 1.14rem);
+  line-height: 1.35;
+  letter-spacing: -.025em;
+}
+
+.skill-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(4.4rem, 100%), 1fr));
+  gap: .9rem .45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.skill-tiles li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: .4rem;
+  min-width: 0;
+  text-align: center;
+}
+.skill-mark {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: .65rem;
+}
+.skill-mark--brand { background: #f9fbff; border: 1px solid #dbe2ec; }
+.skill-mark--brand img { display: block; width: 36px; height: 36px; object-fit: contain; }
+.skill-mark--symbol {
+  color: var(--text);
+  background: color-mix(in srgb, var(--group-color) 15%, var(--bg-elevated));
+  border: 1px solid color-mix(in srgb, var(--group-color) 30%, var(--border));
+}
+.skill-mark--symbol svg { width: 28px; height: 28px; }
+.skill-name { color: var(--text-muted); font-size: .72rem; line-height: 1.25; overflow-wrap: anywhere; }
+
+@media (min-width: 900px) {
+  .technical-skill-group:last-child:nth-child(odd) {
+    display: grid;
+    grid-template-columns: minmax(9rem, .35fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+  }
+  .technical-skill-group:last-child:nth-child(odd) h3 { margin: 0; }
+  .technical-skill-group:last-child:nth-child(odd) .skill-tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .technical-skills-grid { grid-template-columns: minmax(0, 1fr); }
+}

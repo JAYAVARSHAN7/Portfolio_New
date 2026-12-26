@@ -1,5 +1,7 @@
 import { content } from '../data/content.js';
+import SkillMark from '../components/SkillMark.jsx';
 import './Pages.css';
+import './TechnicalSkills.css';
 
 export default function RolesPage({ embedded = false }) {
   return (
@@ -40,12 +42,17 @@ export default function RolesPage({ embedded = false }) {
       </div>
       <section className="skills-section" aria-labelledby="skills-heading">
         <h2 className="section-heading" id="skills-heading">{content.roles.skillsHeading}</h2>
-        <div className="skills-grid">
+        <div className="technical-skills-grid">
           {content.roles.skillGroups.map((group) => (
-            <div className="skill-group" key={group.area}>
+            <div className="technical-skill-group" key={group.area}>
               <h3>{group.area}</h3>
-              <ul className="tech-list">
-                {group.items.map((skill) => <li key={skill}>{skill}</li>)}
+              <ul className="skill-tiles">
+                {group.items.map((skill) => (
+                  <li key={skill}>
+                    <SkillMark name={skill} />
+                    <span className="skill-name">{skill}</span>
+                  </li>
+                ))}
               </ul>
             </div>
           ))}
