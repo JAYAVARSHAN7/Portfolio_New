@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jayavarshan7.github.io/Portfolio_New/sitemap.xml

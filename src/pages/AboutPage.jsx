@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { content } from '../data/content.js';
 import { journeyImageSizes } from '../data/journeyImageSizes.js';
+import StoryStrip from '../components/StoryStrip.jsx';
 import './AboutPage.css';
 
 const about = content.about;
@@ -72,6 +73,8 @@ export default function AboutPage() {
         </div>
         <StoryPhoto id={about.portrait} caption={about.portraitCaption} portrait />
       </header>
+
+      <StoryStrip items={about.humanLayer} />
 
       <section className="story-chapters" aria-labelledby="story-heading">
         <div className="story-chapters__heading">

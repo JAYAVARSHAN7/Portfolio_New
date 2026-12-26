@@ -7,10 +7,12 @@ import SiteFooter from './SiteFooter.jsx';
 import CommandPalette from './CommandPalette.jsx';
 import JayGuide from './JayGuide.jsx';
 import { applyTheme, readTheme } from '../theme.js';
+import useDocumentTitle from '../hooks/useDocumentTitle.js';
 import './Layout.css';
 
 export default function Layout() {
   const location = useLocation();
+  useDocumentTitle();
   const [menuOpen, setMenuOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [theme, setTheme] = useState(readTheme);
@@ -37,21 +39,6 @@ export default function Layout() {
       window.scrollTo(0, 0);
     }
 
-    const description = document.querySelector('meta[name="description"]');
-    if (description) description.setAttribute('content', content.site.metaDescription);
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', content.site.name);
-    const ogDescription = document.querySelector('meta[property="og:description"]');
-    if (ogDescription) ogDescription.setAttribute('content', content.site.metaDescription);
-    const ogImage = document.querySelector('meta[property="og:image"]');
-    if (ogImage) ogImage.setAttribute('content', content.site.ogImage);
-
-    const activeRoute = content.nav.links.find(
-      (link) => link.path === location.pathname
-    );
-    document.title = activeRoute && activeRoute.path !== '/'
-      ? `${activeRoute.title} — ${content.site.pageTitleSuffix}`
-      : `${content.site.pageTitleSuffix} — Personal Portfolio`;
   }, [location.pathname, location.search]);
 
   const isHome = location.pathname === '/';

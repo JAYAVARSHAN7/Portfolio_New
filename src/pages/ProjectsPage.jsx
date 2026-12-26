@@ -62,34 +62,7 @@ export default function ProjectsPage({ embedded = false }) {
       </div>
 
       <div className="selected-work__list">
-        {projects.map((project, index) => (
-          <article className={`work-feature work-feature--${index % 3 + 1}`} key={project.id} id={project.id} tabIndex={-1}>
-            <ProjectArtwork project={project} index={index} />
-            <div className="work-feature__copy">
-              <div className="work-feature__meta">
-                <span>{String(index + 1).padStart(2, '0')}</span>
-                {project.tags.slice(0, 2).map((tag) => <span className="work-feature__tag" key={tag}>{tag}</span>)}
-              </div>
-              <h2>{project.name}</h2>
-              <p className="work-feature__summary">{project.problem}</p>
-              {project.recognition && <p className="work-feature__recognition">{project.recognition}</p>}
-              <details className="work-feature__details">
-                <summary><span>Explore the project</span><span className="work-feature__plus" aria-hidden="true">+</span></summary>
-                <div className="work-feature__more">
-                  <div><h3>{content.projects.outcomeLabel}</h3><p>{project.outcome}</p></div>
-                  {!project.role.includes('[EDIT:') && <div><h3>{content.projects.roleLabel}</h3><p>{project.role}</p></div>}
-                  <div><h3>{content.projects.techLabel}</h3><ul>
-                    {project.stack.filter((item) => !item.includes('[EDIT:')).map((item) => <li key={item}>{item}</li>)}
-                  </ul></div>
-                  <div className="work-feature__links">
-                    <ProjectLink href={project.links.live} label={content.projects.liveLabel} />
-                    <ProjectLink href={project.links.repository} label={content.projects.repoLabel} />
-                  </div>
-                </div>
-              </details>
-            </div>
-          </article>
-        ))}
+        {projects.map((project, index) => <ProjectFeature key={project.id} project={project} index={index} />)}
       </div>
       {projects.length === 0 && <p className="selected-work__empty">{content.projects.emptyMessage}</p>}
       {!embedded && <nav className="selected-work__next" aria-label="Continue exploring">
@@ -99,6 +72,87 @@ export default function ProjectsPage({ embedded = false }) {
       </nav>}
     </section>
   );
+}
+
+function ProjectFeature({ project, index }) {
+  const [shareStatus, setShareStatus] = useState('');
+
+  async function copyProjectLink() {
+    const url = `${window.location.origin}${import.meta.env.BASE_URL}#/skills-projects?focus=${encodeURIComponent(project.id)}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setShareStatus('Project link copied');
+    } catch {
+      setShareStatus('Copy unavailable. Use the page address after opening this project.');
+    }
+    window.setTimeout(() => setShareStatus(''), 2400);
+  }
+
+  return (
+    <article className={`work-feature work-feature--${index % 3 + 1}`} id={project.id} tabIndex={-1}>
+      <ProjectArtwork project={project} index={index} />
+      <div className="work-feature__copy">
+        <div className="work-feature__meta">
+          <span>{String(index + 1).padStart(2, '0')}</span>
+          {project.tags.slice(0, 2).map((tag) => <span className="work-feature__tag" key={tag}>{tag}</span>)}
+          <button className="work-feature__share" type="button" onClick={copyProjectLink} aria-label={`Copy link to ${project.name}`} title="Copy project link">↗</button>
+          <span className="work-feature__share-status" role="status">{shareStatus}</span>
+        </div>
+        <h2>{project.name}</h2>
+        <p className="work-feature__summary">{project.problem}</p>
+        {project.recognition && <p className="work-feature__recognition">{project.recognition}</p>}
+        <details className="work-feature__details">
+          <summary><span>Explore the project</span><span className="work-feature__plus" aria-hidden="true">+</span></summary>
+          <div className="work-feature__more">
+            <ProjectArtifact artifact={project.artifact} name={project.name} />
+            <div className="work-feature__story-grid">
+              <StoryBlock title="The problem" text={project.problem} />
+              <StoryBlock title="My role" text={project.role} />
+              <StoryBlock title="Key decision" text={project.keyDecision} />
+              <StoryBlock title="What I learned" text={project.learned} />
+            </div>
+            <div><h3>{content.projects.outcomeLabel}</h3><p>{project.outcome}</p></div>
+            <div><h3>{content.projects.techLabel}</h3><ul>
+              {project.stack.map((item) => <li key={item}>{item}</li>)}
+            </ul></div>
+            <div className="work-feature__links">
+              <ProjectLink href={project.links.live} label={content.projects.liveLabel} />
+              <ProjectLink href={project.links.repository} label={content.projects.repoLabel} />
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>
+  );
+}
+
+function StoryBlock({ title, text }) {
+  return <section className="work-feature__story-block"><h3>{title}</h3><p>{text}</p></section>;
+}
+
+function ProjectArtifact({ artifact, name }) {
+  const reducedMotion = useReducedMotion();
+  const [loaded, setLoaded] = useState(false);
+  if (!artifact) return null;
+  const target = artifact.url || artifact.src || (artifact.type === 'gallery' ? artifact.items?.[0]?.src : '') || '';
+  const placeholder = !target || target.startsWith('[ADD:');
+  const mediaUrl = (path) => (/^(https?:|data:)/.test(path) ? path : `${import.meta.env.BASE_URL}${path}`);
+  const src = placeholder ? '' : mediaUrl(target);
+  const poster = artifact.poster && !artifact.poster.startsWith('[ADD:') ? mediaUrl(artifact.poster) : undefined;
+  const style = { '--artifact-ratio': artifact.aspectRatio || '16 / 10' };
+
+  return <section className="project-artifact" aria-label={`${name} proof of work`}>
+    <h3>Proof of work</h3>
+    {placeholder ? <div className="project-artifact__empty" style={style}><span>{target || '[ADD: project artifact URL or public asset path]'}</span><small>{artifact.alt}</small></div> : artifact.type === 'demo' || artifact.type === 'repository' ? (
+      <div className="project-artifact__link" style={style}><p>{artifact.description}</p><a href={src} target="_blank" rel="noopener noreferrer">{artifact.type === 'demo' ? 'Open live demo' : 'Open repository'} ↗</a></div>
+    ) : (
+      <div className={`project-artifact__frame${loaded ? ' is-loaded' : ''}`} style={style}>
+        {artifact.type === 'video' ? <video src={src} poster={poster} aria-label={`${name} project video`} muted loop playsInline controls preload="none" autoPlay={!reducedMotion} onLoadedData={() => setLoaded(true)} />
+          : artifact.type === 'gallery' ? <div className="project-artifact__gallery">{artifact.items.map((image) => <img key={image.src} src={mediaUrl(image.src)} alt={image.alt} loading="lazy" decoding="async" onLoad={() => setLoaded(true)} />)}</div>
+            : <img src={src} alt={artifact.alt} loading="lazy" decoding="async" onLoad={() => setLoaded(true)} />}
+      </div>
+    )}
+  </section>;
 }
 
 function ProjectArtwork({ project, index }) {

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { galleryCategories, galleryIntro, galleryItems } from '../data/gallery.js';
 import { content } from '../data/content.js';
+import { journeyImageSizes } from '../data/journeyImageSizes.js';
 import './PhotoGallery.css';
 
 const photoUrl = (id) => `${import.meta.env.BASE_URL}journey/${id}.webp`;
@@ -48,7 +49,7 @@ export default function OtherSidePage() {
                   trigger.current = event.currentTarget;
                   setSelected(photos.findIndex((photo) => photo.id === item.id));
                 }}>
-                <img src={photoUrl(item.id)} alt={item.title} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" />
+                <img src={photoUrl(item.id)} alt={item.title} width={journeyImageSizes[item.id]?.[0]} height={journeyImageSizes[item.id]?.[1]} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" />
                 <span>{item.title}</span>
               </button>
             ) : (
@@ -71,7 +72,7 @@ export default function OtherSidePage() {
             <span>{current.title}</span>
             <button type="button" onClick={() => dialog.current.close()} autoFocus>Close ×</button>
           </div>
-          <img src={photoUrl(current.id)} alt={current.title} />
+          <img src={photoUrl(current.id)} alt={current.title} width={journeyImageSizes[current.id]?.[0]} height={journeyImageSizes[current.id]?.[1]} decoding="async" />
           <div className="photo-viewer__bar">
             <button type="button" onClick={() => move(-1)}>← Previous</button>
             <span>{selected + 1} / {photos.length}</span>

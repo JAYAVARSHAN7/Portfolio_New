@@ -1,5 +1,8 @@
+import { projects } from './projects.js';
+
 /*
- * Single source of truth for portfolio copy and links.
+ * Shared source of truth for portfolio copy, metadata, and navigation links.
+ * Project stories and proof artifacts live in ./projects.js.
  * Use [EDIT: ...] for missing or author-supplied facts; never invent metrics,
  * clients, numbers, or claims. Search for "[EDIT:" to find every placeholder.
  */
@@ -267,6 +270,20 @@ export const content = {
     beyondHeading: 'Away from the build.',
     beyondIntro: 'Books, podcasts, new places, photography and films keep me curious beyond engineering.',
     beyondInterests: ['Reading', 'Podcasts', 'Travel', 'Photography', 'Films'],
+    humanLayer: [
+      {
+        id: 'why-ece', label: 'Why ECE',
+        body: 'At orientation, I said I wanted to become an analog engineer at Texas Instruments. [EDIT: add what drew you to ECE and how hardware, IoT, and software came together for you.]',
+      },
+      {
+        id: 'how-i-build', label: 'How I build',
+        body: 'I start with the user problem. [EDIT: add how you move from understanding that problem to a prototype, test, or design decision.]',
+      },
+      {
+        id: 'off-the-clock', label: 'Off the clock',
+        body: 'I read books, listen to podcasts, travel to new places, take photographs, and watch films for fun. [EDIT: add one small personal detail in your own voice.]',
+      },
+    ],
     communityHeading: 'Community involvement',
   },
   otherSide: {
@@ -347,53 +364,7 @@ export const content = {
     recognitionLabel: 'Recognition',
     emptyMessage: 'No projects found for this filter.',
     techLabel: 'Technologies and interfaces',
-    items: [
-      {
-        id: 'nesavu-loom-os',
-        name: 'Nesavu (Loom OS)',
-        year: '[EDIT: project year]',
-        problem: 'Unpredictable market demand and income instability in the handloom sector.',
-        outcome: 'Demand trend analysis and festival-based forecasting support production planning. Buyer reliability scoring uses payment history, order fulfillment, and quality consistency to help assess buyer credibility and delayed-payment risk.',
-        role: '[EDIT: your role on Nesavu (Loom OS)]',
-        tags: ['AI', 'Demand Intelligence', 'Handloom'],
-        stack: ['[EDIT: technologies used on Nesavu (Loom OS)]'],
-        links: {
-          live: '[EDIT: Nesavu project URL]',
-          repository: '[EDIT: Nesavu GitHub repository URL]',
-        },
-        recognition: 'Recognized by the Ministry of Textiles, Government of India; Silver Medalist, Handloom Hackathon at IIT Delhi.',
-      },
-      {
-        id: 'emiq-emission-monitoring',
-        name: 'EMIQ — Emission Monitoring Intelligence',
-        year: '[EDIT: project year]',
-        problem: 'Monitoring industrial air quality in and around Delhi NCR, with early emission detection and root-cause identification.',
-        outcome: 'The CV reports response latency under 10 ms and describes the system as supporting early emission detection and reduced unplanned downtime.',
-        role: '[EDIT: your role on EMIQ]',
-        tags: ['Embedded Systems', 'Air Quality', 'Monitoring'],
-        stack: ['STM32', 'ADC', 'I2C', 'SPI', 'UART'],
-        links: {
-          live: '',
-          repository: '[EDIT: EMIQ GitHub repository URL]',
-        },
-        recognition: 'Winner, FOSSE Open Hardware Hackathon at IIT Bombay.',
-      },
-      {
-        id: 'flow-ops-website-automation',
-        name: 'Flow OPS — Website Automation',
-        year: '[EDIT: project year]',
-        problem: 'Repetitive page-building work when turning Writer briefs into landing pages.',
-        outcome: 'Automated brief extraction, pattern matching, and validation; the CV reports reduced repetitive page-build work and improved cross-page consistency.',
-        role: '[EDIT: your role on Flow OPS]',
-        tags: ['AI-Assisted Automation', 'Web', 'Developer Tools'],
-        stack: ['HTML', 'CSS', 'JavaScript', 'Node.js'],
-        links: {
-          live: '',
-          repository: '[EDIT: Flow OPS project or GitHub URL]',
-        },
-        recognition: 'Built in the Zoho Analytics / Zoho Corporation context.',
-      },
-    ],
+    items: projects,
   },
 
   experience: {

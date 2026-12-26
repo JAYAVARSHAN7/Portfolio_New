@@ -1,0 +1,73 @@
+// One editable source for project stories, proof artifacts, and outbound links.
+// [ADD: ...] marks details Jay should provide before replacing the placeholder.
+export const projects = [
+  {
+    id: 'nesavu-loom-os',
+    name: 'Nesavu (Loom OS)',
+    year: '[ADD: project year]',
+    problem: 'Unpredictable market demand and income instability in the handloom sector.',
+    outcome: 'Demand trend analysis and festival-based forecasting support production planning. Buyer reliability scoring uses payment history, order fulfillment, and quality consistency to help assess buyer credibility and delayed-payment risk.',
+    role: '[ADD: your specific role and work owned on Nesavu (Loom OS)]',
+    keyDecision: '[ADD: one technical or product trade-off you made]',
+    learned: '[ADD: one engineering lesson from this project]',
+    tags: ['AI', 'Demand Intelligence', 'Handloom'],
+    stack: ['[ADD: technologies used on Nesavu (Loom OS)]'],
+    artifact: {
+      type: 'image',
+      src: '[ADD: screenshot or image path for Nesavu (Loom OS)]',
+      alt: '[ADD: describe what the project image shows]',
+      aspectRatio: '16 / 10',
+    },
+    links: {
+      live: '[ADD: Nesavu live demo URL, if available]',
+      repository: '[ADD: Nesavu GitHub repository URL]',
+    },
+    recognition: 'Recognized by the Ministry of Textiles, Government of India; Silver Medalist, Handloom Hackathon at IIT Delhi.',
+  },
+  {
+    id: 'emiq-emission-monitoring',
+    name: 'EMIQ — Emission Monitoring Intelligence',
+    year: '[ADD: project year]',
+    problem: 'Monitoring industrial air quality in and around Delhi NCR, with early emission detection and root-cause identification.',
+    outcome: 'The CV reports response latency under 10 ms and describes the system as supporting early emission detection and reduced unplanned downtime.',
+    role: '[ADD: your specific role and work owned on EMIQ]',
+    keyDecision: '[ADD: one technical or product trade-off you made]',
+    learned: '[ADD: one engineering lesson from this project]',
+    tags: ['Embedded Systems', 'Air Quality', 'Monitoring'],
+    stack: ['STM32', 'ADC', 'I2C', 'SPI', 'UART'],
+    artifact: {
+      type: 'image',
+      src: '[ADD: board, prototype, or project screenshot path for EMIQ]',
+      alt: '[ADD: describe what the project image shows]',
+      aspectRatio: '16 / 10',
+    },
+    links: {
+      live: '',
+      repository: '[ADD: EMIQ GitHub repository URL]',
+    },
+    recognition: 'Winner, FOSSE Open Hardware Hackathon at IIT Bombay.',
+  },
+  {
+    id: 'flow-ops-website-automation',
+    name: 'Flow OPS — Website Automation',
+    year: '[ADD: project year]',
+    problem: 'Repetitive page-building work when turning Writer briefs into landing pages.',
+    outcome: 'Automated brief extraction, pattern matching, and validation; the CV reports reduced repetitive page-build work and improved cross-page consistency.',
+    role: '[ADD: your specific role and work owned on Flow OPS]',
+    keyDecision: '[ADD: one technical or product trade-off you made]',
+    learned: '[ADD: one engineering lesson from this project]',
+    tags: ['AI-Assisted Automation', 'Web', 'Developer Tools'],
+    stack: ['HTML', 'CSS', 'JavaScript', 'Node.js'],
+    artifact: {
+      type: 'image',
+      src: 'flow-ops-workflow.gif',
+      alt: 'Flow OPS workflow visual showing brief extraction, matching, validation and page rendering.',
+      aspectRatio: '6 / 5',
+    },
+    links: {
+      live: '',
+      repository: '[ADD: Flow OPS project or GitHub URL]',
+    },
+    recognition: 'Built in the Zoho Analytics / Zoho Corporation context.',
+  },
+];
