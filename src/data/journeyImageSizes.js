@@ -115,4 +115,13 @@ export const journeyImageSizes = {
     810,
     1440
   ]
+  ,"srm-hackathon-runner-up": [1350, 1800]
+  ,"iit-delhi-nesavu-portrait": [900, 1600]
+  ,"iit-delhi-nesavu-selfie": [1012, 1800]
+  ,"iit-delhi-nesavu-team": [1012, 1800]
+  ,"iit-delhi-nesavu-team-wide": [1600, 900]
+  ,"zoho-final-day": [1350, 1800]
+  ,"zoho-final-day-wide": [1350, 1800]
+  ,"zoho-final-day-id": [1350, 1800]
+  ,"hapag-lloyd-community": [1350, 1800]
 };

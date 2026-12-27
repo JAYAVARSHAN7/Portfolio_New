@@ -64,6 +64,20 @@ function SkillTags({ skills, selected, onSelect }) {
   );
 }
 
+function PhotoStrip({ photos }) {
+  if (!photos?.length) return null;
+  return <div className="xp-photos">
+    {photos.map(({ id, caption }) => {
+      const [width, height] = journeyImageSizes[id];
+      return <figure key={id} style={{ flexGrow: width / height }}>
+        <img src={import.meta.env.BASE_URL + 'journey/' + id + '.webp'}
+          width={width} height={height} alt={caption} loading="lazy" decoding="async" />
+        <figcaption>{caption}</figcaption>
+      </figure>;
+    })}
+  </div>;
+}
+
 export default function ExperiencePage() {
   const [selectedSkill, setSelectedSkill] = useState('');
   const related = selectedSkill
@@ -120,16 +134,7 @@ export default function ExperiencePage() {
                   <h3>{item.role}</h3>
                   <p className="xp-summary">{item.summary}</p>
                   {item.highlights.length > 0 && <ul>{item.highlights.map((line) => <li key={line}>{line}</li>)}</ul>}
-                  {item.photos && <div className="xp-photos">
-                    {item.photos.map(({ id, caption }) => {
-                      const [width, height] = journeyImageSizes[id];
-                      return <figure key={id} style={{ flexGrow: width / height }}>
-                        <img src={import.meta.env.BASE_URL + 'journey/' + id + '.webp'}
-                          width={width} height={height} alt={caption} loading="lazy" decoding="async" />
-                        <figcaption>{caption}</figcaption>
-                      </figure>;
-                    })}
-                  </div>}
+                  <PhotoStrip photos={item.photos} />
                   <SkillTags skills={item.skills} selected={selectedSkill} onSelect={showSkill} />
                 </div>
               </li>
@@ -149,6 +154,7 @@ export default function ExperiencePage() {
                 ))}</div>
                 <p className="xp-summary">{item.summary}</p>
                 {item.highlights.map((line) => <p key={line}>{line}</p>)}
+                <PhotoStrip photos={item.photos} />
                 <SkillTags skills={item.skills} selected={selectedSkill} onSelect={showSkill} />
               </article>
             ))}

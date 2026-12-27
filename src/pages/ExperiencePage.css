@@ -222,12 +222,13 @@
 
 .xp-photos {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   gap: clamp(.65rem, 2vw, 1.25rem);
   max-width: 48rem;
   margin: 1.25rem 0;
 }
-.xp-photos figure { flex-basis: 0; min-width: 0; margin: 0; }
+.xp-photos figure { flex: 1 1 14rem; min-width: min(14rem, 100%); margin: 0; }
 .xp-photos img { display: block; width: 100%; height: auto; border-radius: .7rem; }
 .xp-photos figcaption { margin-top: .45rem; color: var(--text-muted); font-size: .85rem; line-height: 1.4; }
 @media (max-width: 600px) {

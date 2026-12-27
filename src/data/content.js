@@ -33,6 +33,9 @@ export const experienceShowcase = {
       photos: [
         { id: 'zoho-portrait', caption: 'Outside the Zoho office' },
         { id: 'zoho-desk', caption: 'My summer internship desk' },
+        { id: 'zoho-final-day', caption: 'The final day of my first Zoho internship' },
+        { id: 'zoho-final-day-wide', caption: 'A last-day moment at Zoho' },
+        { id: 'zoho-final-day-id', caption: 'Zoho summer intern ID, final day' },
       ],
       id: 'zoho-summer-intern', role: 'AI Automation Intern', company: 'Zoho',
       dates: 'Summer 2026', location: 'Chennai, Tamil Nadu · On-site',
@@ -49,6 +52,11 @@ export const experienceShowcase = {
       photos: [
         { id: 'iit-delhi-lab-team', caption: 'The team at the IIT Delhi lab bench' },
         { id: 'iit-delhi-exhibition-team', caption: 'Our exhibition stand at IIT Delhi' },
+        { id: 'iit-delhi-nesavu-portrait', caption: 'Nesavu at IIT Delhi' },
+        { id: 'iit-delhi-nesavu-selfie', caption: 'Nesavu team at IIT Delhi' },
+        { id: 'iit-delhi-nesavu-team', caption: 'The Nesavu team' },
+        { id: 'iit-delhi-nesavu-team-wide', caption: 'Nesavu team outside IIT Delhi' },
+        { id: 'srm-hackathon-runner-up', caption: 'Second runner-up at the SRM Ramapuram hackathon' },
       ],
       id: 'iit-delhi-project-intern', role: 'Changemakers 2.0 Intern', company: 'IIT Delhi',
       dates: '2025', location: 'Delhi, India · Hybrid',
@@ -73,6 +81,7 @@ export const experienceShowcase = {
     },
     {
       id: 'impact-community', company: 'IMPACT CIT',
+      photos: [{ id: 'hapag-lloyd-community', caption: 'Hapag-Lloyd community interaction' }],
       roles: [
         { role: 'Corporate Relations and Industrial Affairs Lead', dates: 'May 2026 – Present' },
         { role: 'Podcaster', dates: 'Oct 2024 – May 2026' },
