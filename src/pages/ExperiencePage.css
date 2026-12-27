@@ -219,3 +219,18 @@
   .xp-button, .xp-system svg > g:not(:first-of-type) rect { transition: none; }
   .xp-system svg > g:first-of-type path { animation: none; }
 }
+
+.xp-photos {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(.65rem, 2vw, 1.25rem);
+  max-width: 48rem;
+  margin: 1.25rem 0;
+}
+.xp-photos figure { flex-basis: 0; min-width: 0; margin: 0; }
+.xp-photos img { display: block; width: 100%; height: auto; border-radius: .7rem; }
+.xp-photos figcaption { margin-top: .45rem; color: var(--text-muted); font-size: .85rem; line-height: 1.4; }
+@media (max-width: 600px) {
+  #iit-delhi-project-intern .xp-photos { flex-direction: column; }
+  .xp-photos figure { width: 100%; }
+}

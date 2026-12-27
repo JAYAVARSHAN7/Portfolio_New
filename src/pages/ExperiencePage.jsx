@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { content, experienceShowcase as story } from '../data/content.js';
+import { journeyImageSizes } from '../data/journeyImageSizes.js';
 import './ExperiencePage.css';
 
 const linkedin = content.socials.profiles.find((profile) => profile.platform === 'LinkedIn').href;
@@ -119,6 +120,16 @@ export default function ExperiencePage() {
                   <h3>{item.role}</h3>
                   <p className="xp-summary">{item.summary}</p>
                   {item.highlights.length > 0 && <ul>{item.highlights.map((line) => <li key={line}>{line}</li>)}</ul>}
+                  {item.photos && <div className="xp-photos">
+                    {item.photos.map(({ id, caption }) => {
+                      const [width, height] = journeyImageSizes[id];
+                      return <figure key={id} style={{ flexGrow: width / height }}>
+                        <img src={import.meta.env.BASE_URL + 'journey/' + id + '.webp'}
+                          width={width} height={height} alt={caption} loading="lazy" decoding="async" />
+                        <figcaption>{caption}</figcaption>
+                      </figure>;
+                    })}
+                  </div>}
                   <SkillTags skills={item.skills} selected={selectedSkill} onSelect={showSkill} />
                 </div>
               </li>

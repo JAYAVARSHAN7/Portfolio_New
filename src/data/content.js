@@ -30,6 +30,10 @@ export const experienceShowcase = {
       skills: [],
     },
     {
+      photos: [
+        { id: 'zoho-portrait', caption: 'Outside the Zoho office' },
+        { id: 'zoho-desk', caption: 'My summer internship desk' },
+      ],
       id: 'zoho-summer-intern', role: 'AI Automation Intern', company: 'Zoho',
       dates: 'Summer 2026', location: 'Chennai, Tamil Nadu · On-site',
       summary: 'Built a prompt-driven agent that turns Zoho Writer briefs into review-ready, multi-section web pages.',
@@ -42,6 +46,10 @@ export const experienceShowcase = {
       skills: ['JavaScript', 'HTML5', 'CSS3', 'REST APIs', 'OAuth 2.0', 'AI Agents', 'MCP Browser Automation', 'BEM Methodology', 'Responsive Design'],
     },
     {
+      photos: [
+        { id: 'iit-delhi-lab-team', caption: 'The team at the IIT Delhi lab bench' },
+        { id: 'iit-delhi-exhibition-team', caption: 'Our exhibition stand at IIT Delhi' },
+      ],
       id: 'iit-delhi-project-intern', role: 'Changemakers 2.0 Intern', company: 'IIT Delhi',
       dates: '2025', location: 'Delhi, India · Hybrid',
       summary: 'Applied design thinking to environmental sustainability challenges.',
@@ -235,7 +243,7 @@ export const content = {
           'I participated in the IIT Delhi Changemaker Programme. I built my first project in June and later pitched a startup idea before the Ministry of Education.',
           'Working with other builders gave me a new appreciation for turning an idea into a prototype and communicating it clearly.',
         ],
-        photo: 'engineering-lab', caption: 'A moment in the lab',
+        photo: 'iit-delhi-exhibition-stage', caption: 'On stage at the Changemakers exhibition, IIT Delhi',
       },
       {
         id: 'stage', year: '2026', nav: 'On the team', badge: 'People & leadership',
@@ -252,7 +260,7 @@ export const content = {
           'My Zoho internship brought me into AI-assisted website automation and reusable frontend workflows. I later moved into a data science internship at Zoho.',
           'Alongside that work, I worked on EMIQ, an environmental monitoring platform connecting embedded hardware and software.',
         ],
-        photo: 'zoho-desk', caption: 'My Zoho internship desk',
+        photo: 'zoho-campus-wide', caption: 'Outside the tower at Zoho',
       },
     ],
     closingQuote: 'From electronics to software and AI-assisted workflows, I’m still learning how to build things that matter.',

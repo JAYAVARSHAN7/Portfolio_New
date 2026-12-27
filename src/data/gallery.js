@@ -7,12 +7,18 @@ export const galleryIntro = {
 };
 
 export const galleryItems = [
+  { id: 'iit-delhi-notes', title: 'The Changemakers message board at IIT Delhi', category: 'Events' },
+  { id: 'iit-delhi-workbench', title: 'Wires and laptops at the IIT Delhi workbench', category: 'Campus' },
+  { id: 'iit-delhi-mirror', title: 'A group selfie in a roadside mirror at IIT Delhi', category: 'Everyday' },
   { id: 'portrait', title: 'A formal portrait', category: 'Everyday' },
   { id: 'tedx-event', title: 'Behind the scenes at TEDx', category: 'Events' },
   { id: 'campus', title: 'A quiet campus moment', category: 'Everyday' },
   { id: 'conversation-one', title: 'An IMPACT conversation', category: 'Conversations' },
   { id: 'conversation-two', title: 'Across the mic at IMPACT', category: 'Conversations' },
-  { id: 'campus-ride', title: 'Around campus', category: 'Campus' },
+  { id: 'iit-delhi-window', title: 'A view from the corridor at IIT Delhi', category: 'Campus' },
+  { id: 'iit-delhi-sign', title: 'Outside the Indian Institute of Technology Delhi', category: 'Campus' },
+  { id: 'iit-delhi-portrait', title: 'A portrait together at IIT Delhi', category: 'Campus' },
+  { id: 'campus-ride', title: 'A scooter ride at IIT Delhi', category: 'Campus' },
   { id: 'tedx-team', title: 'The TEDx Chennai Institute of Technology team', category: 'Events' },
   { id: 'coffee', title: 'A coffee break', category: 'Everyday' },
   { id: 'campus-art', title: 'Clocks and circuits on campus', category: 'Campus' },

@@ -4,8 +4,8 @@ export const journeyImageSizes = {
     853
   ],
   "campus-ride": [
-    480,
-    853
+    720,
+    1280
   ],
   "campus": [
     800,
@@ -70,5 +70,49 @@ export const journeyImageSizes = {
   "zoho-desk": [
     800,
     1066
+  ],
+  "iit-delhi-lab-team": [
+    1080,
+    720
+  ],
+  "zoho-portrait": [
+    1080,
+    1440
+  ],
+  "zoho-campus-wide": [
+    1080,
+    1440
+  ],
+  "iit-delhi-window": [
+    720,
+    1280
+  ],
+  "iit-delhi-exhibition-stage": [
+    1280,
+    720
+  ],
+  "iit-delhi-notes": [
+    1440,
+    961
+  ],
+  "iit-delhi-workbench": [
+    960,
+    1280
+  ],
+  "iit-delhi-portrait": [
+    960,
+    1280
+  ],
+  "iit-delhi-exhibition-team": [
+    1280,
+    960
+  ],
+  "iit-delhi-sign": [
+    1080,
+    1440
+  ],
+  "iit-delhi-mirror": [
+    810,
+    1440
   ]
 };
