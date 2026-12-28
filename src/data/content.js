@@ -228,8 +228,8 @@ export const content = {
   about: {
     displayTitle: 'Curiosity, in and out of the lab.',
     displaySubtitle: 'I’m Jayavarshan R D. I study electronics and communication, build with software and hardware, and find as much inspiration in conversations as I do in prototypes.',
-    portrait: 'portrait',
-    portraitCaption: 'Jayavarshan R D · Chennai Institute of Technology',
+    portrait: 'zoho-portrait',
+    portraitCaption: 'Jayavarshan R D · Zoho campus',
     milestones: [
       {
         id: 'early-days', year: '2024', nav: 'The beginning', badge: 'Campus & community',

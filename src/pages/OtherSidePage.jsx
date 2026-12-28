@@ -8,12 +8,20 @@ const photoUrl = (id) => `${import.meta.env.BASE_URL}journey/${id}.webp`;
 
 export default function OtherSidePage() {
   const [category, setCategory] = useState('All');
+  const [activeBeyond, setActiveBeyond] = useState('');
   const [selected, setSelected] = useState(null);
   const dialog = useRef(null);
   const trigger = useRef(null);
   const items = category === 'All' ? galleryItems : galleryItems.filter((item) => item.category === category);
   const photos = items.filter((item) => item.id);
   const current = selected === null ? null : photos[selected];
+  const beyondLinks = [
+    { label: 'What I read', target: 'note-reading' },
+    { label: 'What I listen to', target: 'note-listening' },
+    { label: 'Where I have travelled', target: 'note-travel' },
+    { label: 'My photography', target: 'photo-gallery' },
+    { label: 'The films I love', target: 'note-films' },
+  ];
 
   useEffect(() => {
     if (selected !== null && !dialog.current.open) dialog.current.showModal();
@@ -23,15 +31,26 @@ export default function OtherSidePage() {
     setSelected((index) => (index + direction + photos.length) % photos.length);
   }
 
+  function chooseBeyond(item) {
+    setActiveBeyond(item.label);
+    document.getElementById(item.target)?.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'start',
+    });
+  }
+
   return (
     <section className="photo-journal">
       <header className="photo-journal__header">
         <p className="photo-journal__eyebrow"><span />Beyond</p>
         <h1>{galleryIntro.title}</h1>
         <p>{galleryIntro.description}</p>
-        <ul className="photo-journal__interests" aria-label="Jay’s interests beyond engineering">
-          {content.about.beyondInterests.map((interest, index) => <li key={interest} style={{ '--interest-hue': `${(index * 67 + 22) % 360}deg` }}>{interest}</li>)}
-        </ul>
+        <details className="beyond-dropdown">
+          <summary>{activeBeyond || 'Explore beyond engineering'} <span aria-hidden="true">⌄</span></summary>
+          <div className="beyond-dropdown__menu" role="menu">
+            {beyondLinks.map((item) => <button type="button" role="menuitem" key={item.label} onClick={() => chooseBeyond(item)}>{item.label}</button>)}
+          </div>
+        </details>
       </header>
       <div className="photo-journal__filters" aria-label="Filter photos">
         {galleryCategories.map((item) => (
@@ -40,7 +59,7 @@ export default function OtherSidePage() {
           </button>
         ))}
       </div>
-      <div className="photo-journal__grid">
+      <div className="photo-journal__grid" id="photo-gallery">
         {photos.map((item, index) => (
           <figure key={item.id} className={`photo-tile photo-tile--${index % 7}`}>
 
@@ -58,8 +77,8 @@ export default function OtherSidePage() {
       </div>
       <section className="field-notes" id="field-notes" tabIndex={-1}>
         <h2>Field notes</h2>
-        {fieldNotes.filter(note => !note.text.startsWith('[')).map(note => (
-          <article key={note.title}><h3>{note.title}</h3><p>{note.text}</p></article>
+        {fieldNotes.map(note => (
+          <article key={note.title} id={{ 'On my bookshelf': 'note-reading', 'From the microphone to backstage': 'note-listening', 'Travel journal': 'note-travel', 'At the movies': 'note-films' }[note.title]}><h3>{note.title}</h3><p>{note.text.startsWith('[') ? 'A personal note is coming soon.' : note.text}</p></article>
         ))}
         <a className="inline-link" href={content.socials.profiles.find(p => p.platform === 'Substack').href}>Find me on Substack ↗</a>
       </section>
