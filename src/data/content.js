@@ -232,16 +232,15 @@ export const content = {
     portraitCaption: 'Jayavarshan R D · Zoho campus',
     milestones: [
       {
-        id: 'early-days', year: '2024', nav: 'The beginning', badge: 'Campus & community',
-        title: 'A question at orientation',
+        id: 'early-days', year: '09/2024', nav: 'The beginning', badge: 'College begins',
+        title: 'My first day of college',
         paragraphs: [
-          'I began Electronics and Communication Engineering at Chennai Institute of Technology in 2024. At orientation, I said my dream was to become an analog engineer at Texas Instruments.',
-          'I joined the Coffee Houses Reading Club and IMPACT, where I began as a podcaster and later took on corporate relations and industrial affairs responsibilities.',
+          'My first day of college at Chennai Institute of Technology.',
         ],
-        photo: 'orientation', caption: 'Speaking at college orientation',
+        photo: 'orientation', caption: 'My first day of college · September 2024',
       },
       {
-        id: '2025', year: '2025', nav: 'First builds', badge: 'Ideas & prototypes',
+        id: '2025', year: '05/2025', nav: 'First builds', badge: 'Ideas & prototypes',
         title: 'Ideas leave the classroom',
         paragraphs: [
           'I participated in the IIT Delhi Changemaker Programme. I built my first project in June and later pitched a startup idea before the Ministry of Education.',
@@ -250,7 +249,7 @@ export const content = {
         photo: 'iit-delhi-exhibition-stage', caption: 'On stage at the Changemakers exhibition, IIT Delhi',
       },
       {
-        id: 'ecotronics', year: 'Ecotronics', nav: 'Ecotronics', badge: 'Competition recognition',
+        id: 'ecotronics', year: '02/2026', nav: 'Ecotronics', badge: 'Competition recognition',
         title: 'A podium finish at Ecotronics',
         paragraphs: [
           'We earned 2nd Runner Up at Ecotronics, SRM Ramapuram — a competition milestone in my journey of building products with a team.',
@@ -258,19 +257,18 @@ export const content = {
         photo: 'srm-hackathon-runner-up', caption: '2nd Runner Up at Ecotronics, SRM Ramapuram',
       },
       {
-        id: 'stage', year: '2026', nav: 'On the team', badge: 'People & leadership',
+        id: 'stage', year: '02/2026', nav: 'On the team', badge: 'People & leadership',
         paragraphs: [
-          'My team reached the top seven at the Central India Hackathon. I also took on Speaker Relations Manager responsibilities for TEDx Chennai Institute of Technology, coordinating speaker logistics with the team.',
+          'I took on the responsibility of Speaker Relations Manager and coordinated with speakers at TEDxChennai Institute of Technology.',
         ],
         title: 'The people behind the stage',
         photo: 'tedx-team', caption: 'The TEDx Chennai Institute of Technology team',
       },
       {
         id: 'industry', year: '2026', nav: 'Industry', badge: 'AI & automation',
-        title: 'From prototypes to industry',
+        title: 'From prototypes to Products',
         paragraphs: [
-          'My Zoho internship brought me into AI-assisted website automation and reusable frontend workflows. I later moved into a data science internship at Zoho.',
-          'Alongside that work, I worked on EMIQ, an environmental monitoring platform connecting embedded hardware and software.',
+          'At Zoho, we built an AI-based automation system that helps teams within Zoho Analytics reduce repetitive work.',
         ],
         photo: 'zoho-campus-wide', caption: 'Outside the tower at Zoho',
       },

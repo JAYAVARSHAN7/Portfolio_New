@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { content } from '../data/content.js';
 import { journeyImageSizes } from '../data/journeyImageSizes.js';
-import StoryStrip from '../components/StoryStrip.jsx';
 import './AboutPage.css';
 
 const about = content.about;
@@ -74,7 +73,6 @@ export default function AboutPage() {
         <StoryPhoto id={about.portrait} caption={about.portraitCaption} portrait />
       </header>
 
-      <StoryStrip items={about.humanLayer} />
 
       <section className="story-chapters" aria-labelledby="story-heading">
         <div className="story-chapters__heading">
@@ -94,7 +92,7 @@ export default function AboutPage() {
               style={{ '--story-hue': `${(index * 83 + 213) % 360}deg` }}>
               <div className="story-chapter__copy">
                 <p className="story-chapter__meta">
-                  <span>{String(index + 1).padStart(2, '0')} / {chapter.year}</span>
+                  <span>{chapter.year}</span>
                   <span>{chapter.badge}</span>
                 </p>
                 <h3>{chapter.title}</h3>
