@@ -52,11 +52,6 @@ export const experienceShowcase = {
       photos: [
         { id: 'iit-delhi-lab-team', caption: 'The team at the IIT Delhi lab bench' },
         { id: 'iit-delhi-exhibition-team', caption: 'Our exhibition stand at IIT Delhi' },
-        { id: 'iit-delhi-nesavu-portrait', caption: 'Nesavu at IIT Delhi' },
-        { id: 'iit-delhi-nesavu-selfie', caption: 'Nesavu team at IIT Delhi' },
-        { id: 'iit-delhi-nesavu-team', caption: 'The Nesavu team' },
-        { id: 'iit-delhi-nesavu-team-wide', caption: 'Nesavu team outside IIT Delhi' },
-        { id: 'srm-hackathon-runner-up', caption: 'Second runner-up at the SRM Ramapuram hackathon' },
       ],
       id: 'iit-delhi-project-intern', role: 'Changemakers 2.0 Intern', company: 'IIT Delhi',
       dates: '2025', location: 'Delhi, India · Hybrid',
@@ -417,6 +412,13 @@ export const content = {
       'Silver Medalist — Handloom Hackathon, IIT Delhi (Loom OS).',
       '2nd Runner Up — Ecotronics, SRM Ramapuram.',
       'Top 10 — Technova, Techniche, IIT Guwahati.',
+    ],
+    recognitionPhotos: [
+      { id: 'iit-delhi-nesavu-portrait', caption: 'Nesavu at IIT Delhi' },
+      { id: 'iit-delhi-nesavu-selfie', caption: 'Nesavu team at IIT Delhi' },
+      { id: 'iit-delhi-nesavu-team', caption: 'The Nesavu team' },
+      { id: 'iit-delhi-nesavu-team-wide', caption: 'Nesavu team outside IIT Delhi' },
+      { id: 'srm-hackathon-runner-up', caption: 'Second runner-up at the SRM Ramapuram hackathon' },
     ],
     communityHeading: 'Community & Volunteering',
     community: [

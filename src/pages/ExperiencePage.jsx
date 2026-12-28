@@ -111,7 +111,7 @@ export default function ExperiencePage() {
       </div>
       <div className="xp-body">
         <nav className="xp-nav" aria-label="Experience sections">
-          {[['xp-work', 'Engineering'], ['xp-leadership', 'Leadership'], ['xp-skills', 'Skills'], ['xp-contact', 'Contact']]
+          {[['xp-work', 'Engineering'], ['xp-leadership', 'Leadership'], ['xp-skills', 'Skills'], ['xp-education', 'Education'], ['xp-recognition', 'Recognition'], ['xp-contact', 'Contact']]
             .map(([id, label]) => <button type="button" key={id} onClick={() => goTo(id)}>{label} ↓</button>)}
         </nav>
         <section className="xp-metrics" aria-label="Experience highlights">
@@ -179,12 +179,25 @@ export default function ExperiencePage() {
           </div>}
         </section>
 
-        <section className="xp-section xp-credentials">
-          <div><p className="xp-kicker"><span />04 / Background</p><h2>Education &amp; recognition</h2></div>
-          {content.experience.education.map((item) => (
-            <div key={item.id}><h3>{item.degree}</h3><p>{item.institution} · {item.dates}</p></div>
-          ))}
-          <ul>{content.experience.achievements.map((award) => <li key={award}>{award}</li>)}</ul>
+        <section className="xp-section xp-credentials" id="xp-education" tabIndex={-1}>
+          <p className="xp-kicker"><span />04 / Education</p>
+          <h2>Education</h2>
+          <div className="xp-education-grid">
+            {content.experience.education.map((item) => (
+              <article className="xp-education-card" key={item.id}>
+                <p className="xp-company">{item.institution} · {item.dates}</p>
+                <h3>{item.degree}</h3>
+                <p>{item.location}</p>
+                <ul>{item.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section className="xp-section xp-recognition" id="xp-recognition" tabIndex={-1}>
+          <p className="xp-kicker"><span />05 / Recognition</p>
+          <h2>Recognition</h2>
+          <ul className="xp-recognition-list">{content.experience.achievements.map((award) => <li key={award}>{award}</li>)}</ul>
+          <PhotoStrip photos={content.experience.recognitionPhotos} />
         </section>
         <section className="xp-contact" id="xp-contact" tabIndex={-1}>
           <h2>Open to software engineering &amp; product-building opportunities.</h2>
