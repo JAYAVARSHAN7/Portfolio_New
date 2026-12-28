@@ -250,6 +250,14 @@ export const content = {
         photo: 'iit-delhi-exhibition-stage', caption: 'On stage at the Changemakers exhibition, IIT Delhi',
       },
       {
+        id: 'ecotronics', year: 'Ecotronics', nav: 'Ecotronics', badge: 'Competition recognition',
+        title: 'A podium finish at Ecotronics',
+        paragraphs: [
+          'We earned 2nd Runner Up at Ecotronics, SRM Ramapuram — a competition milestone in my journey of building products with a team.',
+        ],
+        photo: 'srm-hackathon-runner-up', caption: '2nd Runner Up at Ecotronics, SRM Ramapuram',
+      },
+      {
         id: 'stage', year: '2026', nav: 'On the team', badge: 'People & leadership',
         paragraphs: [
           'My team reached the top seven at the Central India Hackathon. I also took on Speaker Relations Manager responsibilities for TEDx Chennai Institute of Technology, coordinating speaker logistics with the team.',
