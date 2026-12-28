@@ -22,7 +22,7 @@ export default function HomePage() {
           <div className="intro-hero__actions">
             <Link className="pill-button pill-button--dark" to={home.primaryCta.to}>{home.primaryCta.label}</Link>
             <a className="pill-button pill-button--light" href={site.resumeUrl} download={site.resumeFilename}>
-              Download résumé <span aria-hidden="true">↓</span>
+              Download Resume <span aria-hidden="true">↓</span>
             </a>
           </div>
           <div className="intro-meta">

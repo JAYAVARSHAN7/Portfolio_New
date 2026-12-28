@@ -1,6 +1,6 @@
 // One editable source for project stories, proof artifacts, and outbound links.
 // [ADD: ...] marks details Jay should provide before replacing the placeholder.
-export const projects = [
+const projectStories = [
   {
     id: 'nesavu-loom-os',
     name: 'Nesavu (Loom OS)', slug: 'nesavu',
@@ -73,4 +73,9 @@ export const projects = [
     },
     recognition: 'AI Automation Internship · Zoho',
   },
+];
+
+export const projects = [
+  ...projectStories.filter(project => project.slug === 'flow-ops'),
+  ...projectStories.filter(project => project.slug !== 'flow-ops'),
 ];
