@@ -66,6 +66,11 @@ export default function AboutPage() {
           <p className="story-kicker"><span />About / {content.site.name}</p>
           <h1>{about.displayTitle}</h1>
           <p className="jay-story__lead">{about.displaySubtitle}</p>
+          <div className="story-hero__signals" aria-label="Current profile">
+            <span><strong>ECE</strong> student</span>
+            <span><strong>Zoho</strong> builder</span>
+            <span><strong>AI + hardware</strong></span>
+          </div>
           <button type="button" className="story-start" onClick={() => jumpTo(chapters[0].id)}>
             Follow my story <span aria-hidden="true">↓</span>
           </button>
@@ -76,8 +81,13 @@ export default function AboutPage() {
 
       <section className="story-chapters" aria-labelledby="story-heading">
         <div className="story-chapters__heading">
-          <div><p className="story-kicker"><span />The timeline</p><h2 id="story-heading">The story so far.</h2></div>
+          <div>
+            <p className="story-kicker"><span />The timeline</p>
+            <h2 id="story-heading">The story so far.</h2>
+            <p className="story-chapters__summary">Five moments that moved me from first-day questions to building with teams.</p>
+          </div>
           <nav className="story-index" aria-label="Story chapters">
+            <span className="story-index__label">Jump to</span>
             {chapters.map((chapter, index) => (
               <button type="button" key={chapter.id} aria-current={active === chapter.id ? 'step' : undefined}
                 onClick={() => jumpTo(chapter.id)}>
@@ -90,6 +100,7 @@ export default function AboutPage() {
           {chapters.map((chapter, index) => (
             <article className="story-chapter" id={chapter.id} key={chapter.id} tabIndex={-1}
               style={{ '--story-hue': `${(index * 83 + 213) % 360}deg` }}>
+              <span className="story-chapter__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
               <div className="story-chapter__copy">
                 <p className="story-chapter__meta">
                   <span>{chapter.year}</span>
@@ -105,23 +116,29 @@ export default function AboutPage() {
       </section>
 
       <section className="story-present">
-        <div>
+        <div className="story-present__card story-present__card--focus">
           <p className="story-kicker"><span />Present day</p>
           <h2>{about.nowHeading}</h2>
           {about.currentFocus.map((item) => (
             <div className="story-detail" key={item.title}><h3>{item.title}</h3><p>{item.description}</p></div>
           ))}
         </div>
-        <div>
+        <div className="story-present__card">
+          <p className="story-section-label">Foundation</p>
           <h2>{about.educationHeading}</h2>
           {content.experience.education.map((item) => (
             <div className="story-detail" key={item.id}><h3>{item.degree}</h3><p>{item.institution} · {item.dates}</p></div>
           ))}
         </div>
-        <div>
+        <div className="story-present__card">
+          <p className="story-section-label">Proof of work</p>
           <h2>{about.awardsHeading}</h2>
           {content.experience.achievements.map((award) => <p className="story-award" key={award}>{award}</p>)}
         </div>
+      </section>
+      <section className="story-quote" aria-label="Building principle">
+        <span aria-hidden="true">“</span>
+        <p>{about.closingQuote}</p>
       </section>
       <section className="story-personal" aria-labelledby="story-personal-heading">
         <div className="story-personal__copy">
@@ -134,6 +151,7 @@ export default function AboutPage() {
         </ul>
       </section>
       <section className="story-cta">
+        <p className="story-kicker"><span />Keep the conversation going</p>
         <h2>{about.ctaHeading}</h2>
         <Link className="pill-button" to="/contact">{about.ctaLabel} ↗</Link>
       </section>
