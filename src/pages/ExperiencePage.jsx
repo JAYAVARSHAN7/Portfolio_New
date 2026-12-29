@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { content, experienceShowcase as story } from '../data/content.js';
 import { journeyImageSizes } from '../data/journeyImageSizes.js';
@@ -80,11 +80,24 @@ function PhotoStrip({ photos }) {
 
 export default function ExperiencePage() {
   const [selectedSkill, setSelectedSkill] = useState('');
+  const [activeSection, setActiveSection] = useState('xp-work');
   const related = selectedSkill
     ? [...story.work.map((item) => ({ id: item.id, label: `${item.role} · ${item.company}`, skills: item.skills })),
       ...story.leadership.map((item) => ({ id: item.id, label: item.company, skills: item.skills }))]
       .filter((item) => item.skills.includes(selectedSkill))
     : [];
+
+  useEffect(() => {
+    const sections = ['xp-work', 'xp-leadership', 'xp-skills', 'xp-education', 'xp-recognition', 'xp-contact']
+      .map((id) => document.getElementById(id)).filter(Boolean);
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (visible) setActiveSection(visible.target.id);
+    }, { rootMargin: '-18% 0px -68% 0px', threshold: 0 });
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   function showSkill(skill) {
     setSelectedSkill(skill);
@@ -101,6 +114,11 @@ export default function ExperiencePage() {
             <p className="xp-positioning">{story.positioning}</p>
             <p className="xp-hero__intro">{story.intro}</p>
             <p className="xp-status"><span />{story.status}</p>
+            <ul className="xp-proof" aria-label="Recruiter highlights">
+              <li><strong>100+</strong><span>pages supported</span></li>
+              <li><strong>630+</strong><span>templates indexed</span></li>
+              <li><strong>10 ms</strong><span>EMIQ response target</span></li>
+            </ul>
             <div className="xp-actions">
               <Link to="/skills-projects" className="xp-button xp-button--primary">View work ↗</Link>
               <a href={linkedin} target="_blank" rel="noopener noreferrer" className="xp-button">Connect on LinkedIn ↗</a>
@@ -112,7 +130,7 @@ export default function ExperiencePage() {
       <div className="xp-body">
         <nav className="xp-nav" aria-label="Experience sections">
           {[['xp-work', 'Engineering'], ['xp-leadership', 'Leadership'], ['xp-skills', 'Skills'], ['xp-education', 'Education'], ['xp-recognition', 'Recognition'], ['xp-contact', 'Contact']]
-            .map(([id, label]) => <button type="button" key={id} onClick={() => goTo(id)}>{label} ↓</button>)}
+            .map(([id, label]) => <button type="button" key={id} aria-current={activeSection === id ? 'location' : undefined} onClick={() => goTo(id)}>{label} <span aria-hidden="true">↓</span></button>)}
         </nav>
         <section className="xp-metrics" aria-label="Experience highlights">
           {story.metrics.map((metric) => (
@@ -125,9 +143,11 @@ export default function ExperiencePage() {
         <section className="xp-section" id="xp-work" tabIndex={-1}>
           <p className="xp-kicker"><span />01 / Technical work</p>
           <h2>Engineering experience</h2>
+          <p className="xp-section__lede">The work I’ve shipped, the systems I’ve learned from, and the decisions I can explain.</p>
           <ol className="xp-timeline">
-            {story.work.map((item) => (
+            {story.work.map((item, index) => (
               <li key={item.id} id={item.id} tabIndex={-1} className="xp-entry">
+                <span className="xp-entry__index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                 <div className="xp-entry__date"><span />{item.dates}</div>
                 <div className="xp-entry__body">
                   <p className="xp-company">{item.company} · {item.location}</p>
@@ -145,6 +165,7 @@ export default function ExperiencePage() {
         <section className="xp-section" id="xp-leadership" tabIndex={-1}>
           <p className="xp-kicker"><span />02 / Community</p>
           <h2>Leadership &amp; community</h2>
+          <p className="xp-section__lede">The operating layer behind the work: communication, coordination, and making teams easier to work with.</p>
           <div className="xp-leadership-grid">
             {story.leadership.map((item) => (
               <article key={item.id} id={item.id} tabIndex={-1} className="xp-leadership-card">
@@ -164,6 +185,7 @@ export default function ExperiencePage() {
         <section className="xp-section" id="xp-skills" tabIndex={-1}>
           <p className="xp-kicker"><span />03 / Toolkit</p>
           <h2>Skills by practice</h2>
+          <p className="xp-section__lede">A practical toolkit, grouped by the kind of problem I’m trying to solve.</p>
           <div className="xp-skill-grid">
             {story.skillGroups.map((group) => (
               <div key={group.title}><h3>{group.title}</h3>
@@ -182,6 +204,7 @@ export default function ExperiencePage() {
         <section className="xp-section xp-credentials" id="xp-education" tabIndex={-1}>
           <p className="xp-kicker"><span />04 / Education</p>
           <h2>Education</h2>
+          <p className="xp-section__lede">The engineering foundation behind the software, hardware, and data work.</p>
           <div className="xp-education-grid">
             {content.experience.education.map((item) => (
               <article className="xp-education-card" key={item.id}>
@@ -196,6 +219,7 @@ export default function ExperiencePage() {
         <section className="xp-section xp-recognition" id="xp-recognition" tabIndex={-1}>
           <p className="xp-kicker"><span />05 / Recognition</p>
           <h2>Recognition</h2>
+          <p className="xp-section__lede">A few external signals that validate the way I build with teams.</p>
           <ul className="xp-recognition-list">{content.experience.achievements.map((award) => <li key={award}>{award}</li>)}</ul>
           <PhotoStrip photos={content.experience.recognitionPhotos} />
         </section>

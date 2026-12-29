@@ -241,3 +241,116 @@
   #iit-delhi-project-intern .xp-photos { flex-direction: column; }
   .xp-photos figure { width: 100%; }
 }
+
+/* Recruiter-first refinements: proof up front, then evidence in a calm scan path. */
+.xp-hero__inner { min-height: min(76vh, 780px); }
+.xp-hero__copy { max-width: 48rem; }
+.xp-hero h1 { text-wrap: balance; }
+.xp-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.xp-proof li {
+  display: grid;
+  gap: .12rem;
+  min-width: 8.5rem;
+  padding: .75rem .85rem;
+  border: 1px solid var(--inverse-border);
+  border-radius: .75rem;
+  background: color-mix(in srgb, var(--inverse-surface) 78%, transparent);
+}
+.xp-proof strong { color: var(--inverse-text); font-size: 1.15rem; letter-spacing: -.035em; }
+.xp-proof span { color: var(--inverse-muted); font: 500 .68rem/1.3 var(--xp-mono); text-transform: uppercase; }
+.xp-nav {
+  position: sticky;
+  top: var(--nav-height);
+  z-index: 4;
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(14px);
+}
+.xp-nav button { border-color: transparent; }
+.xp-nav button[aria-current="location"] {
+  border-color: color-mix(in srgb, var(--xp-accent) 45%, var(--border));
+  background: var(--xp-accent-soft);
+  color: var(--xp-accent);
+}
+.xp-nav button:focus-visible, .xp-tags button:focus-visible, .xp-related button:focus-visible {
+  outline: 3px solid var(--xp-accent);
+  outline-offset: 3px;
+}
+.xp-metrics { margin-top: 1.5rem; box-shadow: 0 18px 50px color-mix(in srgb, var(--text) 6%, transparent); }
+.xp-section { padding-block: clamp(4rem, 8vw, 8rem); }
+.xp-section__lede {
+  max-width: 46ch;
+  margin: -1rem 0 2.25rem;
+  color: var(--text-muted);
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.6;
+}
+.xp-timeline { margin-top: 0; }
+.xp-entry { padding-top: clamp(2rem, 4vw, 3.5rem); }
+.xp-entry__index {
+  position: absolute;
+  top: clamp(2rem, 4vw, 3.5rem);
+  left: -2.9rem;
+  color: var(--xp-accent);
+  font: 600 .7rem/1 var(--xp-mono);
+}
+.xp-entry__body { max-width: 52rem; }
+.xp-entry h3 { text-wrap: balance; }
+.xp-entry__body > ul { max-width: 64ch; line-height: 1.65; }
+.xp-leadership-card, .xp-education-card {
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--text) 5%, transparent);
+  transition: transform 220ms var(--ease-out), border-color 220ms ease, box-shadow 220ms ease;
+}
+.xp-leadership-card:hover, .xp-education-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 18px 38px color-mix(in srgb, var(--text) 9%, transparent);
+  transform: translateY(-3px);
+}
+.xp-skill-grid > div { padding: 1.25rem; border: 1px solid var(--border); border-radius: .85rem; background: var(--xp-panel); }
+.xp-skill-grid h3 { color: var(--text); }
+.xp-related { box-shadow: 0 12px 30px color-mix(in srgb, var(--text) 6%, transparent); }
+.xp-recognition-list {
+  display: grid;
+  gap: .65rem;
+  max-width: none;
+  padding: 0;
+  list-style: none;
+}
+.xp-recognition-list li {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--xp-accent);
+  border-radius: .65rem;
+  background: var(--xp-panel);
+  color: var(--text);
+}
+.xp-contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 2rem;
+  padding-block: clamp(4rem, 8vw, 8rem);
+}
+.xp-contact .xp-actions { margin-top: 0; justify-content: end; }
+@media (max-width: 800px) {
+  .xp-hero__inner { min-height: auto; }
+  .xp-nav { position: static; margin-inline: 0; padding-inline: 0; }
+  .xp-contact { grid-template-columns: 1fr; align-items: start; }
+  .xp-contact .xp-actions { justify-content: start; }
+}
+@media (max-width: 560px) {
+  .xp-proof li { min-width: calc(50% - .3rem); }
+  .xp-entry__index { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xp-leadership-card, .xp-education-card { transition: none; }
+}
