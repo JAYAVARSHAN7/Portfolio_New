@@ -64,8 +64,7 @@ const projectStories = [
     artifact: {
       type: 'gallery',
       items: [
-        { src: 'brief-webpage-builder.png', alt: 'Brief-to-webpage builder workflow showing source material, composition and page output.' },
-        { src: 'rss-notification-workflow.png', alt: 'Automation workflow connecting a feed, filtering, branching and notifications.' },
+        { src: 'journey/brief-to-webpage-workflow.jpg', alt: 'n8n workflow from a writing brief through layout and brand data, AI page planning, quality checks, human review and final save.' },
       ],
       aspectRatio: '2 / 1',
     },
@@ -114,8 +113,7 @@ const projectStories = [
     artifact: {
       type: 'gallery',
       items: [
-        { src: 'prd-requirements-agent.png', alt: 'AI requirements workflow from meeting evidence through validation and PRD review.' },
-        { src: 'journey/meeting-dashboard-thumbnail.png', alt: 'Meeting transcript and PRD flowing into a live Zoho Analytics dashboard.' },
+        { src: 'journey/requirements-to-dashboard-workflow.jpg', alt: 'n8n workflow from meeting notes through requirement discovery, analyst and client approval, safe query generation and daily dashboard refresh.' },
       ],
       aspectRatio: '16 / 9',
     },

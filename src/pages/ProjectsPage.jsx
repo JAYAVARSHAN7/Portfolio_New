@@ -100,7 +100,7 @@ function ProjectFeature({ project, index }) {
             <h2 id={`project-modal-${project.id}`}>{project.name}</h2>
             <p className="work-feature__summary">{project.problem}</p>
             {project.recognition && <p className="work-feature__recognition">{project.recognition}</p>}
-            {project.slug !== 'flow-ops' && <ProjectArtifact artifact={project.artifact} name={project.name} />}
+            <ProjectArtifact artifact={project.artifact} name={project.name} />
             <div className="project-modal__workflow">
               <h3>Workflow</h3>
               <p>{project.outcome}</p>
@@ -118,9 +118,7 @@ function ProjectFeature({ project, index }) {
             </ul></div>}
             <div className="work-feature__links">
               <ProjectLink href={project.links.repository} label="GitHub" />
-              {project.links.live
-                ? <ProjectLink href={project.links.live} label="Live project" />
-                : <span className="work-feature__not-live">No public demo yet</span>}
+              {project.links.live && <ProjectLink href={project.links.live} label="Live project" />}
             </div>
           </section>
         </div>}
