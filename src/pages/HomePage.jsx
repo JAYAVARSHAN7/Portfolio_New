@@ -11,6 +11,12 @@ export default function HomePage() {
   const featured = projects.items.find(({ id }) => id === home.featuredProjectId);
   const supporting = projects.items.filter(({ id }) => id !== home.featuredProjectId);
   const [width, height] = journeyImageSizes[about.portrait];
+  const projectMedia = (project) => ({
+    nesavu: { src: 'journey/iit-delhi-nesavu-team-wide.webp', alt: 'Nesavu team with medals outside IIT Delhi', width: 1600, height: 900, caption: 'Nesavu team · IIT Delhi', eyebrow: 'Team project · Handloom planning', detail: 'Our team explored seasonal demand and buyer reliability to support production planning.' },
+    emiq: { src: 'journey/emiq-team-photo.png', alt: 'EMIQ team holding the Ecotronics second runner-up award', width: 1350, height: 1800, caption: 'EMIQ team · Ecotronics second runner-up', eyebrow: 'Product project · Environmental data' },
+    opportunityos: { src: 'journey/opportunityos.png', alt: 'OpportunityOS workflow showing profile matching, eligibility and an application tracker', width: 1672, height: 941, caption: 'OpportunityOS · In development', eyebrow: 'Product project · Career tooling' },
+    'meeting-dashboard': { src: 'journey/prd-live-dashboard.png', alt: 'Approved PRD workflow mapping metrics into a customer workspace and live dashboard', width: 1701, height: 888, caption: 'Meeting transcript → live dashboard', eyebrow: 'Product project · Analytics delivery' },
+  })[project.slug] ?? { src: 'journey/emiq-team-photo.png', alt: project.name, width: 1350, height: 1800, caption: project.name, eyebrow: 'Product project' };
   function exploreWork() {
     const target = document.getElementById('work');
     target?.focus({ preventScroll: true });
@@ -60,10 +66,10 @@ export default function HomePage() {
           </div>
           <div className="hp-workflow"><ProjectPreview /><p>A brief → reusable sections → browser validation → review-ready page.</p></div>
         </article>}
-        <div className="hp-project-grid">{supporting.map(project => <article className="hp-project" key={project.id}>
-          {project.slug === 'nesavu' ? <figure><img src={import.meta.env.BASE_URL + 'journey/iit-delhi-nesavu-team-wide.webp'} alt="Nesavu team with medals outside IIT Delhi" width="1600" height="900" loading="lazy" decoding="async" /><figcaption>Nesavu team · IIT Delhi</figcaption></figure> : <figure className="hp-project-photo"><img src={import.meta.env.BASE_URL + 'journey/emiq-team-photo.png'} alt="EMIQ team holding the Ecotronics second runner-up award" width="1350" height="1800" loading="lazy" decoding="async" /><figcaption>EMIQ team · Ecotronics second runner-up</figcaption></figure>}
-          <div className="hp-project-copy"><p className="hp-eyebrow">{project.slug === 'nesavu' ? 'Team project · Handloom planning' : 'Product project · Environmental data'}</p><h3>{project.name}</h3><p>{project.problem}</p><p>{project.slug === 'nesavu' ? 'Our team explored seasonal demand and buyer reliability to support production planning.' : project.role}</p><Link className="hp-link" to={'/skills-projects?focus=' + project.id}>Read the case study ↗</Link></div>
-        </article>)}</div>
+        <div className="hp-project-grid">{supporting.map(project => { const media = projectMedia(project); return <article className="hp-project" key={project.id}>
+          <figure className={project.slug === 'nesavu' ? '' : 'hp-project-photo'}><img src={import.meta.env.BASE_URL + media.src} alt={media.alt} width={media.width} height={media.height} loading="lazy" decoding="async" /><figcaption>{media.caption}</figcaption></figure>
+          <div className="hp-project-copy"><p className="hp-eyebrow">{media.eyebrow}</p><h3>{project.name}</h3><p>{project.problem}</p><p>{media.detail || project.role}</p><Link className="hp-link" to={'/skills-projects?focus=' + project.id}>Read the case study ↗</Link></div>
+        </article>; })}</div>
       </section>
       <HomeHighlights />
     </div>
