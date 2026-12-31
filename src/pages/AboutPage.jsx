@@ -7,12 +7,12 @@ import './AboutPage.css';
 const about = content.about;
 const chapters = about.milestones;
 
-function StoryPhoto({ id, caption, portrait = false }) {
+function StoryPhoto({ id, caption, portrait = false, file }) {
   const [width, height] = journeyImageSizes[id];
   return (
     <figure className={`story-photo${portrait ? ' story-photo--portrait' : ''}`}>
       <div className="story-photo__frame">
-        <img src={`${import.meta.env.BASE_URL}journey/${id}.webp`} alt={caption}
+        <img src={`${import.meta.env.BASE_URL}journey/${file || `${id}.webp`}`} alt={caption}
           width={width} height={height} loading={portrait ? 'eager' : 'lazy'} decoding="async" />
       </div>
       <figcaption>{caption}</figcaption>
@@ -109,7 +109,7 @@ export default function AboutPage() {
                 <h3>{chapter.title}</h3>
                 {chapter.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               </div>
-              <StoryPhoto id={chapter.photo} caption={chapter.caption} />
+              <StoryPhoto id={chapter.photo} file={chapter.file} caption={chapter.caption} />
             </article>
           ))}
         </div>
