@@ -123,7 +123,9 @@
   font-size: clamp(1rem, 1.3vw, 1.13rem);
   line-height: 1.7;
 }
-.story-case-study-link { display: inline-flex; align-items: center; gap: .35rem; margin-top: .9rem; color: var(--blue-ink); font-size: var(--text-sm); font-weight: 700; text-underline-offset: .2em; }
+.story-case-study-links { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .9rem; }
+.story-case-study-link { display: inline-flex; align-items: center; gap: .35rem; min-height: 42px; padding: .45rem .7rem; border: 1px solid var(--border-strong); border-radius: .55rem; color: var(--blue-ink); font-size: var(--text-sm); font-weight: 700; text-decoration: none; }
+.story-case-study-link:hover { border-color: var(--blue); background: var(--bg-surface); }
 .story-case-study-link:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
 .story-present { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; padding: clamp(3rem, 6vw, 6rem) 0; border-top: 1px solid var(--border); }
 .story-present--education-only { display: block; padding: clamp(2.5rem, 5vw, 4rem) 0; background: transparent; }

@@ -20,6 +20,18 @@ function StoryPhoto({ id, caption, portrait = false }) {
   );
 }
 
+function StoryCaseStudyLinks({ chapter }) {
+  const links = chapter.projectLinks || (chapter.projectId
+    ? [{ id: chapter.projectId, label: 'View the Nesavu case study' }]
+    : []);
+  if (!links.length) return null;
+  return <div className="story-case-study-links">
+    {links.map((item) => <Link className="story-case-study-link" key={item.id} to={`/skills-projects?focus=${item.id}`}>
+      {item.label} <span aria-hidden="true">↗</span>
+    </Link>)}
+  </div>;
+}
+
 function jumpTo(id) {
   const target = document.getElementById(id);
   if (!target) return;
@@ -108,7 +120,7 @@ export default function AboutPage() {
                 </p>
                 <h3>{chapter.title}</h3>
                 {chapter.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                {chapter.projectId && <Link className="story-case-study-link" to={`/skills-projects?focus=${chapter.projectId}`}>View the Nesavu case study <span aria-hidden="true">↗</span></Link>}
+                <StoryCaseStudyLinks chapter={chapter} />
               </div>
               <StoryPhoto id={chapter.photo} caption={chapter.caption} />
             </article>

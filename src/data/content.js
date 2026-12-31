@@ -294,6 +294,10 @@ export const content = {
           'At Zoho, we built an AI-based automation system that helps teams within Zoho Analytics reduce repetitive work.',
         ],
         photo: 'zoho-final-day', caption: 'My final day at Zoho',
+        projectLinks: [
+          { id: 'flow-ops-website-automation', label: 'Website automation case study' },
+          { id: 'meeting-transcript-live-dashboard', label: 'Zoho Analytics case study' },
+        ],
       },
       {
         id: 'product-path', year: 'NOW', nav: 'Product build', badge: 'Product in development',
