@@ -36,10 +36,18 @@ export default function HomePage() {
           </div>
           <Link className="hp-link" to="/overview">Recruiter overview <span aria-hidden="true">↗</span></Link>
           <nav className="hp-hero-socials" aria-label="Find me online">
-            {content.socials.profiles.filter(profile => profile.href && !profile.href.startsWith('[')).map(profile => (
-              <a key={profile.platform} href={profile.href} target="_blank" rel="noopener noreferrer">{profile.platform}<span aria-hidden="true">↗</span></a>
-            ))}
-            <a href={`mailto:${content.socials.emailRow.handle}`}>Email<span aria-hidden="true">↗</span></a>
+            <a href="https://www.linkedin.com/in/jayavarshan-rd/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 8.8H2.1V22h3.1V8.8ZM3.65 2A1.8 1.8 0 1 0 3.7 5.6a1.8 1.8 0 0 0-.05-3.6ZM22 14.4c0-4-2.1-5.9-4.9-5.9a4.2 4.2 0 0 0-3.8 2.1V8.8h-3V22h3.1v-6.5c0-1.7.3-3.4 2.5-3.4s2.2 2 2.2 3.5V22H22v-7.6Z" /></svg>
+              LinkedIn <span aria-hidden="true">↗</span>
+            </a>
+            <a href="https://github.com/JAYAVARSHAN7" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.3.8-.6v-2.1c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.3-5.1-5.5 0-1.2.4-2.1 1.2-2.9-.1-.3-.5-1.4.1-2.9 0 0 1-.3 3.1 1.1a10.8 10.8 0 0 1 5.6 0C17 5.2 18 5.5 18 5.5c.6 1.5.2 2.6.1 2.9.8.8 1.2 1.7 1.2 2.9 0 4.2-2.6 5.2-5.1 5.5.4.3.8 1 .8 2v3.1c0 .3.2.7.8.6A11.1 11.1 0 0 0 12 .9Z" /></svg>
+              GitHub <span aria-hidden="true">↗</span>
+            </a>
+            <a href={`mailto:${content.socials.emailRow.handle}`}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" /><path d="m3.5 6 8.5 7 8.5-7" /></svg>
+              Email <span aria-hidden="true">↗</span>
+            </a>
           </nav>
         </div>
         <figure className="hp-portrait">

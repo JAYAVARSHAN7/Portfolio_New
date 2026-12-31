@@ -17,8 +17,11 @@
 .hp .hp-button:hover { border-color: var(--accent); }
 .hp .hp-link { color: var(--accent); min-height: 44px; display: inline-flex; gap: 8px; align-items: center; font-size: 14px; line-height: 1.5; font-weight: 650; text-underline-offset: 5px; }
 .hp-hero .hp-link { margin-top: 8px; }
-.hp-hero-socials { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; max-width: 620px; }
-.hp-hero-socials a { display: inline-flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 42px; padding: 9px 13px; border: 1px solid var(--border-strong); border-radius: 9px; background: var(--bg-surface); color: var(--text); font-size: 12px; font-weight: 700; text-decoration: none; }
+.hp-hero-socials { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px; max-width: 620px; }
+.hp-hero-socials a { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 9px 13px; border: 1px solid var(--accent); border-radius: 9px; background: var(--bg-surface); color: var(--accent); font-size: 12px; font-weight: 750; text-decoration: none; box-shadow: 4px 5px 0 color-mix(in srgb, var(--accent) 14%, transparent); }
+.hp-hero-socials svg { flex: 0 0 18px; width: 18px; height: 18px; fill: currentColor; }
+.hp-hero-socials a:last-child svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hp-hero-socials a span { margin-left: auto; }
 .hp-hero-socials a:hover { border-color: var(--accent); color: var(--accent); }
 .hp img { display: block; width: 100%; max-width: 100%; }
 .hp-portrait { min-width: 0; }
