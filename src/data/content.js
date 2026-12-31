@@ -433,9 +433,6 @@ export const content = {
       'Top 10 — Technova, Techniche, IIT Guwahati.',
     ],
     recognitionPhotos: [
-      { id: 'iit-delhi-nesavu-portrait', caption: 'Nesavu at IIT Delhi' },
-      { id: 'iit-delhi-nesavu-selfie', caption: 'Nesavu team at IIT Delhi' },
-      { id: 'iit-delhi-nesavu-team', caption: 'The Nesavu team' },
       { id: 'iit-delhi-nesavu-team-wide', caption: 'Nesavu team outside IIT Delhi' },
       { id: 'srm-hackathon-runner-up', caption: 'Second runner-up at the SRM Ramapuram hackathon' },
     ],

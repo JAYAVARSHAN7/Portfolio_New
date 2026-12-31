@@ -23,7 +23,7 @@ const projectStories = [
       live: '[ADD: Nesavu live demo URL, if available]',
       repository: '[ADD: Nesavu GitHub repository URL]',
     },
-    recognition: 'Recognized by the Ministry of Textiles, Government of India; Silver Medalist, Handloom Hackathon at IIT Delhi.',
+    recognition: 'Recognized by the Ministry of Textiles, Government of India · Silver Medalist, Handloom Hackathon at IIT Delhi.',
   },
   {
     id: 'emiq-emission-monitoring',
@@ -47,7 +47,7 @@ const projectStories = [
       live: '',
       repository: '[ADD: EMIQ GitHub repository URL]',
     },
-    recognition: 'Winner, FOSSE Open Hardware Hackathon at IIT Bombay.',
+    recognition: '2nd Runner Up · Ecotronics, SRM Ramapuram.',
   },
   {
     id: 'flow-ops-website-automation',
@@ -97,11 +97,11 @@ const projectStories = [
       live: '',
       repository: 'https://github.com/JAYAVARSHAN7',
     },
-    recognition: 'Portfolio project · In development',
+    recognition: 'Product in Making · In development',
   },
   {
     id: 'meeting-transcript-live-dashboard',
-    name: 'Meeting Transcript → Live Dashboard', slug: 'meeting-dashboard',
+    name: 'Meeting Transcript → Live Dashboard for Zoho Analytics', slug: 'meeting-dashboard',
     shareImage: 'journey/prd-live-dashboard.png',
     year: 'In development',
     problem: 'Approved requirements and meeting transcripts can leave metric definitions scattered across notes and documents.',

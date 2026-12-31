@@ -218,7 +218,7 @@ export default function ExperiencePage() {
         </section>
         <section className="xp-section xp-recognition" id="xp-recognition" tabIndex={-1}>
           <p className="xp-kicker"><span />05 / Recognition</p>
-          <h2>Recognition</h2>
+          <h2>Awards and Recognitions</h2>
           <p className="xp-section__lede">A few external signals that validate the way I build with teams.</p>
           <ul className="xp-recognition-list">{content.experience.achievements.map((award) => <li key={award}>{award}</li>)}</ul>
           <PhotoStrip photos={content.experience.recognitionPhotos} />

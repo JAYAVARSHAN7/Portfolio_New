@@ -59,6 +59,11 @@
   border-radius: clamp(1rem, 2.3vw, 2rem);
 }
 .work-art figcaption { display: none; }
+.work-art--project-image { background: var(--bg-surface); }
+.work-art--project-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.work-art--emiq-award .work-art__caption { padding: .6rem .8rem; border-radius: .5rem; background: #0b1915df; color: #fff; }
+.work-art--emiq-award .work-art__caption strong { font: 800 clamp(1.2rem, 5cqw, 2.2rem)/1.05 Inter, sans-serif; }
+.work-art--emiq-award .work-art__caption small { display: block; font-size: .78rem; }
 .work-art--loom { background: #e6a345; color: #1e211f; }
 .loom-weave {
   position: absolute;

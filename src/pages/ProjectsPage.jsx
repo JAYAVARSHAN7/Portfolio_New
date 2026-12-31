@@ -154,20 +154,34 @@ function ProjectArtwork({ project }) {
   }
 
   if (project.id === 'nesavu-loom-os') {
-    return <figure className="work-art work-art--loom" aria-label="Abstract loom inspired visual for the handloom demand intelligence project">
+    return <figure className="work-art work-art--loom" aria-label="Nesavu handloom project, recognized by the Ministry of Textiles">
       <div className="loom-weave" aria-hidden="true"><span /><span /><span /><span /><span /><span /><span /><span /><span /></div>
-      <div className="work-art__caption"><span>NESAVU / LOOM OS</span><strong>Tradition meets<br />new signals.</strong><small>Demand · buyers · handloom</small></div>
-      <figcaption>Handloom demand intelligence</figcaption>
+      <div className="work-art__caption"><span>NESAVU / LOOM OS</span><strong>Recognized by the<br />Ministry of Textiles</strong><small>Silver Medal · IIT Delhi Handloom Hackathon</small></div>
+      <figcaption>Recognized by the Ministry of Textiles</figcaption>
     </figure>;
   }
 
-  return <figure className="work-art work-art--emiq" aria-label="Illustrated air quality monitoring concept for EMIQ">
+  if (project.id === 'opportunityos') {
+    return <figure className="work-art work-art--project-image">
+      <img src={`${import.meta.env.BASE_URL}journey/opportunityos.png`} alt={project.artifact.alt} loading="lazy" />
+      <figcaption>Product in Making · In development</figcaption>
+    </figure>;
+  }
+
+  if (project.id === 'meeting-transcript-live-dashboard') {
+    return <figure className="work-art work-art--project-image">
+      <img src={`${import.meta.env.BASE_URL}journey/prd-live-dashboard.png`} alt={project.artifact.items[1].alt} loading="lazy" />
+      <figcaption>Zoho Analytics · Meeting transcript to live dashboard</figcaption>
+    </figure>;
+  }
+
+  return <figure className="work-art work-art--emiq work-art--emiq-award" aria-label="EMIQ team, second runner-up at Ecotronics">
     <div className="emiq-grid" aria-hidden="true"><span /><span /><span /><span /><span /><span /><span /><span /><span /></div>
     <svg className="emiq-wave" viewBox="0 0 600 240" role="img" aria-label="Decorative waveform representing environmental sensing">
       <path d="M0 130h64l20-20 20 54 34-111 27 134 30-87 27 46 25-19 28 8 27-53 22 45 29-24 24 9h44l22-30 27 45 28-16h52" />
     </svg>
-    <div className="work-art__caption"><span>EMIQ / ENVIRONMENTAL MONITORING</span><strong>Read the air.<br />Understand the source.</strong><small>Environmental data · monitoring · product thinking</small></div>
-    <figcaption>Environmental monitoring product</figcaption>
+    <div className="work-art__caption"><span>EMIQ / ENVIRONMENTAL MONITORING</span><strong>2nd Runner Up</strong><small>Ecotronics · SRM Ramapuram</small></div>
+    <figcaption>2nd Runner Up · Ecotronics, SRM Ramapuram</figcaption>
   </figure>;
 }
 
