@@ -124,4 +124,8 @@ export const journeyImageSizes = {
   ,"zoho-final-day-wide": [1350, 1800]
   ,"zoho-final-day-id": [1350, 1800]
   ,"hapag-lloyd-community": [1350, 1800]
+  ,"zoho-desk-work": [960, 1280]
+  ,"emiq-team-photo": [1350, 1800]
+  ,"tedx-community-stage": [800, 533]
+  ,"tedx-speaker-relations-certificate": [800, 565]
 };

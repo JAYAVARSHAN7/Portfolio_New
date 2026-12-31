@@ -58,14 +58,18 @@ export const experienceShowcase = {
       summary: 'Applied design thinking to environmental sustainability challenges.',
       highlights: [
         'Used empathy, ideation, prototyping and iterative testing to develop a response to a sustainability problem.',
-        'Designed and prototyped a smart exhaust emission monitoring system using IoT sensors and embedded systems for real-time tracking.',
+        'Designed and prototyped an environmental data product for real-time emissions tracking, turning field readings into a clearer workflow for teams.',
       ],
-      skills: ['IoT Sensors', 'Embedded Systems', 'Prototyping', 'Design Thinking'],
+      skills: ['Data Workflows', 'Prototyping', 'Product Thinking', 'Design Thinking'],
     },
   ],
   leadership: [
     {
       id: 'tedx-community', company: 'TEDxChennai Institute of Technology',
+      photos: [
+        { id: 'tedx-community-stage', file: 'tedx-community-stage.png', caption: 'TEDx Chennai Institute of Technology team after the event' },
+        { id: 'tedx-speaker-relations-certificate', file: 'tedx-speaker-relations-certificate.png', caption: 'Certificate of appreciation for Speaker Relations Manager' },
+      ],
       roles: [
         { role: 'Director of Speaker Relations', dates: 'Oct 2026 – Present' },
         { role: 'Speaker Relations Manager', dates: 'Dec 2025 – Oct 2026' },
@@ -86,11 +90,10 @@ export const experienceShowcase = {
       skills: ['Professional Networking', 'Podcasting', 'Team Management', 'Leadership'],
     },
   ],
-  skillGroups: [
+    skillGroups: [
     { title: 'Languages & core', skills: ['Python', 'SQL', 'JavaScript', 'HTML5', 'CSS3'] },
     { title: 'AI, data & APIs', skills: ['Machine Learning', 'AI Agents', 'REST APIs', 'OAuth 2.0', 'MCP Browser Automation', 'Dashboards'] },
-    { title: 'Hardware & systems', skills: ['IoT Sensors', 'Embedded Systems', 'Prototyping'] },
-    { title: 'Architecture & UI', skills: ['BEM Methodology', 'Responsive Design', 'Design Thinking'] },
+    { title: 'Product engineering', skills: ['BEM Methodology', 'Responsive Design', 'Design Thinking'] },
     { title: 'Leadership & community', skills: ['Leadership', 'Event Management', 'Team Management', 'Speaker Relations', 'Logistics Management', 'Professional Networking', 'Podcasting'] },
   ],
 };
@@ -99,17 +102,17 @@ export const content = {
   site: {
     name: 'Jayavarshan R D',
     wordmark: 'Jayavarshan R D',
-    role: 'Electronics & Communication Engineering Student · Software & Embedded Systems',
-    tagline: 'Software, AI-assisted automation, and embedded-systems projects at Chennai Institute of Technology.',
+    role: 'Aspiring AI Product Engineer · Software & AI Automation',
+    tagline: 'Software products, AI-assisted automation and data workflows at Chennai Institute of Technology.',
     pageTitleSuffix: 'Jayavarshan R D',
-    metaDescription: 'Jayavarshan R D, ECE student at Chennai Institute of Technology and data science intern at Zoho. Explore website automation, embedded systems and leadership.',
+    metaDescription: 'Jayavarshan R D, aspiring AI product engineer and data science intern at Zoho. Explore software automation, product engineering and leadership.',
     ogImage: asset('og-image.svg'),
     email: 'jayavarshand@gmail.com',
     phone: '+91 8248711015',
     resumeUrl: asset('resume.pdf'),
     resumeFilename: 'CIT_JAYAVARSHAN_RD_ECE.pdf',
     copyrightYear: '2026',
-    footerNote: 'Electronics & Communication Engineering · Chennai Institute of Technology',
+    footerNote: 'AI product engineering · Chennai Institute of Technology',
   },
 
   nav: {
@@ -136,7 +139,7 @@ export const content = {
     availability: 'Open to internships & full-time roles',
     availabilityDate: '[EDIT: e.g. Available from January 2027]',
     building: 'AI for Professional Services in Zoho',
-    heroCopy: 'At Zoho, I helped build an AI-driven workflow that turns business briefs into review-ready web pages. I’m studying electronics and communication engineering and developing the software skills to build reliable products.',
+    heroCopy: 'At Zoho, I helped build an AI-driven workflow that turns business briefs into review-ready web pages. I’m building toward AI product engineering through reliable software and automation.',
     internship: 'Available for internships from March 2027',
     sample: {
       brief: 'Build a landing page for a Saturday pottery class with a booking button.',
@@ -149,7 +152,7 @@ export const content = {
     },
     summaries: {
       nesavu: 'Our team used seasonal demand to help handloom weavers plan production before festival orders arrive.',
-      emiq: 'Our prototype combines air quality readings to spot unusual emissions. I built the STM32 sensor acquisition pipeline.',
+      emiq: 'Our prototype turns air-quality readings into an environmental monitoring product. I worked on the data flow and product workflow.',
     },
     mission: 'I build AI-powered tools that make work simpler.',
     highlights: ['Projects', 'Skills', 'Journey'],
@@ -182,7 +185,7 @@ export const content = {
     capabilities: [
       { title: 'AI workflows & automation', tools: 'Python, TensorFlow, MCP' },
       { title: 'Product engineering', tools: 'JavaScript, Node.js, HTML, CSS, Git' },
-      { title: 'Embedded & data systems', tools: 'STM32, ESP32, ADC, I2C, SPI, UART' },
+      { title: 'Data & backend systems', tools: 'SQL, REST APIs, dashboards, validation' },
     ],
     learning: 'Java, DSA, SQL and backend fundamentals',
     nowHeading: 'Now',
@@ -192,7 +195,7 @@ export const content = {
       { label: 'Planning', text: 'OpportunityOS is in the planning stage.' },
     ],
     headline: ['Curious by nature.', 'Driven to build.'],
-    introduction: 'I’m an electronics and communication engineering student who loves building products that make a difference. At Zoho, I’ve worked with multiple teams to automate repetitive tasks and give people more time for meaningful work.',
+    introduction: 'I’m building toward AI product engineering and love turning messy workflows into useful software. At Zoho, I’ve worked with multiple teams to automate repetitive tasks and give people more time for meaningful work.',
     edition: 'Personal portfolio',
     posterLabel: 'Jayavarshan R D / Portfolio',
     credibilityHeading: 'A glimpse into my world',
@@ -205,7 +208,7 @@ export const content = {
     workHeading: 'Selected work',
     workLink: 'See all projects',
     aboutHeading: 'The person behind the work',
-    eyebrow: 'Jayavarshan R D · ECE ’28',
+    eyebrow: 'Jayavarshan R D · AI Product Engineering',
     heroLines: ['SOFTWARE', 'AI &', 'SYSTEMS'],
     portrait: {
       src: asset('portrait.png'),
@@ -219,8 +222,8 @@ export const content = {
         text: 'Built AI-assisted workflows for website template creation and reusable frontend components at Zoho.',
       },
       {
-        label: '02 / Embedded systems',
-        text: 'Built an STM32 multi-sensor air-quality monitoring system with response latency under 10 ms.',
+        label: '02 / Environmental data',
+        text: 'Built an environmental monitoring product that turns live readings into useful signals for decision-making.',
       },
     ],
     primaryCta: { label: 'Explore my work' },
@@ -237,7 +240,7 @@ export const content = {
 
   about: {
     displayTitle: 'Curiosity, in and out of the lab.',
-    displaySubtitle: 'I’m Jayavarshan R D. I study electronics and communication, build with software and hardware, and find as much inspiration in conversations as I do in prototypes.',
+    displaySubtitle: 'I’m Jayavarshan R D. I study electronics and communication engineering and build software products, AI-assisted workflows and useful interfaces.',
     portrait: 'zoho-portrait',
     portraitCaption: 'Jayavarshan R D · Zoho campus',
     milestones: [
@@ -283,10 +286,9 @@ export const content = {
         photo: 'zoho-campus-wide', caption: 'Outside the tower at Zoho',
       },
     ],
-    closingQuote: 'From electronics to software and AI-assisted workflows, I’m still learning how to build things that matter.',
+    closingQuote: 'From software foundations to AI-assisted workflows, I’m learning how to build products that matter.',
     currentFocus: [
-      { title: 'Aspiring Software Development Engineer', description: 'Focused on data structures, algorithms and reliable full-stack systems.' },
-      { title: 'IoT & AI builder', description: 'Exploring how ESP32 hardware, FastAPI backends and React interfaces work together.' },
+      { title: 'Aspiring AI Product Engineer', description: 'Focused on data structures, algorithms, reliable full-stack systems and useful product experiences.' },
     ],
     ctaHeading: 'You know my story. Now tell me yours.',
     ctaLabel: 'Send me a message',
@@ -296,9 +298,9 @@ export const content = {
     yearLabel: 'Jump to a year',
     nowHeading: 'What I do now',
     awardsHeading: 'Awards & recognition',
-    nowDescription: 'I’m studying Electronics & Communication Engineering while exploring AI-assisted automation, embedded systems and software. My internship at Zoho has given me experience with website automation and reusable frontend workflows.',
+    nowDescription: 'I’m studying Electronics & Communication Engineering while building toward AI product engineering. My internship at Zoho has given me experience with website automation and reusable frontend workflows.',
     communityNote: 'Through IMPACT, I’ve also represented my college at the Hapag-Lloyd Student Connect programme, where I learned about shipping and logistics technology.',
-    perspective: 'My work spans software, AI-assisted automation, and embedded systems. I’ve also worked on environmental monitoring and helped organize student and community events.',
+    perspective: 'My work focuses on software, AI-assisted automation and product thinking. I’ve also worked on environmental data projects and helped organize student and community events.',
     educationHeading: 'Education',
     buildingPrinciple: 'Start with the user problem.',
     buildingPrincipleDetail: 'Before choosing a tool or a solution, get clear on what someone is trying to do and where they need help.',
@@ -307,8 +309,8 @@ export const content = {
     beyondInterests: ['Reading', 'Podcasts', 'Travel', 'Photography', 'Films'],
     humanLayer: [
       {
-        id: 'why-ece', label: 'Why ECE',
-        body: 'At orientation, I said I wanted to become an analog engineer at Texas Instruments. [EDIT: add what drew you to ECE and how hardware, IoT, and software came together for you.]',
+        id: 'why-software', label: 'Why software',
+        body: 'I’m drawn to software because it lets me turn messy workflows into useful products that can reach people quickly. My degree gives me a systems foundation; my direction is AI product engineering.',
       },
       {
         id: 'how-i-build', label: 'How I build',
@@ -383,16 +385,16 @@ export const content = {
   skillsProjects: {
     kicker: 'Practice & portfolio',
     title: 'Skills and Projects',
-    introduction: 'Website automation, emissions monitoring and handloom production planning.',
+    introduction: 'AI product engineering, website automation, environmental data and handloom production planning.',
   },
 
   projects: {
     kicker: 'Selected Work',
     title: 'Projects',
-    subtitle: 'AI-assisted demand intelligence, embedded emissions monitoring, and website automation.',
+    subtitle: 'AI-assisted demand intelligence, environmental data products, and website automation.',
     allFilterLabel: 'All',
     liveLabel: 'Project',
-    repoLabel: 'GitHub',
+    repoLabel: 'GitHub profile',
     problemLabel: 'Problem',
     outcomeLabel: 'Outcome',
     roleLabel: 'Role',
@@ -453,7 +455,7 @@ export const content = {
   roles: {
     kicker: 'Technical Profile',
     title: 'Skills & Experience Areas',
-    subtitle: 'Website automation, embedded systems and environmental data.',
+    subtitle: 'AI product engineering, website automation and environmental data.',
     labels: {
       owns: 'Work context',
       responsibilities: 'Work described',
@@ -476,25 +478,25 @@ export const content = {
       },
       {
         id: 'embedded-monitoring',
-        role: 'Embedded Systems & Monitoring',
-        summary: 'Multi-sensor air-quality monitoring and data acquisition for EMIQ.',
-        owns: 'STM32-based sensor acquisition using ADC, I2C, SPI, and UART.',
+        role: 'Environmental Data Product',
+        summary: 'An environmental monitoring project that connected data collection with a usable product direction.',
+        owns: 'Product thinking, data workflows and clear monitoring outputs for EMIQ.',
         responsibilities: [
-          'Implemented a high-speed, interrupt-driven, multi-sensor data acquisition pipeline.',
-          'Supported early emission detection and root-cause identification for monitoring in and around Delhi NCR.',
-          'Worked on sustained, low-latency monitoring operation.',
+          'Worked with the team to turn an environmental monitoring problem into a product prototype.',
+          'Connected the project narrative, data needs and monitoring workflow for a competition presentation.',
+          'Communicated the product direction and its potential impact clearly.',
         ],
-        tools: ['STM32', 'ADC', 'I2C', 'SPI', 'UART'],
-        impact: 'Reported response time was under 10 ms.',
+        tools: ['Python', 'Data workflows', 'Product thinking', 'Visualization'],
+        impact: 'The team won the FOSSE Open Hardware Hackathon at IIT Bombay.',
       },
       {
         id: 'sustainability-data',
-        role: 'Sustainability & Data Workflows',
+        role: 'Sustainability Data Workflows',
         summary: 'Pollution-data interpretation and sustainable monitoring workflows during a project internship at IIT Delhi.',
         owns: 'Environmental assessment support using pollution datasets.',
         responsibilities: [
           'Processed and interpreted pollution datasets.',
-          'Worked on engineering solutions at the intersection of embedded systems and sustainability.',
+          'Worked on software and data workflows at the intersection of sustainability and product development.',
         ],
         tools: ['Python', 'Pandas', 'NumPy', 'Plotly'],
         impact: 'I used pollution data to support environmental assessment.',
@@ -502,11 +504,8 @@ export const content = {
     ],
     skillsHeading: 'Technical Skills',
     skillGroups: [
-      { area: 'Programming', items: ['Python', 'C/C++', 'Java', 'TypeScript', 'Embedded C', 'JavaScript'] },
-      { area: 'Microcontrollers & Boards', items: ['ARM Cortex M4', 'ESP32', 'Raspberry Pi', 'ESP32-S3', 'STM32-B'] },
+      { area: 'Programming', items: ['Python', 'C/C++', 'Java', 'TypeScript', 'JavaScript'] },
       { area: 'AI, ML & Data', items: ['Scikit-learn', 'TensorFlow', 'OpenCV', 'Pandas', 'NumPy', 'Plotly'] },
-      { area: 'Embedded Tools', items: ['STM32CubeIDE', 'Keil µVision5', 'LTSpice'] },
-      { area: 'Interfaces & Signal Processing', items: ['I2C', 'SPI', 'UART', 'GPIO', 'USB', 'ADC', 'PWM', 'GCC-PHAT', 'SRP-PHAT'] },
       { area: 'Backend & Data', items: ['MySQL', 'MongoDB', 'SQLite', 'Firebase', 'Node.js', 'Express.js', 'Flask', 'PyQt5', 'Postman API'] },
       { area: 'Cloud & DevOps', items: ['Git', 'GitHub', 'Docker', 'AWS', 'GitLab'] },
     ],

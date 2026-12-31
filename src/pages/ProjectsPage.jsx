@@ -166,8 +166,8 @@ function ProjectArtwork({ project }) {
     <svg className="emiq-wave" viewBox="0 0 600 240" role="img" aria-label="Decorative waveform representing environmental sensing">
       <path d="M0 130h64l20-20 20 54 34-111 27 134 30-87 27 46 25-19 28 8 27-53 22 45 29-24 24 9h44l22-30 27 45 28-16h52" />
     </svg>
-    <div className="work-art__caption"><span>EMIQ / ENVIRONMENTAL MONITORING</span><strong>Read the air.<br />Understand the source.</strong><small>STM32 · sensors · air quality</small></div>
-    <figcaption>Embedded air quality monitoring</figcaption>
+    <div className="work-art__caption"><span>EMIQ / ENVIRONMENTAL MONITORING</span><strong>Read the air.<br />Understand the source.</strong><small>Environmental data · monitoring · product thinking</small></div>
+    <figcaption>Environmental monitoring product</figcaption>
   </figure>;
 }
 

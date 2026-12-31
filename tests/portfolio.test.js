@@ -30,8 +30,8 @@ test('project identifiers are unique and social preview assets exist', () => {
 });
 
 test('gallery assets, dimensions and résumé are available', () => {
-  for (const { id } of galleryItems.filter(item => item.id)) {
-    assert.ok(existsSync('public/journey/' + id + '.webp'), id);
+  for (const { id, asset } of galleryItems.filter(item => item.id)) {
+    assert.ok(existsSync('public/journey/' + (asset || `${id}.webp`)), id);
     assert.ok(journeyImageSizes[id]?.every(n => n > 0), id);
   }
   assert.ok(existsSync('public' + content.site.resumeUrl));

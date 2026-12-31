@@ -1,13 +1,13 @@
 :root {
   color-scheme: light;
-  --bg: #f8f7f3;
-  --bg-elevated: #ffffff;
-  --bg-surface: #eaeae6;
+  --bg: #eef2f6;
+  --bg-elevated: #f8fafc;
+  --bg-surface: #e2e8f0;
   --text: #111111;
-  --text-muted: #505050;
-  --text-subtle: #626262;
-  --border: #d8d8d3;
-  --border-strong: #b9b9b4;
+  --text-muted: #455267;
+  --text-subtle: #5d6b80;
+  --border: #cfd8e5;
+  --border-strong: #91a0b5;
   --blue: #5266ff;
   --blue-ink: #3548d4;
   --accent: var(--blue-ink);

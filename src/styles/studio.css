@@ -1,12 +1,12 @@
 :root {
-  --bg: #f7f8fa;
-  --bg-elevated: #ffffff;
-  --bg-surface: #eef1f5;
+  --bg: #eef2f6;
+  --bg-elevated: #f8fafc;
+  --bg-surface: #e2e8f0;
   --text: #141923;
-  --text-muted: #454f60;
-  --text-subtle: #546174;
-  --border: #d7dee8;
-  --border-strong: #8290a4;
+  --text-muted: #455267;
+  --text-subtle: #5d6b80;
+  --border: #cfd8e5;
+  --border-strong: #91a0b5;
   --blue: #315bd4;
   --blue-ink: #2447b4;
   --accent: var(--blue-ink);

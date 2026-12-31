@@ -67,9 +67,9 @@ export default function AboutPage() {
           <h1>{about.displayTitle}</h1>
           <p className="jay-story__lead">{about.displaySubtitle}</p>
           <div className="story-hero__signals" aria-label="Current profile">
-            <span><strong>ECE</strong> student</span>
+            <span><strong>AI product</strong> builder</span>
             <span><strong>Zoho</strong> builder</span>
-            <span><strong>AI + hardware</strong></span>
+            <span><strong>Software + data</strong></span>
           </div>
           <button type="button" className="story-start" onClick={() => jumpTo(chapters[0].id)}>
             Follow my story <span aria-hidden="true">↓</span>

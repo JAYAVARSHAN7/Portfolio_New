@@ -40,6 +40,7 @@ export const galleryItems = [
   { id: 'hapag-lloyd-community', title: 'Hapag-Lloyd community interaction', category: 'Conversations' },
   { id: 'engineering-lab', title: 'At the lab bench', category: 'Everyday' },
   { id: 'working', title: 'At my laptop', category: 'Everyday' },
+  { id: 'zoho-desk-work', title: 'Working at my Zoho desk', category: 'Everyday', asset: 'zoho-desk-work.png' },
   { id: null },
   { id: null },
   { id: null },

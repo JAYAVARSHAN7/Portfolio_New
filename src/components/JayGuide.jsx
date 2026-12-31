@@ -44,7 +44,7 @@ function answerFor(question) {
     label: 'Open Nesavu project', to: '/skills-projects?focus=nesavu-loom-os',
   };
   if (/emiq|climate|air quality|environment/.test(q)) return {
-    text: 'EMIQ is Jay’s embedded air-quality monitoring project, combining sensing and software.',
+    text: 'EMIQ is Jay’s environmental data product project, turning air-quality readings into useful software workflows.',
     label: 'Open EMIQ project', to: '/skills-projects?focus=emiq-emission-monitoring',
   };
   if (/project|build|work|portfolio|code|github/.test(q)) return {
@@ -52,11 +52,11 @@ function answerFor(question) {
     label: 'Explore selected work', to: '/skills-projects',
   };
   if (/skill|technology|tech stack|tool/.test(q)) return {
-    text: 'Jay’s skills span software, AI and data, hardware and embedded systems, plus team and community work.',
+    text: 'Jay’s skills span software, AI, data and product engineering, plus team and community work.',
     label: 'Explore technical skills', to: '/skills-projects?focus=skills-heading',
   };
   if (/about|journey|story|education|college|study/.test(q)) return {
-    text: 'Follow Jay’s story from starting ECE at Chennai Institute of Technology to projects, community work and industry experience.',
+    text: 'Follow Jay’s story from starting college at Chennai Institute of Technology to projects, community work and industry experience.',
     label: 'Read Jay’s story', to: '/about',
   };
   if (/beyond|hobby|interest|book|read|travel|photo|film|movie|fun/.test(q)) return {

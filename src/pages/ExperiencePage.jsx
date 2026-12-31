@@ -67,10 +67,10 @@ function SkillTags({ skills, selected, onSelect }) {
 function PhotoStrip({ photos }) {
   if (!photos?.length) return null;
   return <div className="xp-photos">
-    {photos.map(({ id, caption }) => {
+    {photos.map(({ id, file, caption }) => {
       const [width, height] = journeyImageSizes[id];
       return <figure key={id} style={{ flexGrow: width / height }}>
-        <img src={import.meta.env.BASE_URL + 'journey/' + id + '.webp'}
+        <img src={import.meta.env.BASE_URL + 'journey/' + (file || `${id}.webp`)}
           width={width} height={height} alt={caption} loading="lazy" decoding="async" />
         <figcaption>{caption}</figcaption>
       </figure>;
@@ -204,7 +204,7 @@ export default function ExperiencePage() {
         <section className="xp-section xp-credentials" id="xp-education" tabIndex={-1}>
           <p className="xp-kicker"><span />04 / Education</p>
           <h2>Education</h2>
-          <p className="xp-section__lede">The engineering foundation behind the software, hardware, and data work.</p>
+          <p className="xp-section__lede">The engineering foundation behind my software, data and product work.</p>
           <div className="xp-education-grid">
             {content.experience.education.map((item) => (
               <article className="xp-education-card" key={item.id}>
