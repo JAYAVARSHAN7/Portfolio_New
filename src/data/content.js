@@ -284,7 +284,7 @@ export const content = {
         paragraphs: [
           'At Zoho, we built an AI-based automation system that helps teams within Zoho Analytics reduce repetitive work.',
         ],
-        photo: 'zoho-desk-work', file: 'zoho-desk-work.png', caption: 'Working at my Zoho internship desk',
+        photo: 'zoho-final-day', caption: 'My final day at Zoho',
       },
     ],
     closingQuote: 'From software foundations to AI-assisted workflows, I’m learning how to build products that matter.',
