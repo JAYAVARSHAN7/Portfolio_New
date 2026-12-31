@@ -250,11 +250,12 @@
   .xp-entry { grid-template-columns: 1fr; gap: .45rem; padding-block: 1.6rem 2rem; }
   .xp-entry__date { padding-left: .1rem; }
   .xp-entry__content { grid-template-columns: 1fr; }
+  .xp-entry__content.has-photo { grid-template-columns: 1fr; column-gap: 0; }
   .xp-entry__photo { grid-column: 1; grid-row: auto; width: min(100%, 28rem); margin-top: 1rem; }
   .xp-entry__photo + .xp-entry__details { grid-column: 1; }
   .xp-entry__heading { display: block; }
   .xp-entry__location { display: inline-block; max-width: none; margin-top: .55rem; text-align: left; }
-  .xp-entry__number { top: 1.7rem; left: -1.45rem; font-size: .6rem; }
+  .xp-entry__number { display: none; }
   .xp-entry::before { top: 2.05rem; }
   .xp-support { grid-template-columns: 1fr; gap: 3rem; }
   .xp-contact { display: block; }
