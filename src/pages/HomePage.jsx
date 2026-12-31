@@ -31,7 +31,7 @@ export default function HomePage() {
           <Link className="hp-link" to="/overview">Recruiter overview <span aria-hidden="true">↗</span></Link>
         </div>
         <figure className="hp-portrait">
-          <img src={import.meta.env.BASE_URL + 'journey/' + about.portrait + '.webp'} alt={site.name + ' at the Zoho campus'} width={width} height={height} fetchPriority="high" decoding="async" />
+          <img src={import.meta.env.BASE_URL + 'journey/' + about.portrait + '.webp'} alt={site.name + ' at the Zoho campus'} width={width} height={height} fetchpriority="high" decoding="async" />
           <figcaption>At Zoho · Building automation with teams</figcaption>
         </figure>
       </section>

@@ -301,7 +301,11 @@
   .story-chapter__number { display: none; }
 }
 @media (max-width: 760px) {
-  .jay-story__hero { min-height: auto; }
+  .jay-story__hero {
+    min-height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
   .story-hero__signals { margin-bottom: 1.25rem; }
   .story-index { border-radius: .75rem; }
   .story-index__label { width: 100%; padding: .25rem .45rem .1rem; }
