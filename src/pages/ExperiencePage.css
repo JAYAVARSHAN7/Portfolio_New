@@ -198,8 +198,10 @@
 .xp-entry__details { align-self: start; margin-top: 1.25rem; border-top: 1px solid var(--xp-line); }
 .xp-entry__details summary { display: flex; min-height: 2.9rem; align-items: center; justify-content: space-between; gap: 1rem; color: var(--accent); cursor: pointer; font-size: .86rem; font-weight: 650; list-style: none; }
 .xp-entry__details summary::-webkit-details-marker { display: none; }
-.xp-entry__toggle { display: inline-grid; width: 1.7rem; height: 1.7rem; flex: none; place-items: center; border: 1px solid var(--border); border-radius: 50%; color: var(--text-muted); font-size: 1.1rem; font-weight: 400; transition: transform var(--duration-fast) ease, border-color var(--duration-fast) ease; }
-.xp-entry__details[open] .xp-entry__toggle { transform: rotate(45deg); border-color: var(--accent); }
+.xp-entry__toggle { display: inline-grid; width: 1.7rem; height: 1.7rem; flex: none; place-items: center; border: 1px solid var(--border); border-radius: 50%; color: var(--text-muted); font-size: 0; font-weight: 400; transition: border-color var(--duration-fast) ease; }
+.xp-entry__toggle::before { content: '+'; font-size: 1.1rem; line-height: 1; }
+.xp-entry__details[open] .xp-entry__toggle { border-color: var(--accent); }
+.xp-entry__details[open] .xp-entry__toggle::before { content: '−'; }
 .xp-entry__detail-content { padding: .1rem 0 .35rem; color: var(--text-muted); font-size: .9rem; line-height: 1.6; }
 .xp-entry__detail-content > p { margin: .25rem 0 1rem; }
 .xp-entry__detail-content .xp-label { margin-top: 1rem; }
