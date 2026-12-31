@@ -105,7 +105,7 @@ function ProjectFeature({ project, index }) {
             <div className="project-modal__workflow">
               <h3>Workflow</h3>
               <p>{project.outcome}</p>
-              {expanded && <Suspense fallback={<p>Loading interactive workflow…</p>}><ProjectDemo slug={project.slug} /></Suspense>}
+              {expanded && project.slug !== 'flow-ops' && <Suspense fallback={<p>Loading interactive workflow…</p>}><ProjectDemo slug={project.slug} /></Suspense>}
             </div>
             <div className="work-feature__story-grid">
 

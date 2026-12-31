@@ -55,7 +55,7 @@ const projectStories = [
     shareImage: 'flow-ops-workflow.png',
     year: '[ADD: project year]',
     problem: 'A new landing page often meant rebuilding sections the team had already designed.',
-    outcome: 'The workflow supported 100+ page builds for a five-person frontend team and marketing.',
+    outcome: 'The n8n workflow connects brief intake, page composition, quality checks, human review and saving the approved output.',
     role: 'I connected Zoho Writer through OAuth, extracted requirements from briefs and matched sections against a library of 630+ templates across 22 categories.',
     keyDecision: 'I kept browser review in the loop and added checks for failed sign-ins and confidential content.',
     learned: '[EDIT: e.g. what changed after the team reviewed a draft?]',
