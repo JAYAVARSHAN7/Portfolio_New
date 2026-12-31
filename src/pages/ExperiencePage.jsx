@@ -1,234 +1,272 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { content, experienceShowcase as story } from '../data/content.js';
 import { journeyImageSizes } from '../data/journeyImageSizes.js';
 import './ExperiencePage.css';
 
-const linkedin = content.socials.profiles.find((profile) => profile.platform === 'LinkedIn').href;
+const linkedin = content.socials.profiles.find((profile) => profile.platform === 'LinkedIn')?.href;
+const zohoData = story.work.find((item) => item.id === 'zoho-data-science-intern');
+const zohoAutomation = story.work.find((item) => item.id === 'zoho-summer-intern');
+const iitDelhi = story.work.find((item) => item.id === 'iit-delhi-project-intern');
+const tedx = story.leadership.find((item) => item.id === 'tedx-community');
+const impact = story.leadership.find((item) => item.id === 'impact-community');
 
-function goTo(id) {
-  const target = document.getElementById(id);
-  if (!target) return;
-  target.focus({ preventScroll: true });
-  target.scrollIntoView({
-    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-    block: 'start',
-  });
+const photoOrder = {
+  'zoho-summer-intern': ['zoho-desk', 'zoho-final-day', 'zoho-portrait', 'zoho-final-day-wide', 'zoho-final-day-id'],
+};
+
+function orderPhotos(entry) {
+  const priority = photoOrder[entry.id];
+  if (!priority) return entry.photos ?? [];
+  return [...(entry.photos ?? [])].sort((a, b) => priority.indexOf(a.id) - priority.indexOf(b.id));
 }
 
-function PipelineGraphic() {
-  return (
-    <figure className="xp-system" aria-label="AI automation workflow from brief to review">
-      <figcaption><span>Workflow architecture</span><span>FIG 01</span></figcaption>
-      <svg viewBox="0 0 420 260" role="img" aria-label="Brief extraction, section matching, composition and review">
-        <defs>
-          <pattern id="xp-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--inverse-border)" strokeWidth=".7" />
-          </pattern>
-          <marker id="xp-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-            <path d="M0 0 L6 3 L0 6" fill="var(--inverse-accent)" />
-          </marker>
-        </defs>
-        <rect width="420" height="260" fill="url(#xp-grid)" />
-        <g fill="none" stroke="var(--inverse-accent)" strokeWidth="1.5" markerEnd="url(#xp-arrow)">
-          <path d="M183 75 H233" />
-          <path d="M317 103 V154" />
-          <path d="M237 184 H187" />
-        </g>
-        {[
-          [20, 45, '01', 'Extract brief'], [237, 45, '02', 'Match sections'],
-          [237, 155, '03', 'Compose page'], [20, 155, '04', 'Review'],
-        ].map(([x, y, number, label]) => (
-          <g key={number} transform={`translate(${x} ${y})`}>
-            <rect className={`xp-node xp-node--${number}`} width="163" height="58" rx="7" fill="var(--inverse-surface)" stroke="var(--inverse-border)" />
-            <text className={`xp-node-number xp-node-number--${number}`} x="12" y="20" fill="var(--inverse-accent)" fontSize="10" fontFamily="monospace">{number}</text>
-            <text x="12" y="42" fill="var(--inverse-text)" fontSize="15" fontWeight="600">{label}</text>
-          </g>
-        ))}
-      </svg>
-      <p>Zoho Writer brief → review-ready page</p>
-    </figure>
-  );
-}
+const timeline = [
+  {
+    ...zohoData,
+    impact: '[MISSING] Role-specific impact summary not supplied.',
+    achievements: [],
+    extra: 'The source notes: “I moved into data science at Zoho after my summer internship in AI automation.”',
+  },
+  {
+    id: 'tedx-community',
+    role: tedx.roles[0].role,
+    company: tedx.company,
+    dates: tedx.roles[0].dates,
+    location: '[MISSING] Location not supplied.',
+    impact: tedx.summary,
+    achievements: tedx.highlights,
+    skills: tedx.skills,
+    photos: tedx.photos,
+  },
+  {
+    id: 'impact-community',
+    role: impact.roles[0].role,
+    company: impact.company,
+    dates: impact.roles[0].dates,
+    location: '[MISSING] Location not supplied.',
+    impact: impact.summary,
+    achievements: [],
+    skills: impact.skills,
+    photos: impact.photos,
+    extra: '[MISSING] Role-specific achievements were not supplied for this position.',
+  },
+  {
+    ...zohoAutomation,
+    impact: zohoAutomation.summary,
+    achievements: zohoAutomation.highlights.slice(0, 3),
+    extraHighlights: zohoAutomation.highlights.slice(3),
+  },
+  {
+    id: 'tedx-speaker-relations-manager',
+    role: tedx.roles[1].role,
+    company: tedx.company,
+    dates: tedx.roles[1].dates,
+    location: '[MISSING] Location not supplied.',
+    impact: '[MISSING] Role-specific impact summary not supplied.',
+    achievements: [],
+    skills: [],
+    extra: '[MISSING] Role-specific achievements and skills were not supplied.',
+  },
+  {
+    id: 'impact-podcaster',
+    role: impact.roles[1].role,
+    company: impact.company,
+    dates: impact.roles[1].dates,
+    location: '[MISSING] Location not supplied.',
+    impact: impact.highlights[0],
+    achievements: [],
+    skills: ['Podcasting'],
+    extra: '[MISSING] Additional role-specific details were not supplied.',
+  },
+  {
+    ...iitDelhi,
+    impact: iitDelhi.summary,
+    achievements: iitDelhi.highlights,
+  },
+];
 
-function SkillTags({ skills, selected, onSelect }) {
-  if (!skills.length) return null;
+function PhotoGallery({ photos, label }) {
+  if (!photos?.length) return null;
   return (
-    <div className="xp-tags">
-      {skills.map((skill) => (
-        <button type="button" key={skill} aria-pressed={selected === skill} onClick={() => onSelect(skill)}>
-          {skill}
-        </button>
-      ))}
+    <div className="xp-gallery" role="group" aria-label={label}>
+      {photos.map(({ id, file, caption }) => {
+        const [width, height] = journeyImageSizes[id] ?? [1200, 800];
+        return (
+          <figure key={id}>
+            <img
+              src={`${import.meta.env.BASE_URL}journey/${file || `${id}.webp`}`}
+              width={width}
+              height={height}
+              alt={caption}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>{caption}</figcaption>
+          </figure>
+        );
+      })}
     </div>
   );
 }
 
-function PhotoStrip({ photos }) {
-  if (!photos?.length) return null;
-  return <div className="xp-photos">
-    {photos.map(({ id, file, caption }) => {
-      const [width, height] = journeyImageSizes[id];
-      return <figure key={id} style={{ flexGrow: width / height }}>
-        <img src={import.meta.env.BASE_URL + 'journey/' + (file || `${id}.webp`)}
-          width={width} height={height} alt={caption} loading="lazy" decoding="async" />
-        <figcaption>{caption}</figcaption>
-      </figure>;
-    })}
-  </div>;
+function RoleEntry({ entry, index }) {
+  const photos = orderPhotos(entry);
+  const [featuredPhoto, ...morePhotos] = photos;
+  const extraHighlights = entry.extraHighlights ?? [];
+  const hasDetails = Boolean(entry.extra || extraHighlights.length || morePhotos.length || featuredPhoto);
+
+  return (
+    <li className="xp-entry">
+      <span className="xp-entry__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+      <p className="xp-entry__date">{entry.dates}</p>
+      <article className={`xp-entry__content${featuredPhoto ? ' has-photo' : ''}`} id={entry.id} tabIndex={-1} aria-labelledby={`${entry.id}-title`}>
+        <div className="xp-entry__heading">
+          <div>
+            <p className="xp-company">{entry.company}{entry.location && !entry.location.startsWith('[MISSING]') ? ` · ${entry.location}` : ''}</p>
+            <h3 id={`${entry.id}-title`}>{entry.role}</h3>
+          </div>
+          {entry.location?.startsWith('[MISSING]') && <span className="xp-missing xp-entry__location">{entry.location}</span>}
+        </div>
+        <p className={`xp-entry__impact${entry.impact?.startsWith('[MISSING]') ? ' is-missing' : ''}`}>{entry.impact}</p>
+
+        <div className="xp-entry__body">
+          {entry.achievements?.length ? (
+            <div className="xp-achievements">
+              <p className="xp-label">Selected achievements</p>
+              <ul>{entry.achievements.slice(0, 3).map((achievement) => <li key={achievement}>{achievement}</li>)}</ul>
+            </div>
+          ) : (
+            <p className="xp-missing xp-entry__missing">[MISSING] Role-specific achievements not supplied.</p>
+          )}
+          <div className="xp-entry__skills">
+            <p className="xp-label">Skills</p>
+            {entry.skills?.length ? (
+              <ul className="xp-tags" aria-label={`${entry.role} skills`}>
+                {entry.skills.map((skill) => <li key={skill}>{skill}</li>)}
+              </ul>
+            ) : <p className="xp-missing">[MISSING] Role-specific skills not supplied.</p>}
+          </div>
+        </div>
+
+        {featuredPhoto && (
+          <figure className="xp-entry__photo">
+            <img
+              src={`${import.meta.env.BASE_URL}journey/${featuredPhoto.file || `${featuredPhoto.id}.webp`}`}
+              width={journeyImageSizes[featuredPhoto.id]?.[0] ?? 1200}
+              height={journeyImageSizes[featuredPhoto.id]?.[1] ?? 800}
+              alt={featuredPhoto.caption}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>{featuredPhoto.caption}</figcaption>
+          </figure>
+        )}
+
+        {hasDetails && (
+          <details className="xp-entry__details">
+            <summary><span>More about this role</span><span className="xp-entry__toggle" aria-hidden="true">+</span></summary>
+            <div className="xp-entry__detail-content">
+              {entry.extra && <p className={entry.extra.startsWith('[MISSING]') ? 'xp-missing' : ''}>{entry.extra}</p>}
+              {extraHighlights.length > 0 && (
+                <div>
+                  <p className="xp-label">Additional achievement</p>
+                  <ul>{extraHighlights.map((line) => <li key={line}>{line}</li>)}</ul>
+                </div>
+              )}
+              {morePhotos.length > 0 && <PhotoGallery photos={morePhotos} label={`${entry.company} additional photos`} />}
+              {!entry.extra && !extraHighlights.length && !morePhotos.length && featuredPhoto && <p>Photos from this experience.</p>}
+            </div>
+          </details>
+        )}
+      </article>
+    </li>
+  );
 }
 
 export default function ExperiencePage() {
-  const [selectedSkill, setSelectedSkill] = useState('');
-  const [activeSection, setActiveSection] = useState('xp-work');
-  const related = selectedSkill
-    ? [...story.work.map((item) => ({ id: item.id, label: `${item.role} · ${item.company}`, skills: item.skills })),
-      ...story.leadership.map((item) => ({ id: item.id, label: item.company, skills: item.skills }))]
-      .filter((item) => item.skills.includes(selectedSkill))
-    : [];
-
-  useEffect(() => {
-    const sections = ['xp-work', 'xp-leadership', 'xp-skills', 'xp-education', 'xp-recognition', 'xp-contact']
-      .map((id) => document.getElementById(id)).filter(Boolean);
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries.filter((entry) => entry.isIntersecting)
-        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-      if (visible) setActiveSection(visible.target.id);
-    }, { rootMargin: '-18% 0px -68% 0px', threshold: 0 });
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
-
-  function showSkill(skill) {
-    setSelectedSkill(skill);
-    goTo('xp-skills');
-  }
-
   return (
     <article className="xp-page">
-      <div className="xp-hero">
+      <header className="xp-hero">
         <div className="xp-hero__inner">
           <div className="xp-hero__copy">
-            <p className="xp-kicker"><span />{story.eyebrow}</p>
-            <h1>{story.title}</h1>
-            <p className="xp-positioning">{story.positioning}</p>
-            <p className="xp-hero__intro">{story.intro}</p>
-            <p className="xp-status"><span />{story.status}</p>
-            <ul className="xp-proof" aria-label="Recruiter highlights">
-              <li><strong>100+</strong><span>pages supported</span></li>
-              <li><strong>630+</strong><span>templates indexed</span></li>
-              <li><strong>10 ms</strong><span>EMIQ response target</span></li>
-            </ul>
+            <p className="xp-kicker">Experience / Work &amp; leadership</p>
+            <h1>Experience, in practice.</h1>
+            <p className="xp-hero__intro">Data science, AI automation and environmental data work, alongside community leadership.</p>
             <div className="xp-actions">
-              <Link to="/skills-projects" className="xp-button xp-button--primary">View work ↗</Link>
-              <a href={linkedin} target="_blank" rel="noopener noreferrer" className="xp-button">Connect on LinkedIn ↗</a>
+              <Link to="/skills-projects" className="xp-button xp-button--primary">Explore selected work <span aria-hidden="true">↗</span></Link>
+              {linkedin && <a href={linkedin} target="_blank" rel="noopener noreferrer" className="xp-button">Connect on LinkedIn <span aria-hidden="true">↗</span></a>}
             </div>
           </div>
-          <PipelineGraphic />
+          <aside className="xp-snapshot" aria-labelledby="xp-snapshot-title">
+            <p className="xp-label">At a glance</p>
+            <h2 id="xp-snapshot-title">Current focus</h2>
+            <p className="xp-snapshot__role">{story.status}</p>
+            <dl>
+              <div><dt>Focus</dt><dd>Data science · AI automation · environmental data</dd></div>
+              <div><dt>Experience duration</dt><dd className="xp-missing">[MISSING] Total professional duration</dd></div>
+              <div><dt>Community leadership</dt><dd>2+ years · IMPACT CIT</dd></div>
+            </dl>
+            <div className="xp-snapshot__skills">
+              <p className="xp-label">Core skills</p>
+              <ul className="xp-tags" aria-label="Core skills">
+                {['Python', 'SQL', 'JavaScript', 'REST APIs', 'AI Agents', 'MCP Browser Automation'].map((skill) => <li key={skill}>{skill}</li>)}
+              </ul>
+            </div>
+          </aside>
         </div>
-      </div>
-      <div className="xp-body">
-        <nav className="xp-nav" aria-label="Experience sections">
-          {[['xp-work', 'Engineering'], ['xp-leadership', 'Leadership'], ['xp-skills', 'Skills'], ['xp-education', 'Education'], ['xp-recognition', 'Recognition'], ['xp-contact', 'Contact']]
-            .map(([id, label]) => <button type="button" key={id} aria-current={activeSection === id ? 'location' : undefined} onClick={() => goTo(id)}>{label} <span aria-hidden="true">↓</span></button>)}
-        </nav>
-        <section className="xp-metrics" aria-label="Experience highlights">
+      </header>
+
+      <div className="xp-main">
+        <section className="xp-proof" aria-label="Experience highlights">
           {story.metrics.map((metric) => (
-            <div key={metric.label}>
-              <strong>{metric.value}</strong><span>{metric.label}</span><small>{metric.context}</small>
+            <div className="xp-proof__item" key={metric.label}>
+              <strong>{metric.value}</strong>
+              <span>{metric.label}</span>
+              <small>{metric.context}</small>
             </div>
           ))}
         </section>
 
-        <section className="xp-section" id="xp-work" tabIndex={-1}>
-          <p className="xp-kicker"><span />01 / Technical work</p>
-          <h2>Engineering experience</h2>
-          <p className="xp-section__lede">The work I’ve shipped, the systems I’ve learned from, and the decisions I can explain.</p>
+        <section className="xp-section" id="xp-work" aria-labelledby="xp-work-title">
+          <div className="xp-section__heading">
+            <p className="xp-kicker">01 / Experience</p>
+            <h2 id="xp-work-title">A timeline of the work.</h2>
+            <p>Current roles first, followed by the work and teams that shaped the path here.</p>
+          </div>
           <ol className="xp-timeline">
-            {story.work.map((item, index) => (
-              <li key={item.id} id={item.id} tabIndex={-1} className="xp-entry">
-                <span className="xp-entry__index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                <div className="xp-entry__date"><span />{item.dates}</div>
-                <div className="xp-entry__body">
-                  <p className="xp-company">{item.company} · {item.location}</p>
-                  <h3>{item.role}</h3>
-                  <p className="xp-summary">{item.summary}</p>
-                  {item.highlights.length > 0 && <ul>{item.highlights.map((line) => <li key={line}>{line}</li>)}</ul>}
-                  <PhotoStrip photos={item.photos} />
-                  <SkillTags skills={item.skills} selected={selectedSkill} onSelect={showSkill} />
-                </div>
-              </li>
-            ))}
+            {timeline.map((entry, index) => <RoleEntry key={entry.id} entry={entry} index={index} />)}
           </ol>
         </section>
 
-        <section className="xp-section" id="xp-leadership" tabIndex={-1}>
-          <p className="xp-kicker"><span />02 / Community</p>
-          <h2>Leadership &amp; community</h2>
-          <p className="xp-section__lede">The operating layer behind the work: communication, coordination, and making teams easier to work with.</p>
-          <div className="xp-leadership-grid">
-            {story.leadership.map((item) => (
-              <article key={item.id} id={item.id} tabIndex={-1} className="xp-leadership-card">
-                <h3>{item.company}</h3>
-                <div className="xp-roles">{item.roles.map((role) => (
-                  <p key={role.role}><strong>{role.role}</strong><small>{role.dates}</small></p>
-                ))}</div>
-                <p className="xp-summary">{item.summary}</p>
-                {item.highlights.map((line) => <p key={line}>{line}</p>)}
-                <PhotoStrip photos={item.photos} />
-                <SkillTags skills={item.skills} selected={selectedSkill} onSelect={showSkill} />
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="xp-section" id="xp-skills" tabIndex={-1}>
-          <p className="xp-kicker"><span />03 / Toolkit</p>
-          <h2>Skills by practice</h2>
-          <p className="xp-section__lede">A practical toolkit, grouped by the kind of problem I’m trying to solve.</p>
-          <div className="xp-skill-grid">
-            {story.skillGroups.map((group) => (
-              <div key={group.title}><h3>{group.title}</h3>
-                <SkillTags skills={group.skills} selected={selectedSkill}
-                  onSelect={(skill) => setSelectedSkill((current) => current === skill ? '' : skill)} />
-              </div>
-            ))}
-          </div>
-          {selectedSkill && <div className="xp-related" aria-live="polite">
-            <div><strong>{selectedSkill}</strong><button type="button" onClick={() => setSelectedSkill('')}>Clear ×</button></div>
-            {related.length ? related.map((item) => <button type="button" key={item.id} onClick={() => goTo(item.id)}>{item.label} ↗</button>)
-              : <p>Listed in the toolkit. No specific role is linked yet.</p>}
-          </div>}
-        </section>
-
-        <section className="xp-section xp-credentials" id="xp-education" tabIndex={-1}>
-          <p className="xp-kicker"><span />04 / Education</p>
-          <h2>Education</h2>
-          <p className="xp-section__lede">The engineering foundation behind my software, data and product work.</p>
-          <div className="xp-education-grid">
+        <section className="xp-support" aria-label="Education and recognition">
+          <section className="xp-support__education" id="xp-education" aria-labelledby="xp-education-title">
+            <p className="xp-kicker">02 / Foundation</p>
+            <h2 id="xp-education-title">Education</h2>
             {content.experience.education.map((item) => (
-              <article className="xp-education-card" key={item.id}>
-                <p className="xp-company">{item.institution} · {item.dates}</p>
+              <article className="xp-education" key={item.id}>
+                <p className="xp-education__meta">{item.institution} · {item.dates} · {item.location}</p>
                 <h3>{item.degree}</h3>
-                <p>{item.location}</p>
                 <ul>{item.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
               </article>
             ))}
+          </section>
+          <section className="xp-support__recognition" id="xp-recognition" aria-labelledby="xp-recognition-title">
+            <p className="xp-kicker">03 / Recognition</p>
+            <h2 id="xp-recognition-title">Awards &amp; recognitions</h2>
+            <ul className="xp-recognition-list">{content.experience.achievements.map((award) => <li key={award}>{award}</li>)}</ul>
+            <PhotoGallery photos={content.experience.recognitionPhotos} label="Award and project photos" />
+          </section>
+        </section>
+
+        <section className="xp-contact" id="xp-contact" aria-labelledby="xp-contact-title">
+          <div>
+            <p className="xp-kicker">04 / Next</p>
+            <h2 id="xp-contact-title">Open to software engineering and product-building opportunities.</h2>
           </div>
-        </section>
-        <section className="xp-section xp-recognition" id="xp-recognition" tabIndex={-1}>
-          <p className="xp-kicker"><span />05 / Recognition</p>
-          <h2>Awards and Recognitions</h2>
-          <p className="xp-section__lede">A few external signals that validate the way I build with teams.</p>
-          <ul className="xp-recognition-list">{content.experience.achievements.map((award) => <li key={award}>{award}</li>)}</ul>
-          <PhotoStrip photos={content.experience.recognitionPhotos} />
-        </section>
-        <section className="xp-contact" id="xp-contact" tabIndex={-1}>
-          <h2>Open to software engineering &amp; product-building opportunities.</h2>
           <div className="xp-actions">
-            <a className="xp-button xp-button--primary" href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a className="xp-button" href={`mailto:${content.site.email}`}>Email ↗</a>
-            <a className="xp-button" href={content.site.resumeUrl} download>Resume ↓</a>
+            {linkedin && <a className="xp-button xp-button--primary" href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>}
+            <a className="xp-button" href={`mailto:${content.site.email}`}>Email <span aria-hidden="true">↗</span></a>
+            <a className="xp-button" href={content.site.resumeUrl} download>Résumé <span aria-hidden="true">↓</span></a>
           </div>
         </section>
       </div>
