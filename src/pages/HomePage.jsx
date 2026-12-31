@@ -81,7 +81,7 @@ export default function HomePage() {
           <div className="hp-workflow"><ProjectPreview /><p>A brief → reusable sections → browser validation → review-ready page.</p></div>
         </article>}
         <div className="hp-project-grid">{supporting.map(project => { const media = projectMedia(project); return <article className="hp-project" key={project.id}>
-          <figure className={project.slug === 'nesavu' ? '' : 'hp-project-photo'}><img src={import.meta.env.BASE_URL + media.src} alt={media.alt} width={media.width} height={media.height} loading="lazy" decoding="async" /><figcaption>{media.caption}</figcaption></figure>
+          <figure className={project.slug === 'nesavu' ? '' : `hp-project-photo${project.slug === 'emiq' ? ' hp-project-photo--emiq' : ''}`}><img src={import.meta.env.BASE_URL + media.src} alt={media.alt} width={media.width} height={media.height} loading="lazy" decoding="async" /><figcaption>{media.caption}</figcaption></figure>
           <div className="hp-project-copy"><p className="hp-eyebrow">{media.eyebrow}</p><h3>{project.name}</h3><p>{project.problem}</p><p>{media.detail || project.role}</p><Link className="hp-link" to={'/skills-projects?focus=' + project.id}>Read the case study ↗</Link></div>
         </article>; })}</div>
       </section>
