@@ -92,11 +92,20 @@ function ProjectFeature({ project, index }) {
         <h2>{project.name}</h2>
         <p className="work-feature__summary">{project.problem}</p>
         {project.recognition && <p className="work-feature__recognition">{project.recognition}</p>}
-        <details className="work-feature__details" onToggle={event => setExpanded(event.currentTarget.open)}>
-          <summary><span>Case study & interactive demo</span><span className="work-feature__plus" aria-hidden="true">+</span></summary>
-          <div className="work-feature__more">
-            {expanded && <Suspense fallback={<p>Loading example…</p>}><ProjectDemo slug={project.slug} /></Suspense>}
+        <button className="work-feature__open" type="button" onClick={() => setExpanded(true)}>Explore the case study <span aria-hidden="true">↗</span></button>
+        {expanded && <div className="project-modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setExpanded(false); }}>
+          <section className="project-modal" role="dialog" aria-modal="true" aria-labelledby={`project-modal-${project.id}`}>
+            <button className="project-modal__close" type="button" onClick={() => setExpanded(false)} aria-label="Close project case study">×</button>
+            <p className="work-feature__meta">PROJECT WORKFLOW · {project.tags[0]}</p>
+            <h2 id={`project-modal-${project.id}`}>{project.name}</h2>
+            <p className="work-feature__summary">{project.problem}</p>
+            {project.recognition && <p className="work-feature__recognition">{project.recognition}</p>}
             {project.slug !== 'flow-ops' && <ProjectArtifact artifact={project.artifact} name={project.name} />}
+            <div className="project-modal__workflow">
+              <h3>Workflow</h3>
+              <p>{project.outcome}</p>
+              {expanded && <Suspense fallback={<p>Loading interactive workflow…</p>}><ProjectDemo slug={project.slug} /></Suspense>}
+            </div>
             <div className="work-feature__story-grid">
 
               <StoryBlock title="My role" text={project.role} />
@@ -113,8 +122,8 @@ function ProjectFeature({ project, index }) {
                 ? <ProjectLink href={project.links.live} label="Live project" />
                 : <span className="work-feature__not-live">No public demo yet</span>}
             </div>
-          </div>
-        </details>
+          </section>
+        </div>}
       </div>
     </article>
   );

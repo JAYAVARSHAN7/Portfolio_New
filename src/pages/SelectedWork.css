@@ -106,6 +106,15 @@
 }
 .work-feature__summary { max-width: 40ch; margin: 0; color: var(--text-muted); font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.55; }
 .work-feature__recognition { max-width: 40ch; margin: .9rem 0 0; color: var(--text); font-size: var(--text-sm); line-height: 1.5; }
+.work-feature__open { display: inline-flex; justify-content: space-between; align-items: center; gap: 2rem; min-width: 13rem; min-height: 44px; margin-top: 1.1rem; padding: .65rem .9rem; border: 1px solid var(--border-strong); border-radius: .55rem; background: var(--bg-surface); color: var(--text); font: 700 var(--text-sm)/1.4 var(--font-body); cursor: pointer; }
+.work-feature__open:hover { border-color: var(--accent); color: var(--accent); }
+.project-modal-backdrop { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: 1rem; background: #05070bd9; backdrop-filter: blur(8px); }
+.project-modal { position: relative; width: min(920px, 100%); max-height: min(90vh, 900px); overflow: auto; padding: clamp(1.2rem, 3vw, 2rem); border: 1px solid var(--border-strong); border-radius: 1rem; background: var(--bg); color: var(--text); box-shadow: 0 24px 80px #0008; }
+.project-modal > h2 { max-width: 18ch; padding-right: 2rem; }
+.project-modal > .project-artifact { margin: 1rem 0; }
+.project-modal__close { position: sticky; z-index: 2; top: 0; float: right; display: grid; place-items: center; width: 42px; height: 42px; margin: 0 0 -42px; border: 1px solid var(--border-strong); border-radius: 50%; background: var(--bg-surface); color: var(--text); font-size: 1.6rem; cursor: pointer; }
+.project-modal__workflow { padding: 1rem; border: 1px solid var(--border); border-radius: .75rem; background: var(--bg-elevated); }
+.project-modal__workflow h3 { margin: 0 0 .4rem; }
 .work-feature__details { margin-top: 1.5rem; border-top: 1px solid var(--border); }
 .work-feature__details summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3.25rem; cursor: pointer; font-size: var(--text-sm); font-weight: 700; list-style: none; }
 .work-feature__details summary::-webkit-details-marker { display: none; }
