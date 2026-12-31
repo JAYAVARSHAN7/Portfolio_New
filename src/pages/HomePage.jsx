@@ -35,6 +35,12 @@ export default function HomePage() {
             <a className="hp-button" href={site.resumeUrl} download={site.resumeFilename}>Download résumé <span aria-hidden="true">↓</span></a>
           </div>
           <Link className="hp-link" to="/overview">Recruiter overview <span aria-hidden="true">↗</span></Link>
+          <nav className="hp-hero-socials" aria-label="Find me online">
+            {content.socials.profiles.filter(profile => profile.href && !profile.href.startsWith('[')).map(profile => (
+              <a key={profile.platform} href={profile.href} target="_blank" rel="noopener noreferrer">{profile.platform}<span aria-hidden="true">↗</span></a>
+            ))}
+            <a href={`mailto:${content.socials.emailRow.handle}`}>Email<span aria-hidden="true">↗</span></a>
+          </nav>
         </div>
         <figure className="hp-portrait">
           <img src={import.meta.env.BASE_URL + 'journey/' + about.portrait + '.webp'} alt={site.name + ' at the Zoho campus'} width={width} height={height} fetchpriority="high" decoding="async" />
