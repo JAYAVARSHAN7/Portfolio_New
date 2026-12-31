@@ -25,6 +25,7 @@ const timeline = [
     ...zohoData,
     impact: '[MISSING] Role-specific impact summary not supplied.',
     achievements: [],
+    missingDetails: ['Achievements', 'Role-specific skills'],
     extra: 'The source notes: “I moved into data science at Zoho after my summer internship in AI automation.”',
   },
   {
@@ -32,7 +33,6 @@ const timeline = [
     role: tedx.roles[0].role,
     company: tedx.company,
     dates: tedx.roles[0].dates,
-    location: '[MISSING] Location not supplied.',
     impact: tedx.summary,
     achievements: tedx.highlights,
     skills: tedx.skills,
@@ -43,12 +43,11 @@ const timeline = [
     role: impact.roles[0].role,
     company: impact.company,
     dates: impact.roles[0].dates,
-    location: '[MISSING] Location not supplied.',
     impact: impact.summary,
     achievements: [],
     skills: impact.skills,
     photos: impact.photos,
-    extra: '[MISSING] Role-specific achievements were not supplied for this position.',
+    missingDetails: ['Role-specific achievements'],
   },
   {
     ...zohoAutomation,
@@ -61,22 +60,20 @@ const timeline = [
     role: tedx.roles[1].role,
     company: tedx.company,
     dates: tedx.roles[1].dates,
-    location: '[MISSING] Location not supplied.',
-    impact: '[MISSING] Role-specific impact summary not supplied.',
+    impact: '[MISSING] Role-specific details not supplied.',
     achievements: [],
     skills: [],
-    extra: '[MISSING] Role-specific achievements and skills were not supplied.',
+    missingDetails: ['Achievements', 'Role-specific skills'],
   },
   {
     id: 'impact-podcaster',
     role: impact.roles[1].role,
     company: impact.company,
     dates: impact.roles[1].dates,
-    location: '[MISSING] Location not supplied.',
     impact: impact.highlights[0],
     achievements: [],
     skills: ['Podcasting'],
-    extra: '[MISSING] Additional role-specific details were not supplied.',
+    missingDetails: ['Additional achievements'],
   },
   {
     ...iitDelhi,
@@ -113,7 +110,7 @@ function RoleEntry({ entry, index }) {
   const photos = orderPhotos(entry);
   const [featuredPhoto, ...morePhotos] = photos;
   const extraHighlights = entry.extraHighlights ?? [];
-  const hasDetails = Boolean(entry.extra || extraHighlights.length || morePhotos.length || featuredPhoto);
+  const hasDetails = Boolean(entry.extra || entry.missingDetails?.length || extraHighlights.length || morePhotos.length || featuredPhoto);
 
   return (
     <li className="xp-entry">
@@ -130,22 +127,18 @@ function RoleEntry({ entry, index }) {
         <p className={`xp-entry__impact${entry.impact?.startsWith('[MISSING]') ? ' is-missing' : ''}`}>{entry.impact}</p>
 
         <div className="xp-entry__body">
-          {entry.achievements?.length ? (
+          {entry.achievements?.length > 0 && (
             <div className="xp-achievements">
               <p className="xp-label">Selected achievements</p>
               <ul>{entry.achievements.slice(0, 3).map((achievement) => <li key={achievement}>{achievement}</li>)}</ul>
             </div>
-          ) : (
-            <p className="xp-missing xp-entry__missing">[MISSING] Role-specific achievements not supplied.</p>
           )}
-          <div className="xp-entry__skills">
+          {entry.skills?.length > 0 && <div className="xp-entry__skills">
             <p className="xp-label">Skills</p>
-            {entry.skills?.length ? (
-              <ul className="xp-tags" aria-label={`${entry.role} skills`}>
-                {entry.skills.map((skill) => <li key={skill}>{skill}</li>)}
-              </ul>
-            ) : <p className="xp-missing">[MISSING] Role-specific skills not supplied.</p>}
-          </div>
+            <ul className="xp-tags" aria-label={`${entry.role} skills`}>
+              {entry.skills.map((skill) => <li key={skill}>{skill}</li>)}
+            </ul>
+          </div>}
         </div>
 
         {featuredPhoto && (
@@ -167,6 +160,7 @@ function RoleEntry({ entry, index }) {
             <summary><span>More about this role</span><span className="xp-entry__toggle" aria-hidden="true">+</span></summary>
             <div className="xp-entry__detail-content">
               {entry.extra && <p className={entry.extra.startsWith('[MISSING]') ? 'xp-missing' : ''}>{entry.extra}</p>}
+              {entry.missingDetails?.length > 0 && <p className="xp-missing">[MISSING] {entry.missingDetails.join(', ')} not supplied for this role.</p>}
               {extraHighlights.length > 0 && (
                 <div>
                   <p className="xp-label">Additional achievement</p>
