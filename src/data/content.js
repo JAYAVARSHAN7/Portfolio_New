@@ -284,7 +284,7 @@ export const content = {
         paragraphs: [
           'At IIT Delhi, I worked with my team on Nesavu (Loom OS), a handloom production-planning project shaped around seasonal demand and buyer reliability.',
         ],
-        photo: 'iit-delhi-nesavu-portrait', caption: 'At IIT Delhi while working on Nesavu',
+        photo: 'iit-delhi-nesavu-selfie', caption: 'At IIT Delhi while working on Nesavu',
         projectId: 'nesavu-loom-os',
       },
       {
