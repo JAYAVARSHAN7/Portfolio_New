@@ -173,14 +173,14 @@ function ProjectArtwork({ project }) {
   }
 
   if (project.id === 'opportunityos') {
-    return <figure className="work-art work-art--project-image">
+    return <figure className="work-art work-art--project-image work-art--opportunity">
       <img src={`${import.meta.env.BASE_URL}journey/opportunityos.png`} alt={project.artifact.alt} loading="lazy" />
       <figcaption>Product in Making · In development</figcaption>
     </figure>;
   }
 
   if (project.id === 'meeting-transcript-live-dashboard') {
-    return <figure className="work-art work-art--project-image">
+    return <figure className="work-art work-art--project-image work-art--analytics">
       <img src={`${import.meta.env.BASE_URL}journey/prd-live-dashboard.png`} alt={project.artifact.items[1].alt} loading="lazy" />
       <figcaption>Zoho Analytics · Meeting transcript to live dashboard</figcaption>
     </figure>;
