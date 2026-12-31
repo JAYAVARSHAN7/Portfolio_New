@@ -91,8 +91,9 @@ export const experienceShowcase = {
     },
   ],
     skillGroups: [
-    { title: 'Languages & core', skills: ['Python', 'SQL', 'JavaScript', 'HTML5', 'CSS3'] },
+    { title: 'Languages & core', skills: ['Python', 'SQL', 'Java', 'JavaScript', 'HTML5', 'CSS3'] },
     { title: 'AI, data & APIs', skills: ['Machine Learning', 'AI Agents', 'REST APIs', 'OAuth 2.0', 'MCP Browser Automation', 'Dashboards'] },
+    { title: 'AI tools & development', skills: ['Claude', 'Codex', 'Perplexity'] },
     { title: 'Product engineering', skills: ['BEM Methodology', 'Responsive Design', 'Design Thinking'] },
     { title: 'Leadership & community', skills: ['Leadership', 'Event Management', 'Team Management', 'Speaker Relations', 'Logistics Management', 'Professional Networking', 'Podcasting'] },
   ],

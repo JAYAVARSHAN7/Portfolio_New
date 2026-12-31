@@ -115,25 +115,13 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="story-present">
-        <div className="story-present__card story-present__card--focus">
-          <p className="story-kicker"><span />Present day</p>
-          <h2>{about.nowHeading}</h2>
-          {about.currentFocus.map((item) => (
-            <div className="story-detail" key={item.title}><h3>{item.title}</h3><p>{item.description}</p></div>
-          ))}
-        </div>
+      <section className="story-present story-present--education-only">
         <div className="story-present__card">
           <p className="story-section-label">Foundation</p>
           <h2>{about.educationHeading}</h2>
           {content.experience.education.map((item) => (
             <div className="story-detail" key={item.id}><h3>{item.degree}</h3><p>{item.institution} · {item.dates}</p></div>
           ))}
-        </div>
-        <div className="story-present__card">
-          <p className="story-section-label">Proof of work</p>
-          <h2>{about.awardsHeading}</h2>
-          {content.experience.achievements.map((award) => <p className="story-award" key={award}>{award}</p>)}
         </div>
       </section>
       <section className="story-quote" aria-label="Building principle">
