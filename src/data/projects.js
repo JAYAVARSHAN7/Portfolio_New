@@ -125,6 +125,10 @@ const projectStories = [
   },
 ];
 
+export function getProjectArtifactAlt(artifact, name) {
+  return artifact?.alt || artifact?.items?.[0]?.alt || name;
+}
+
 export const projects = [
   ...projectStories.filter(project => project.slug === 'flow-ops'),
   ...projectStories.filter(project => project.slug !== 'flow-ops'),

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { content, experienceShowcase } from '../src/data/content.js';
+import { getProjectArtifactAlt } from '../src/data/projects.js';
 import { galleryItems } from '../src/data/gallery.js';
 import { journeyImageSizes } from '../src/data/journeyImageSizes.js';
 import { composePage, planBatch, sensorSeries } from '../src/data/examples.js';
@@ -27,6 +28,12 @@ test('project identifiers are unique and social preview assets exist', () => {
     for (const item of projects) assert.match(item[field], /^[a-z0-9-]+$/);
   }
   for (const item of projects) assert.ok(existsSync('public/' + item.shareImage));
+});
+
+test('single-image workflow galleries keep a usable thumbnail description', () => {
+  const project = content.projects.items.find(item => item.id === 'meeting-transcript-live-dashboard');
+  assert.equal(project.artifact.items.length, 1);
+  assert.equal(getProjectArtifactAlt(project.artifact, project.name), project.artifact.items[0].alt);
 });
 
 test('gallery assets, dimensions and résumé are available', () => {

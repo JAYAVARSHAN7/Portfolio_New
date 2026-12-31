@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { content } from '../data/content.js';
+import { getProjectArtifactAlt } from '../data/projects.js';
 import useReducedMotion from '../components/useReducedMotion.js';
 import './SelectedWork.css';
 import ProjectPreview from '../components/ProjectPreview.jsx';
@@ -179,7 +180,7 @@ function ProjectArtwork({ project }) {
 
   if (project.id === 'meeting-transcript-live-dashboard') {
     return <figure className="work-art work-art--project-image work-art--analytics">
-      <img src={`${import.meta.env.BASE_URL}journey/meeting-dashboard-thumbnail.png`} alt={project.artifact.items[1].alt} loading="lazy" />
+      <img src={`${import.meta.env.BASE_URL}journey/meeting-dashboard-thumbnail.png`} alt={getProjectArtifactAlt(project.artifact, project.name)} loading="lazy" />
       <figcaption>Zoho Analytics · Meeting transcript to live dashboard</figcaption>
     </figure>;
   }
