@@ -314,3 +314,7 @@
   .story-quote { gap: .65rem; }
 }
 
+/* Keep the single Education section free of the old three-column backing panel. */
+.story-present.story-present--education-only { display: block; grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: clamp(2rem, 4vw, 3rem); background: transparent; }
+.story-present.story-present--education-only > .story-present__card { max-width: 52rem; min-height: 0; margin-inline: auto; }
+
