@@ -20,8 +20,8 @@ const projectStories = [
       aspectRatio: '16 / 10',
     },
     links: {
-      live: '[ADD: Nesavu live demo URL, if available]',
-      repository: '[ADD: Nesavu GitHub repository URL]',
+      live: 'https://loom-os.vercel.app/',
+      repository: 'https://github.com/JAYAVARSHAN7/LoomOS-PR',
     },
     recognition: 'Recognized by the Ministry of Textiles, Government of India · Silver Medalist, Handloom Hackathon at IIT Delhi.',
   },
@@ -44,8 +44,8 @@ const projectStories = [
       aspectRatio: '16 / 10',
     },
     links: {
-      live: '',
-      repository: '[ADD: EMIQ GitHub repository URL]',
+      live: 'https://eco-emiq.vercel.app/',
+      repository: 'https://github.com/JAYAVARSHAN7/eco-emiq-me',
     },
     recognition: '2nd Runner Up · Ecotronics, SRM Ramapuram.',
   },
@@ -71,7 +71,7 @@ const projectStories = [
     },
     links: {
       live: '',
-      repository: 'https://github.com/JAYAVARSHAN7',
+      repository: 'https://github.com/JAYAVARSHAN7/Zoho_Website_Automation',
     },
     recognition: 'AI Automation Internship · Zoho',
   },
@@ -95,7 +95,7 @@ const projectStories = [
     },
     links: {
       live: '',
-      repository: 'https://github.com/JAYAVARSHAN7',
+      repository: 'https://github.com/JAYAVARSHAN7/Oppurtunity_OS-',
     },
     recognition: 'Product in Making · In development',
   },
@@ -121,7 +121,7 @@ const projectStories = [
     },
     links: {
       live: '',
-      repository: 'https://github.com/JAYAVARSHAN7',
+      repository: 'https://github.com/JAYAVARSHAN7/Zoho_PRD_Automation',
     },
     recognition: 'Current product build · In development',
   },

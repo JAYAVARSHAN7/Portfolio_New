@@ -108,8 +108,10 @@ function ProjectFeature({ project, index }) {
               {project.stack.filter(hasPublishedText).map((item) => <li key={item}>{item}</li>)}
             </ul></div>}
             <div className="work-feature__links">
-              <ProjectLink href={project.links.live} label={content.projects.liveLabel} />
-              <ProjectLink href={project.links.repository} label={content.projects.repoLabel} />
+              <ProjectLink href={project.links.repository} label="GitHub" />
+              {project.links.live
+                ? <ProjectLink href={project.links.live} label="Live project" />
+                : <span className="work-feature__not-live">No public demo yet</span>}
             </div>
           </div>
         </details>

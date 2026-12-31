@@ -134,7 +134,10 @@
 .project-artifact__link a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 700; }
 @keyframes artifact-skeleton { to { background-position: -220% 0; } }
 .work-feature__links { display: flex; gap: 1rem; }
-.work-feature__links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 700; }
+.work-feature__links { flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: .5rem; }
+.work-feature__links a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1.15rem; border: 1px solid var(--border-strong); border-radius: .55rem; background: var(--bg-surface); color: var(--text); font-weight: 750; text-decoration: none; }
+.work-feature__links a:last-of-type { border-color: #9bdc35; background: #9bdc35; color: #14200b; }
+.work-feature__not-live { color: var(--text-muted); font-size: var(--text-sm); }
 .selected-work__empty { color: var(--text-muted); }
 .selected-work__next { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding-top: 1.5rem; color: var(--text-muted); font-size: var(--text-sm); }
 .selected-work__next > span { flex: 1; min-width: 10rem; color: var(--text); font-weight: 700; }
