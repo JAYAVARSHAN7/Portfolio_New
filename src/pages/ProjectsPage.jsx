@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { content } from '../data/content.js';
 import { getProjectArtifactAlt } from '../data/projects.js';
 import useReducedMotion from '../components/useReducedMotion.js';
@@ -13,6 +13,8 @@ export default function ProjectsPage({ embedded = false }) {
   const pageRef = useRef(null);
   const reducedMotion = useReducedMotion();
   const projects = content.projects.items;
+  const location = useLocation();
+  const focusedProject = new URLSearchParams(location.search).get('focus');
 
   useEffect(() => {
     if (reducedMotion || !('IntersectionObserver' in window)) return undefined;
@@ -34,6 +36,17 @@ export default function ProjectsPage({ embedded = false }) {
     };
   }, [reducedMotion]);
 
+  useEffect(() => {
+    if (!focusedProject) return undefined;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(focusedProject)?.scrollIntoView({
+        behavior: reducedMotion ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [focusedProject, reducedMotion]);
+
   return (
     <section ref={pageRef} className={embedded ? 'selected-work selected-work--embedded' : 'selected-work'}>
       {!embedded && (
@@ -49,7 +62,7 @@ export default function ProjectsPage({ embedded = false }) {
         </header>
       )}
       <div className="selected-work__list">
-        {projects.map((project, index) => <ProjectFeature key={project.id} project={project} index={index} />)}
+        {projects.map((project, index) => <ProjectFeature key={project.id} project={project} index={index} autoOpen={focusedProject === project.id} />)}
       </div>
       {projects.length === 0 && <p className="selected-work__empty">{content.projects.emptyMessage}</p>}
       {!embedded && <nav className="selected-work__next" aria-label="Continue exploring">
@@ -61,9 +74,11 @@ export default function ProjectsPage({ embedded = false }) {
   );
 }
 
-function ProjectFeature({ project, index }) {
-  const [expanded, setExpanded] = useState(false);
+function ProjectFeature({ project, index, autoOpen = false }) {
+  const [expanded, setExpanded] = useState(autoOpen);
   const [shareStatus, setShareStatus] = useState('');
+
+  useEffect(() => setExpanded(autoOpen), [autoOpen]);
 
   async function copyProjectLink() {
     const path = import.meta.env.PROD ? `work/${project.slug}/` : `#/skills-projects?focus=${project.id}`;

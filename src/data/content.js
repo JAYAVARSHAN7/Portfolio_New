@@ -279,12 +279,29 @@ export const content = {
         photo: 'tedx-team', caption: 'The TEDx Chennai Institute of Technology team',
       },
       {
+        id: 'nesavu', year: '2026', nav: 'Nesavu', badge: 'Product building',
+        title: 'Building Nesavu with a team',
+        paragraphs: [
+          'At IIT Delhi, I worked with my team on Nesavu (Loom OS), a handloom production-planning project shaped around seasonal demand and buyer reliability.',
+        ],
+        photo: 'iit-delhi-nesavu-portrait', caption: 'At IIT Delhi while working on Nesavu',
+        projectId: 'nesavu-loom-os',
+      },
+      {
         id: 'industry', year: '2026', nav: 'Industry', badge: 'AI & automation',
         title: 'From prototypes to Products',
         paragraphs: [
           'At Zoho, we built an AI-based automation system that helps teams within Zoho Analytics reduce repetitive work.',
         ],
         photo: 'zoho-final-day', caption: 'My final day at Zoho',
+      },
+      {
+        id: 'product-path', year: 'NOW', nav: 'Product build', badge: 'Product in development',
+        title: 'A new path: working on a product',
+        paragraphs: [
+          'I’m working on OpportunityOS, a product in development for freshers navigating their first job search. I’m shaping the flow from a student profile to eligibility checks, next steps and application progress.',
+        ],
+        photo: 'working', caption: 'Working on a product at my laptop',
       },
     ],
     closingQuote: 'From software foundations to AI-assisted workflows, I’m learning how to build products that matter.',

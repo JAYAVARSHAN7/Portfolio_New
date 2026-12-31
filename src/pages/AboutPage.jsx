@@ -84,7 +84,7 @@ export default function AboutPage() {
           <div>
             <p className="story-kicker"><span />The timeline</p>
             <h2 id="story-heading">The story so far.</h2>
-            <p className="story-chapters__summary">Five moments that moved me from first-day questions to building with teams.</p>
+            <p className="story-chapters__summary">Seven moments that moved me from first-day questions to building products with teams.</p>
           </div>
           <nav className="story-index" aria-label="Story chapters">
             <span className="story-index__label">Jump to</span>
@@ -108,6 +108,7 @@ export default function AboutPage() {
                 </p>
                 <h3>{chapter.title}</h3>
                 {chapter.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                {chapter.projectId && <Link className="story-case-study-link" to={`/skills-projects?focus=${chapter.projectId}`}>View the Nesavu case study <span aria-hidden="true">↗</span></Link>}
               </div>
               <StoryPhoto id={chapter.photo} caption={chapter.caption} />
             </article>
