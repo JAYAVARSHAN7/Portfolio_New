@@ -9,6 +9,7 @@ export default function HomeHighlights() {
       <p className="hp-eyebrow">02 / Capabilities</p><h2 id="hp-capabilities">The tools behind the work.</h2>
       <div className="hp-capabilities">{homepage.capabilities.map(group => <article key={group.title}><h3>{group.title}</h3><p>{group.description}</p><ul>{group.tools.map(tool => <li key={tool}>{tool}</li>)}</ul></article>)}</div>
       <p className="hp-learning"><strong>Currently learning</strong><span>{homepage.learning}</span></p>
+      <Link className="hp-link hp-skills-link" to="/roles#skills-heading">Explore all technical skills ↗</Link>
     </section>
     <section className="hp-section hp-personal" aria-labelledby="hp-personal-title">
       <figure><img src={import.meta.env.BASE_URL + 'journey/' + conversations.photo + '.webp'} width="1536" height="852" loading="lazy" decoding="async" alt="Interview at the IMPACT podcast microphones" /><figcaption>Conversations at IMPACT</figcaption></figure>

@@ -8,10 +8,10 @@ export const homepage = {
   contribution: 'I connected brief extraction, matching against reusable sections, and browser review and validation into a workflow that gives the team a page to review.',
   evidence: [{ value: '100+', label: 'page builds supported' }, { value: '630+', label: 'templates in the matching library' }],
   capabilities: [
-    { title: 'AI workflows & automation', description: 'Connecting inputs, reusable components and human review.', tools: ['Python', 'TensorFlow', 'Node.js'] },
-    { title: 'Product engineering', description: 'Turning requirements into usable web interfaces.', tools: ['JavaScript', 'HTML', 'CSS', 'Git'] },
+    { title: 'AI workflows & automation', description: 'Connecting inputs, reusable components and human review.', tools: ['Python', 'TensorFlow', 'Node.js', 'Claude', 'Codex'] },
+    { title: 'Product engineering', description: 'Turning requirements into usable web interfaces.', tools: ['Java', 'JavaScript', 'HTML', 'CSS', 'Git'] },
   ],
-  learning: 'Java · Data structures & algorithms · SQL · Backend fundamentals',
+  learning: 'Data structures & algorithms · SQL · Backend fundamentals',
   now: [
     { label: 'Working on', text: 'AI workflows for teams within Zoho Analytics.' },
     { label: 'Planning / development', text: 'OpportunityOS — an early-stage project, not a shipped product.' },
