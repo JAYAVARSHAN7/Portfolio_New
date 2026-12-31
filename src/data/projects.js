@@ -78,7 +78,7 @@ const projectStories = [
   {
     id: 'opportunityos',
     name: 'OpportunityOS', slug: 'opportunityos',
-    shareImage: 'journey/opportunityos.png',
+    shareImage: 'journey/opportunityos-thumbnail.png',
     year: 'In development',
     problem: 'Freshers can waste time on roles that do not match their eligibility, constraints or next step.',
     outcome: 'I’m exploring an eligibility-first product that helps a fresher understand opportunity fit, identify gaps and turn them into practical actions.',
@@ -89,7 +89,7 @@ const projectStories = [
     stack: ['Product Design', 'Matching Logic', 'Workflow UX'],
     artifact: {
       type: 'image',
-      src: 'journey/opportunityos.png',
+      src: 'journey/opportunityos-thumbnail.png',
       alt: 'OpportunityOS workflow showing a fresher profile, eligibility engine, next-action plan and application tracker.',
       aspectRatio: '1672 / 941',
     },
@@ -102,7 +102,7 @@ const projectStories = [
   {
     id: 'meeting-transcript-live-dashboard',
     name: 'Meeting Transcript → Live Dashboard for Zoho Analytics', slug: 'meeting-dashboard',
-    shareImage: 'journey/prd-live-dashboard.png',
+    shareImage: 'journey/meeting-dashboard-thumbnail.png',
     year: 'In development',
     problem: 'Approved requirements and meeting transcripts can leave metric definitions scattered across notes and documents.',
     outcome: 'I’m building a workflow that extracts requirements, maps metric definitions to authorized workspace data, prepares read-only queries and publishes a live dashboard for review.',
@@ -115,7 +115,7 @@ const projectStories = [
       type: 'gallery',
       items: [
         { src: 'prd-requirements-agent.png', alt: 'AI requirements workflow from meeting evidence through validation and PRD review.' },
-        { src: 'prd-live-dashboard.png', alt: 'Approved PRD workflow mapping metrics into a customer workspace and live dashboard.' },
+        { src: 'journey/meeting-dashboard-thumbnail.png', alt: 'Meeting transcript and PRD flowing into a live Zoho Analytics dashboard.' },
       ],
       aspectRatio: '16 / 9',
     },

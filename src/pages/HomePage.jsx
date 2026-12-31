@@ -14,8 +14,8 @@ export default function HomePage() {
   const projectMedia = (project) => ({
     nesavu: { src: 'journey/iit-delhi-nesavu-team-wide.webp', alt: 'Nesavu team with medals outside IIT Delhi', width: 1600, height: 900, caption: 'Nesavu team · IIT Delhi', eyebrow: 'Team project · Handloom planning', detail: 'Our team explored seasonal demand and buyer reliability to support production planning.' },
     emiq: { src: 'journey/emiq-team-photo.png', alt: 'EMIQ team holding the Ecotronics second runner-up award', width: 1350, height: 1800, caption: 'EMIQ team · Ecotronics second runner-up', eyebrow: 'Product project · Environmental data' },
-    opportunityos: { src: 'journey/opportunityos.png', alt: 'OpportunityOS workflow showing profile matching, eligibility and an application tracker', width: 1672, height: 941, caption: 'OpportunityOS · In development', eyebrow: 'Product project · Career tooling' },
-    'meeting-dashboard': { src: 'journey/prd-live-dashboard.png', alt: 'Approved PRD workflow mapping metrics into a customer workspace and live dashboard', width: 1701, height: 888, caption: 'Meeting transcript → live dashboard', eyebrow: 'Product project · Analytics delivery' },
+    opportunityos: { src: 'journey/opportunityos-thumbnail.png', alt: 'OpportunityOS eligibility-first role matching concept, in development', width: 1200, height: 675, caption: 'OpportunityOS · In development', eyebrow: 'Product project · Career tooling' },
+    'meeting-dashboard': { src: 'journey/meeting-dashboard-thumbnail.png', alt: 'Meeting transcript and PRD flowing into a live Zoho Analytics dashboard', width: 1200, height: 675, caption: 'Meeting transcript → live dashboard', eyebrow: 'Product project · Analytics delivery' },
   })[project.slug] ?? { src: 'journey/emiq-team-photo.png', alt: project.name, width: 1350, height: 1800, caption: project.name, eyebrow: 'Product project' };
   function exploreWork() {
     const target = document.getElementById('work');
