@@ -124,8 +124,8 @@
   line-height: 1.7;
 }
 .story-present { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; padding: clamp(3rem, 6vw, 6rem) 0; border-top: 1px solid var(--border); }
-.story-present--education-only { grid-template-columns: minmax(0, 1fr); }
-.story-present--education-only .story-present__card { max-width: 52rem; }
+.story-present--education-only { display: block; padding: clamp(2.5rem, 5vw, 4rem) 0; background: transparent; }
+.story-present--education-only .story-present__card { max-width: 52rem; min-height: 0; padding: clamp(1.5rem, 3vw, 2.25rem); border: 1px solid var(--border); border-radius: 1rem; background: var(--bg-elevated); }
 .story-present h2 { font-size: clamp(1.6rem, 2.5vw, 2.4rem); margin-bottom: 1.25rem; }
 .story-detail { border-top: 1px solid var(--border); padding: .9rem 0; }
 .story-detail h3 { margin: 0; font-size: 1rem; }
@@ -313,3 +313,4 @@
   .story-index__label { width: 100%; padding: .25rem .45rem .1rem; }
   .story-quote { gap: .65rem; }
 }
+
