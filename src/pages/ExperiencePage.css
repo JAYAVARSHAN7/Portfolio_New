@@ -5,6 +5,13 @@
   background: var(--bg);
 }
 
+/* Keep every section on this page inside the same centered content frame as the hero. */
+.xp-main {
+  width: min(100%, var(--max-width));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
 .xp-page :focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 4px;
