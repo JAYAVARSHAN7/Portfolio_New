@@ -1,0 +1,38 @@
+{
+  "name": "Meeting Transcript to Dashboard - Review Starter",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "meeting-dashboard-review",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [-420, 0],
+      "id": "b5ea6fa5-7e4e-47c8-96e4-c180c0713240",
+      "name": "Submit transcript and approved PRD"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const items = $input.all();\nreturn items.map(({ json }) => {\n  const input = json.body && typeof json.body === 'object' ? json.body : json;\n  const transcript = typeof input.transcript === 'string' ? input.transcript : '';\n  const approvedPrd = typeof input.approvedPrd === 'string' ? input.approvedPrd : '';\n  const dataFields = Array.isArray(input.dataFields) ? input.dataFields : [];\n  const checks = { transcriptProvided: Boolean(transcript.trim()), approvedPrdProvided: Boolean(approvedPrd.trim()), workspaceFieldsProvided: dataFields.length > 0 };\n  const readyForReview = Object.values(checks).every(Boolean);\n  return { json: { status: readyForReview ? 'ready_for_analyst_review' : 'needs_input', checks, evidence: { transcript, approvedPrd, dataFields }, humanApprovalRequired: true, queryExecution: 'not_connected', dashboardPublishing: 'not_connected', nextStep: readyForReview ? 'Have an analyst confirm definitions and workspace fields before drafting any read-only query.' : 'Add the missing transcript, approved PRD, or workspace field list.' } };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-160, 0],
+      "id": "e52cc10b-6787-4d6e-b8dc-61f0674d47c3",
+      "name": "Check evidence and prepare analyst review"
+    }
+  ],
+  "connections": {
+    "Submit transcript and approved PRD": {
+      "main": [[{"node": "Check evidence and prepare analyst review", "type": "main", "index": 0}]]
+    }
+  },
+  "active": false,
+  "settings": {"executionOrder": "v1"},
+  "tags": []
+}

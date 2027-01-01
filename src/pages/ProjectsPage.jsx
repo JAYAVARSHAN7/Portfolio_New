@@ -1,11 +1,10 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { content } from '../data/content.js';
 import { getProjectArtifactAlt } from '../data/projects.js';
 import useReducedMotion from '../components/useReducedMotion.js';
 import './SelectedWork.css';
 import ProjectPreview from '../components/ProjectPreview.jsx';
-const ProjectDemo = lazy(() => import('../components/ProjectDemo.jsx'));
 
 const hasPublishedText = (value) => typeof value === 'string' && value.trim() && !/^\[(?:ADD|EDIT):/.test(value.trim());
 
@@ -77,8 +76,47 @@ export default function ProjectsPage({ embedded = false }) {
 function ProjectFeature({ project, index, autoOpen = false }) {
   const [expanded, setExpanded] = useState(autoOpen);
   const [shareStatus, setShareStatus] = useState('');
+  const triggerRef = useRef(null);
+  const modalRef = useRef(null);
+  const closeRef = useRef(null);
 
   useEffect(() => setExpanded(autoOpen), [autoOpen]);
+
+  useEffect(() => {
+    if (!expanded) return undefined;
+    const previousFocus = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeRef.current?.focus({ preventScroll: true });
+
+    function onKeyDown(event) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setExpanded(false);
+        return;
+      }
+      if (event.key !== 'Tab' || !modalRef.current) return;
+      const focusable = [...modalRef.current.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')];
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      if (triggerRef.current?.isConnected) triggerRef.current.focus({ preventScroll: true });
+      else if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus({ preventScroll: true });
+    };
+  }, [expanded]);
 
   async function copyProjectLink() {
     const path = import.meta.env.PROD ? `work/${project.slug}/` : `#/skills-projects?focus=${project.id}`;
@@ -99,6 +137,7 @@ function ProjectFeature({ project, index, autoOpen = false }) {
         <div className="work-feature__meta">
           <span>{String(index + 1).padStart(2, '0')}</span>
           {project.tags.slice(0, 1).map((tag) => <span className="work-feature__tag" key={tag}>{tag}</span>)}
+          <span className={`work-feature__status${project.status === 'In development' ? ' is-developing' : ''}`}>{project.status}</span>
           <button className="work-feature__share" type="button" onClick={copyProjectLink} aria-label={`Copy link to ${project.name}`} title="Copy project link">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
               <rect x="8" y="8" width="12" height="13" rx="2" /><path d="M15 5V3H3v13h2" />
@@ -108,33 +147,47 @@ function ProjectFeature({ project, index, autoOpen = false }) {
         <h2>{project.name}</h2>
         <p className="work-feature__summary">{project.problem}</p>
         {project.recognition && <p className="work-feature__recognition">{project.recognition}</p>}
-        <button className="work-feature__open" type="button" onClick={() => setExpanded(true)}>Explore the case study <span aria-hidden="true">↗</span></button>
+        <button ref={triggerRef} className="work-feature__open" type="button" onClick={() => setExpanded(true)} aria-haspopup="dialog" aria-expanded={expanded}>Explore the case study <span aria-hidden="true">↗</span></button>
         {expanded && <div className="project-modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setExpanded(false); }}>
-          <section className="project-modal" role="dialog" aria-modal="true" aria-labelledby={`project-modal-${project.id}`}>
-            <button className="project-modal__close" type="button" onClick={() => setExpanded(false)} aria-label="Close project case study">×</button>
-            <p className="work-feature__meta">PROJECT WORKFLOW · {project.tags[0]}</p>
-            <h2 id={`project-modal-${project.id}`}>{project.name}</h2>
-            <p className="work-feature__summary">{project.problem}</p>
-            {project.recognition && <p className="work-feature__recognition">{project.recognition}</p>}
-            <ProjectArtifact artifact={project.artifact} name={project.name} />
-            <div className="project-modal__workflow">
-              <h3>Workflow</h3>
-              <p>{project.outcome}</p>
-              {expanded && project.slug !== 'flow-ops' && <Suspense fallback={<p>Loading interactive workflow…</p>}><ProjectDemo slug={project.slug} /></Suspense>}
-            </div>
-            <div className="work-feature__story-grid">
-
-              <StoryBlock title="My role" text={project.role} />
-              <StoryBlock title="Key decision" text={project.keyDecision} />
-              <StoryBlock title="What I learned" text={project.learned} />
-            </div>
-            <div><h3>{content.projects.outcomeLabel}</h3><p>{project.outcome}</p></div>
-            {project.stack.some(hasPublishedText) && <div><h3>{content.projects.techLabel}</h3><ul>
-              {project.stack.filter(hasPublishedText).map((item) => <li key={item}>{item}</li>)}
-            </ul></div>}
-            <div className="work-feature__links">
-              <ProjectLink href={project.links.repository} label="GitHub" />
-              {project.links.live && <ProjectLink href={project.links.live} label="Live project" />}
+          <section ref={modalRef} className="project-modal" role="dialog" aria-modal="true" aria-labelledby={`project-modal-${project.id}`}>
+            <button ref={closeRef} className="project-modal__close" type="button" onClick={() => setExpanded(false)} aria-label="Close project case study">×</button>
+            <header className="project-modal__header">
+              <p className="project-modal__eyebrow"><span>{project.status}</span><span>{project.workflowLabel}</span></p>
+              <h2 id={`project-modal-${project.id}`}>{project.name}</h2>
+              <p className="work-feature__summary">{project.problem}</p>
+              {project.recognition && <p className="work-feature__recognition">{project.recognition}</p>}
+            </header>
+            <div className="project-modal__grid">
+              <div className="project-modal__main">
+                <ProjectArtifact artifact={project.artifact} name={project.name} />
+                <section className="project-modal__workflow" aria-labelledby={`project-workflow-${project.id}`}>
+                  <p className="project-modal__section-label">Workflow</p>
+                  <h3 id={`project-workflow-${project.id}`}>{project.workflowLabel}</h3>
+                  <p>{project.outcome}</p>
+                </section>
+                <div className="work-feature__story-grid">
+                  <StoryBlock title="My role" text={project.role} />
+                  <StoryBlock title="Key decision" text={project.keyDecision} />
+                  <StoryBlock title="What I learned" text={project.learned} />
+                </div>
+                {project.stack.some(hasPublishedText) && <section className="project-modal__stack">
+                  <h3>{content.projects.techLabel}</h3>
+                  <ul>{project.stack.filter(hasPublishedText).map((item) => <li key={item}>{item}</li>)}</ul>
+                </section>}
+              </div>
+              <aside className="project-modal__aside" aria-label={`${project.name} links and status`}>
+                <p className="project-modal__section-label">Project links</p>
+                <div className="work-feature__links">
+                  <ProjectLink href={project.links.repository} label="View GitHub" variant="secondary" />
+                  {project.links.live && <ProjectLink href={project.links.live} label="Live project" variant="primary" />}
+                  {project.links.template && <ProjectLink href={`${import.meta.env.BASE_URL}${project.links.template}`} label="Download n8n starter" variant="template" download />}
+                </div>
+                {project.links.template && <p className="project-modal__template-note">Starter workflow. Connect your own services and credentials before activation.</p>}
+                <div className="project-modal__status-card">
+                  <span>Status</span>
+                  <strong>{project.status}</strong>
+                </div>
+              </aside>
             </div>
           </section>
         </div>}
@@ -158,13 +211,14 @@ function ProjectArtifact({ artifact, name }) {
   const src = mediaUrl(target);
   const poster = artifact.poster && !artifact.poster.startsWith('[ADD:') ? mediaUrl(artifact.poster) : undefined;
   const style = { '--artifact-ratio': artifact.aspectRatio || '16 / 10' };
+  const contained = artifact.fit === 'contain' || artifact.type === 'gallery';
 
   return <section className="project-artifact" aria-label={`${name} proof of work`}>
-    <h3>Proof of work</h3>
+    <h3>{artifact.type === 'gallery' ? 'Workflow diagram' : 'Project image'}</h3>
     {artifact.type === 'demo' || artifact.type === 'repository' ? (
       <div className="project-artifact__link" style={style}><p>{artifact.description}</p><a href={src} target="_blank" rel="noopener noreferrer">{artifact.type === 'demo' ? 'Open live demo' : 'Open repository'} ↗</a></div>
     ) : (
-      <div className={`project-artifact__frame${loaded ? ' is-loaded' : ''}`} style={style}>
+      <div className={`project-artifact__frame${loaded ? ' is-loaded' : ''}${contained ? ' is-contained' : ''}`} style={style}>
         {artifact.type === 'video' ? <video src={src} poster={poster} aria-label={`${name} project video`} muted loop playsInline controls preload="none" autoPlay={!reducedMotion} onLoadedData={() => setLoaded(true)} />
           : artifact.type === 'gallery' ? <div className="project-artifact__gallery">{artifact.items.map((image) => <img key={image.src} src={mediaUrl(image.src)} alt={image.alt} loading="lazy" decoding="async" onLoad={() => setLoaded(true)} />)}</div>
             : <img src={src} alt={artifact.alt} loading="lazy" decoding="async" onLoad={() => setLoaded(true)} />}
@@ -210,7 +264,10 @@ function ProjectArtwork({ project }) {
   </figure>;
 }
 
-function ProjectLink({ href, label }) {
+function ProjectLink({ href, label, variant = 'secondary', download = false }) {
   if (!href || href.includes('[')) return null;
-  return <a href={href} target="_blank" rel="noopener noreferrer">{label}<span aria-hidden="true"> ↗</span></a>;
+  const isExternal = /^https?:/.test(href);
+  return <a className={`project-link project-link--${variant}`} href={href} {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})} {...(download ? { download: true } : {})}>
+    {label}<span aria-hidden="true">{download ? ' ↓' : ' ↗'}</span>
+  </a>;
 }

@@ -527,6 +527,7 @@ export const content = {
       { area: 'AI, ML & Data', items: ['Scikit-learn', 'TensorFlow', 'OpenCV', 'Pandas', 'NumPy', 'Plotly'] },
       { area: 'Backend & Data', items: ['MySQL', 'MongoDB', 'SQLite', 'Firebase', 'Node.js', 'Express.js', 'Flask', 'PyQt5', 'Postman API'] },
       { area: 'Cloud & DevOps', items: ['Git', 'GitHub', 'Docker', 'AWS', 'GitLab'] },
+      { area: 'AI tools & automation', items: ['Claude', 'Codex', 'Perplexity', 'n8n', 'MCP Browser Automation'] },
     ],
   },
 

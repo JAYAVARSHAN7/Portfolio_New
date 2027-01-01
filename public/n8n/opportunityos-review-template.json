@@ -1,0 +1,38 @@
+{
+  "name": "OpportunityOS - Eligibility Review Starter",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "opportunityos-profile-review",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [-420, 0],
+      "id": "fda17a5b-d91b-45d2-8a5e-5a4ca2cb1260",
+      "name": "Submit fresher profile and opportunities"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const items = $input.all();\nreturn items.map(({ json }) => {\n  const input = json.body && typeof json.body === 'object' ? json.body : json;\n  const profile = input.profile && typeof input.profile === 'object' ? input.profile : {};\n  const opportunities = Array.isArray(input.opportunities) ? input.opportunities : [];\n  const reviewQueue = opportunities.map((opportunity) => ({ opportunity, status: 'verify_with_person', checks: ['eligibility', 'location', 'timing', 'affordability'].map((name) => ({ name, status: 'not_scored' })), nextAction: 'Review the source requirements with the fresher before recording an application step.' }));\n  return { json: { status: opportunities.length ? 'ready_for_human_review' : 'needs_opportunities', profile, reviewQueue, automatedEligibilityDecision: false, nextStep: opportunities.length ? 'Verify each opportunity with the fresher; then record an agreed next action.' : 'Provide opportunity details before starting a review.' } };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-160, 0],
+      "id": "677e7638-0bcc-4efb-9e61-12db72427ead",
+      "name": "Prepare eligibility review queue"
+    }
+  ],
+  "connections": {
+    "Submit fresher profile and opportunities": {
+      "main": [[{"node": "Prepare eligibility review queue", "type": "main", "index": 0}]]
+    }
+  },
+  "active": false,
+  "settings": {"executionOrder": "v1"},
+  "tags": []
+}

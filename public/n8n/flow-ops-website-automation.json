@@ -1,0 +1,38 @@
+{
+  "name": "Flow OPS - Brief Intake and Review Handoff (Starter)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "flow-ops-brief-intake",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [-420, 0],
+      "id": "8dd8e7af-7b32-4eb8-8a71-69fe792a7a01",
+      "name": "Brief submitted"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const items = $input.all();\nreturn items.map(({ json }) => {\n  const brief = json.body && typeof json.body === 'object' ? json.body : json;\n  const required = ['title', 'description', 'cta'];\n  const missingFields = required.filter((field) => typeof brief[field] !== 'string' || !brief[field].trim());\n  const valid = missingFields.length === 0;\n  return { json: { status: valid ? 'ready_for_human_review' : 'needs_input', brief: { title: brief.title ?? '', description: brief.description ?? '', cta: brief.cta ?? '', approvedSections: Array.isArray(brief.approvedSections) ? brief.approvedSections : [] }, missingFields, humanReviewRequired: true, rendererConnected: false, nextStep: valid ? 'Connect an approved page renderer and reviewer before producing a page.' : 'Provide the missing brief fields, then submit again.' } };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-160, 0],
+      "id": "10215790-b0d4-4f1b-8b80-5b1c08599ac6",
+      "name": "Validate brief and prepare review"
+    }
+  ],
+  "connections": {
+    "Brief submitted": {
+      "main": [[{"node": "Validate brief and prepare review", "type": "main", "index": 0}]]
+    }
+  },
+  "active": false,
+  "settings": {"executionOrder": "v1"},
+  "tags": []
+}
