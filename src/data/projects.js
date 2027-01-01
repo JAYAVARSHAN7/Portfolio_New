@@ -4,7 +4,7 @@ const projectStories = [
   {
     id: 'nesavu-loom-os',
     name: 'Nesavu (Loom OS)', slug: 'nesavu',
-    shareImage: 'journey/portrait.webp',
+    shareImage: 'journey/iit-delhi-nesavu-team-wide.webp',
     status: 'Live project',
     workflowLabel: 'Product workflow',
     year: '[ADD: project year]',
@@ -30,7 +30,7 @@ const projectStories = [
   {
     id: 'emiq-emission-monitoring',
     name: 'EMIQ — Emission Monitoring Intelligence', slug: 'emiq',
-    shareImage: 'journey/engineering-lab.webp',
+    shareImage: 'journey/emiq-team-photo.png',
     status: 'Live project',
     workflowLabel: 'Environmental monitoring workflow',
     year: '[ADD: project year]',
